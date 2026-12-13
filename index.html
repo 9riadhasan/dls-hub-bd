@@ -457,12 +457,12 @@
    ব্রাউজারে সংরক্ষিত ডাটা দিয়ে চলবে (ডেমো/লোকাল মোড)।
    ===================================================================== */
 var FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyDsyNh9I1eZhp-McDyl68kACgwUQG5u2aA",
+  authDomain: "dls-hub-bd.firebaseapp.com",
+  projectId: "dls-hub-bd",
+  storageBucket: "dls-hub-bd.firebasestorage.app",
+  messagingSenderId: "199997331517",
+  appId: "1:199997331517:web:21275c6b048de6f3a8b254"
 };
 /* লোকাল Admin পাসওয়ার্ড: পেজে কোনো তৈরি/ডিফল্ট পাসওয়ার্ড থাকে না।
    মালিক প্রথমবার লগইন স্ক্রিন থেকেই নিজের পাসওয়ার্ড তৈরি করেন;
@@ -1194,7 +1194,7 @@ function renderAdmin(){
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৫ — গোলদাতা যোগ করুন</b><p style="color:var(--muted);margin:6px 0 0">একই ম্যাচ কার্ডের নিচের অংশে গোলদাতার <b style="color:var(--text)">নাম</b>, তিনি কোন <b style="color:var(--text)">দলের</b> খেলোয়াড়, আর <b style="color:var(--text)">কয়টা গোল</b> করেছেন — লিখে <b style="color:var(--text)">+ গোলদাতা</b> চাপুন। এভাবেই <b style="color:var(--text)">👟 সর্বোচ্চ গোলদাতা</b> তালিকা ও Golden Boot অটো তৈরি হয়। এক ম্যাচে একাধিক গোলদাতা থাকলে একে একে যোগ করুন।</p></div>' +
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৬ — নকআউট ব্র্যাকেট &nbsp;<span class="pill blue">🏆 নকআউট ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">গ্রুপ পর্বের সব ম্যাচ শেষ হলে এই ট্যাবে <b style="color:var(--text)">কোয়ালিফাইড টিম দিয়ে ব্র্যাকেট বানান</b> চাপুন — প্রতি গ্রুপের সেরা ২ দল নিয়ে Round of 16 / কোয়ার্টার / সেমি ব্র্যাকেট তৈরি হবে। নকআউট ম্যাচে স্কোর দিলে জয়ী অটো পরের রাউন্ডে যাবে। <b style="color:var(--text)">স্কোর ড্র হলে</b> Pen H / Pen A ঘরে পেনাল্টি শুটআউটের ফল (যেমন 4 – 3) বসিয়ে সেভ করুন, নইলে জয়ী ঠিক হবে না।</p></div>' +
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৭ — ফাইনাল ও চ্যাম্পিয়ন</b><p style="color:var(--muted);margin:6px 0 0">ফাইনাল ম্যাচের স্কোর সেভ করলেই <b style="color:var(--text)">চ্যাম্পিয়ন, রানার-আপ ও ফাইনাল স্কোর</b> অটো ঘোষণা হয়ে মূল পাতা ও নকআউট ট্যাবে বড় করে দেখাবে — আলাদা করে কিছু করতে হবে না। Season-এর নাম বদলাতে চাইলে টুর্নামেন্টের <b style="color:var(--text)">🏠 মূল পাতা</b> ট্যাবের নিচে “টুর্নামেন্ট সেটিংস (Admin)” থেকে বদলে সেভ করুন।</p></div>' +
-    '<div style="background:rgba(245,197,24,.08);border:1px solid #6b5a14;border-radius:10px;padding:14px"><b style="font-size:1.05rem;color:var(--gold)">⚠️ দুটি জরুরি কথা</b><ul style="color:var(--muted);margin:8px 0 0;padding-left:18px;line-height:1.6"><li>এখন Firebase কানেক্ট করা নেই, তাই আপনার বদলানো তথ্য <b style="color:var(--text)">শুধু এই ব্রাউজারেই</b> সেভ থাকে — অন্য ফোন/ব্রাউজারে দেখা যাবে না। সবার জন্য লাইভ করতে নিচের Firebase Setup ধাপগুলো শেষ করুন।</li><li>“টুর্নামেন্ট রিসেট” চাপলে ওই টুর্নামেন্টের সব দল, গ্রুপ, ম্যাচ ও স্কোর মুছে যাবে — নিশ্চিত না হলে চাপবেন না।</li></ul></div>' +
+    '<div style="background:rgba(245,197,24,.08);border:1px solid #6b5a14;border-radius:10px;padding:14px"><b style="font-size:1.05rem;color:var(--gold)">⚠️ দুটি জরুরি কথা</b><ul style="color:var(--muted);margin:8px 0 0;padding-left:18px;line-height:1.6"><li>' + (fb.ready ? 'Firebase কানেক্টেড আছে — Admin হিসেবে লগইন করে বদলানো তথ্য <b style="color:var(--text)">সবার জন্য লাইভ</b> Firestore-এ সেভ হবে এবং সব ভিজিটর সঙ্গে সঙ্গে দেখতে পাবেন। লগইন ছাড়া বদলালে তা শুধু এই ব্রাউজারেই থাকবে।' : 'এখন Firebase কানেক্ট করা নেই, তাই আপনার বদলানো তথ্য <b style="color:var(--text)">শুধু এই ব্রাউজারেই</b> সেভ থাকে — অন্য ফোন/ব্রাউজারে দেখা যাবে না। সবার জন্য লাইভ করতে নিচের Firebase Setup ধাপগুলো শেষ করুন।') + '</li><li>“টুর্নামেন্ট রিসেট” চাপলে ওই টুর্নামেন্টের সব দল, গ্রুপ, ম্যাচ ও স্কোর মুছে যাবে — নিশ্চিত না হলে চাপবেন না।</li></ul></div>' +
     '</div></div>';
   /* --- নিজের পাসওয়ার্ড সেট করুন --- */
   var isLocalMode = !fb.ready;
