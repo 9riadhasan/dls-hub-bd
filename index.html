@@ -15,10 +15,10 @@
     </style>
     <style>
 :root{
-        --bg:#05070a; --bg2:#080b0f; --panel:#0b0f14; --panel2:#0e1319; --panel3:#151c25;
-        --line:#1e2836; --line2:#303e50;
-        --text:#f2f6fa; --muted:#a3b0bf; --muted2:#6d7d8f;
-        --gold:#f5c518; --gold2:#ffd94d; --volt:#c8fa3c; --volt2:#dcff70;
+        --bg:#02081c; --bg2:#04102c; --panel:#061631; --panel2:#081d42; --panel3:#0d2a5c;
+        --line:#16305e; --line2:#2a4a86;
+        --text:#f2f6fa; --muted:#a9bde0; --muted2:#7186ab;
+        --gold:#f5c518; --gold2:#ffd94d; --volt:#38e1ff; --volt2:#7dedff;
         --blue:#2f7bff; --sky:#4cc3ff;
         --green:#22c55e; --wa:#25d366; --fb:#1877f2; --red:#fb4d6d;
         --radius:10px;
@@ -49,7 +49,7 @@
       .admin-btn.on{background:var(--volt);color:#0a0f05;border-color:var(--volt)}
       .menu-btn{display:none;background:var(--panel3);border:1px solid var(--line2);color:var(--text);width:44px;height:44px;cursor:pointer;place-items:center}
       @media (max-width:900px){
-        nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#05070a;border-bottom:2px solid var(--volt);flex-direction:column;padding:10px 14px;gap:4px}
+        nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#02081c;border-bottom:2px solid var(--volt);flex-direction:column;padding:10px 14px;gap:4px}
         nav.main.open{display:flex}
         nav.main button{text-align:left;width:100%}
         .menu-btn{display:grid}
@@ -110,7 +110,7 @@
       .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
       .navcard{cursor:pointer;text-align:left;width:100%;color:var(--text);font:inherit;position:relative;overflow:hidden;transition:border-color .15s;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
       .navcard:hover{border-color:var(--volt)}
-      .navcard .ic{width:50px;height:50px;background:#0a1403;border:1px solid #3d5212;display:grid;place-items:center;color:var(--volt);margin-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+      .navcard .ic{width:50px;height:50px;background:#041a33;border:1px solid #155e75;display:grid;place-items:center;color:var(--volt);margin-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
       .navcard h3{font-size:1.45rem;font-weight:700;line-height:1.1}
       .navcard p{color:var(--muted);margin:5px 0 0;font-size:.94rem}
       .navcard .go{color:var(--volt);font-weight:700;font-size:.92rem;display:inline-block;margin-top:10px;font-family:"Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
@@ -120,7 +120,7 @@
       .stat span{color:var(--muted);font-size:.86rem}
       .pill{display:inline-block;padding:2px 10px;border-radius:4px;font-size:.78rem;font-weight:700;border:1px solid var(--line2);color:var(--muted);letter-spacing:.04em}
       .pill.gold{background:rgba(245,197,24,.14);color:var(--gold);border-color:#6b5a14}
-      .pill.volt{background:rgba(200,250,60,.13);color:var(--volt);border-color:#4a5d14}
+      .pill.volt{background:rgba(56,225,255,.12);color:var(--volt);border-color:#155e75}
       .pill.green{background:rgba(34,197,94,.13);color:#4ade80;border-color:#14532d}
       .pill.red{background:rgba(251,77,109,.12);color:#fda4af;border-color:#5b2333}
       .pill.blue{background:rgba(47,123,255,.14);color:#93c5fd;border-color:#1e3a5f}
@@ -131,7 +131,7 @@
       th,td{padding:9px 10px;text-align:center;border-bottom:1px solid #141c26;white-space:nowrap}
       th{background:#070a0e;color:#8fa2b5;font-family:"Barlow Condensed",sans-serif;letter-spacing:.09em;font-size:.92rem;text-transform:uppercase;border-bottom:2px solid var(--volt)}
       td.team,th.team{text-align:left;font-weight:600}
-      tr.q td{background:rgba(200,250,60,.06)}
+      tr.q td{background:rgba(56,225,255,.07)}
       tr.champ td{background:rgba(245,197,24,.1)}
       .rk{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.15rem;color:var(--volt)}
       tr.champ .rk{color:var(--gold)}
@@ -145,7 +145,7 @@
       .match .tm{flex:1;min-width:110px;font-weight:600}
       .match .tm.r{text-align:right}
       .match .sc{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;background:#04060a;border:1px solid var(--line2);padding:2px 14px;min-width:82px;text-align:center;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-      .match .sc.win{color:var(--volt);border-color:#4a5d14}
+      .match .sc.win{color:var(--volt);border-color:#155e75}
       .match .meta{width:100%;color:var(--muted2);font-size:.82rem}
       .scorers{width:100%;border-top:1px dashed #263449;padding-top:8px;margin-top:2px}
       .scorers li{color:var(--muted);font-size:.9rem}
@@ -168,7 +168,7 @@
       input[type=number]{width:76px}
       textarea{width:100%;min-height:74px}
       label.fl{display:flex;flex-direction:column;gap:4px;font-size:.86rem;color:var(--muted);flex:1;min-width:150px}
-      .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#0c1206;border:1px solid var(--volt);color:var(--text);padding:11px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center;font-weight:600}
+      .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);border:1px solid var(--volt);background:#04102c;border:1px solid var(--volt);color:var(--text);padding:11px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center;font-weight:600}
       .toast.show{opacity:1;transform:translateX(-50%)}
       dialog{background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:24px;max-width:420px;width:calc(100vw - 32px)}
       dialog::backdrop{background:rgba(2,4,6,.75)}
@@ -207,6 +207,73 @@
       .codebox{background:#04070b;border:1px solid var(--line);border-radius:8px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;white-space:pre-wrap;word-break:break-word;color:#a9c6f5}
       .steps li{margin-bottom:7px;color:#d5e0ee}
       .hidden{display:none!important}
+
+      /* ---------- FIFA World Cup system ---------- */
+      .wc-hero{position:relative;border:1px solid #2a4a86;border-radius:14px;overflow:hidden;padding:26px 22px;margin-bottom:20px;background:
+        radial-gradient(700px 260px at 85% -40px,rgba(56,225,255,.28),transparent 60%),
+        radial-gradient(600px 300px at 8% 120%,rgba(245,197,24,.16),transparent 60%),
+        linear-gradient(135deg,#0a2a66,#04102c 58%,#02081c)}
+      .wc-hero h2{font-size:clamp(2.1rem,5.5vw,3.4rem);font-style:italic;line-height:.98}
+      .wc-hero h2 span{color:var(--gold)}
+      .wc-format{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+      .wc-step{background:rgba(4,16,44,.75);border:1px solid var(--line2);padding:8px 13px;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.98rem;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+      .wc-step b{color:var(--gold);display:block;font-size:1.25rem;line-height:1}
+      .wc-arrow{color:var(--volt);font-weight:700}
+      .flag{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#123a7d,#081d42);border:1px solid var(--line2);font-size:1.15rem;flex:none;overflow:hidden}
+      .flag.sm{width:30px;height:30px;font-size:.95rem}
+      .status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line2);color:var(--muted)}
+      .status.live{background:rgba(251,77,109,.16);color:#fda4af;border-color:#7f1d3a}
+      .status.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fb4d6d;animation:pulse 1.1s infinite}
+      .status.fin{background:rgba(34,197,94,.13);color:#4ade80;border-color:#14532d}
+      .status.up{background:rgba(56,225,255,.1);color:var(--volt);border-color:#155e75}
+      @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+      @media (prefers-reduced-motion:reduce){.status.live::before{animation:none}}
+      .mcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+      .mcard-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+      .mcard-head .when{color:var(--muted);font-size:.85rem;margin-left:auto}
+      .mrow{display:flex;align-items:center;gap:10px;padding:6px 0}
+      .mrow .nm{flex:1;font-weight:600;min-width:0}
+      .mrow .goal{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.7rem;min-width:44px;text-align:center;background:#02081c;border:1px solid var(--line2);border-radius:8px;padding:0 8px}
+      .mrow.win .nm{color:var(--gold)}
+      .mrow.win .goal{color:var(--gold);border-color:#8a6d1f}
+      .mrow.lose{opacity:.62}
+      .pens-line{color:var(--muted);font-size:.86rem;border-top:1px dashed var(--line2);margin-top:8px;padding-top:8px}
+      .group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+      @media (max-width:480px){.group-grid{grid-template-columns:1fr}}
+      .gcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+      .gcard-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(90deg,#0d2a5c,#081d42);border-bottom:2px solid var(--gold)}
+      .gcard-head h3{font-size:1.45rem}
+      .gcard-head .sub{color:var(--muted);font-size:.8rem;margin-left:auto;text-align:right}
+      .gcard .tblwrap{border:0;border-radius:0;background:transparent;overflow-x:auto}
+      .gcard td.team{min-width:110px}
+      .gcard table{min-width:0;font-size:.88rem}
+      .gcard th,.gcard td{padding:7px 6px}
+      .gfix{padding:10px 14px 14px}
+      .gfix h4{margin:4px 0 8px;font-family:"Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--volt);font-size:1rem}
+      .qbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+      .qdot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--volt);margin-right:5px}
+      /* Bracket */
+      .bracket-scroll{overflow-x:auto;padding-bottom:10px}
+      .bracket2{display:flex;gap:34px;min-width:1060px;align-items:stretch}
+      .bcol{flex:1;display:flex;flex-direction:column}
+      .bcol>h3{color:var(--gold);font-size:1.25rem;margin-bottom:12px;text-align:center;text-transform:uppercase}
+      .bcol-body{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+      .bmatch{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+      .bmatch::after{content:"";position:absolute;right:-35px;top:50%;width:34px;border-top:2px solid #2a4a86}
+      .bcol:last-child .bmatch::after{display:none}
+      .bmatch .brow{display:flex;align-items:center;gap:8px;padding:4px 0}
+      .bmatch .brow .nm{flex:1;font-weight:600;font-size:.94rem;min-width:0}
+      .bmatch .brow .bs{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.3rem;min-width:30px;text-align:right}
+      .bmatch .brow.win .nm,.bmatch .brow.win .bs{color:var(--gold)}
+      .bmatch .bmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+      .bchamp{display:flex;flex-direction:column;justify-content:center}
+      @media (max-width:760px){
+        .bracket2{min-width:0;flex-direction:column;gap:20px}
+        .bmatch::after{display:none}
+        .bcol.mhide{display:none}
+      }
+      .goldenboot{background:linear-gradient(120deg,#2a1f02,#131a06);border:1px solid #8a6d1f;border-radius:12px;padding:16px 18px;margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+      .goldenboot h3{color:var(--gold);font-size:1.4rem}
     </style>
   </head>
   <body>
@@ -224,6 +291,7 @@
         <nav class="main" id="mainNav" aria-label="প্রধান মেনু">
           <button data-nav="home">হোম</button>
           <button data-nav="tournaments">টুর্নামেন্ট</button>
+          <button data-nav="tournament" data-tid="wc">World Cup</button>
           <button data-nav="ranking">টিম র‍্যাংকিং</button>
           <button data-nav="players">প্লেয়ার্স</button>
           <button data-nav="stats">স্ট্যাটস ও আপগ্রেড</button>
@@ -241,7 +309,7 @@
         <div class="wrap hero-in">
           <span class="hero-tag">Dream League Soccer 2027 &middot; Bangladesh Community</span>
           <h1>DLS Hub <span>BD</span></h1>
-          <p>বাংলাদেশের Dream League Soccer কমিউনিটির ঘর — টুর্নামেন্ট, পয়েন্ট টেবিল, টিম র‍্যাংকিং, প্লেয়ার গাইড আর Season Pass Shop, সব এক জায়গায়।</p>
+          <p>বাংলাদেশের Dream League Soccer কমিউনিটির ঘর — FIFA-স্টাইল 32 Teams World Cup (৮ গ্রুপ, নকআউট ব্র্যাকেট), পয়েন্ট টেবিল, টিম র‍্যাংকিং, প্লেয়ার গাইড আর Season Pass Shop, সব এক জায়গায়।</p>
           <div class="hero-cta">
             <button class="btn btn-gold" data-nav="tournaments">টুর্নামেন্ট দেখুন</button>
             <button class="btn btn-ghost" data-nav="shop">Season Pass কিনুন</button>
@@ -372,16 +440,32 @@ function toast(msg){
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
 /* ---------------- Team registry (স্থায়ী ID) ---------------- */
-function regTeam(name){
+function regTeam(name, flag, code){
   name = (name||"").trim(); if(!name) return null;
   var ex = state.registry.find(function(t){ return t.name.toLowerCase() === name.toLowerCase(); });
-  if(ex) return ex;
+  if(ex){ if(flag) ex.flag = flag; if(code) ex.code = code; return ex; }
   state.teamSeq++;
-  var t = { id: "DLS-" + String(state.teamSeq).padStart(3,"0"), name: name };
+  var t = { id: "DLS-" + String(state.teamSeq).padStart(3,"0"), name: name, flag: flag || "", code: code || "" };
   state.registry.push(t);
   return t;
 }
 function teamName(id){ var t = state.registry.find(function(x){ return x.id===id; }); return t ? t.name : "TBD"; }
+function teamObj(id){ return state.registry.find(function(x){ return x.id===id; }); }
+function flagHtml(id, sm){
+  var t = teamObj(id);
+  var inner = t && t.flag ? esc(t.flag) : esc((t ? t.name : "TBD").replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase() || "??");
+  return '<span class="flag' + (sm ? " sm" : "") + '" aria-hidden="true">' + inner + "</span>";
+}
+function matchStatus(m){
+  if(m.status) return m.status;
+  return (m.hs!==null && m.as!==null) ? "finished" : "upcoming";
+}
+function statusPill(m){
+  var s = matchStatus(m);
+  if(s==="live") return '<span class="status live">Live</span>';
+  if(s==="finished") return '<span class="status fin">Finished</span>';
+  return '<span class="status up">Upcoming</span>';
+}
 
 /* ---------------- Tournament engine ---------------- */
 function computeTable(t, gname){
@@ -421,8 +505,12 @@ function koRounds(t){
   return [];
 }
 function koWinner(m){
-  if(!m || m.hs===null || m.as===null || m.hs===m.as) return "";
-  return m.hs > m.as ? m.home : m.away;
+  if(!m || m.hs===null || m.as===null) return "";
+  if(m.hs !== m.as) return m.hs > m.as ? m.home : m.away;
+  /* ড্র হলে পেনাল্টি শুটআউট */
+  if(m.ph!==null && m.ph!==undefined && m.pa!==null && m.pa!==undefined && m.ph !== m.pa)
+    return m.ph > m.pa ? m.home : m.away;
+  return "";
 }
 function generateKO(t){
   var q = qualifiers(t);
@@ -434,7 +522,7 @@ function generateKO(t){
   t.ko = t.ko.filter(function(m){ return m.round !== first; });
   pairs.forEach(function(p, i){
     if(!t.ko.some(function(m){ return m.round===first && m.home===p[0] && m.away===p[1]; }))
-      t.ko.push({ id: uid("ko"), round:first, home:p[0], away:p[1], hs:null, as:null, scorers:[] });
+      t.ko.push({ id: uid("ko"), round:first, home:p[0], away:p[1], hs:null, as:null, ph:null, pa:null, status:"upcoming", date:"", time:"", scorers:[] });
   });
   advanceKO(t);
   save(); render();
@@ -450,7 +538,7 @@ function advanceKO(t){
     for(var i=0;i<winners.length;i+=2){
       var h = winners[i], a = winners[i+1]; if(!a) continue;
       if(!t.ko.some(function(m){ return m.round===nxt && m.home===h && m.away===a; }))
-        t.ko.push({ id: uid("ko"), round:nxt, home:h, away:a, hs:null, as:null, scorers:[] });
+        t.ko.push({ id: uid("ko"), round:nxt, home:h, away:a, hs:null, as:null, ph:null, pa:null, status:"upcoming", date:"", time:"", scorers:[] });
     }
   }
   var fin = t.ko.find(function(m){ return m.round==="F"; });
@@ -461,7 +549,8 @@ function advanceKO(t){
       t.finalScore = fin.hs + " – " + fin.as;
       var key = t.id + "|" + t.season;
       if(!state.champions.some(function(c){ return c.key===key; })){
-        state.champions.unshift({ key:key, tid:t.id, tname:t.name, season:t.season, champion:teamName(w), runnerUp:teamName(t.runnerUp), finalScore:t.finalScore, when:new Date().toLocaleDateString("bn-BD") });
+        var gb = topScorers(t)[0];
+        state.champions.unshift({ key:key, tid:t.id, tname:t.name, season:t.season, champion:teamName(w), championId:w, runnerUp:teamName(t.runnerUp), finalScore:t.finalScore, goldenBoot: gb ? gb.player + " (" + gb.goals + " গোল)" : "", when:new Date().toLocaleDateString("bn-BD") });
         snapshotRanking();
       }
     }
@@ -593,7 +682,18 @@ function icons(name){
 function matchRow(m, t, isKO){
   var played = m.hs!==null && m.as!==null;
   var w = isKO ? koWinner(m) : "";
-  var sc = played ? m.hs + " – " + m.as : "vs";
+  var when = [m.date, m.time].filter(Boolean).join(" · ");
+  var head = '<div class="mcard-head"><span class="pill blue">' + (isKO ? roundName(m.round) : esc(m.group || "Match")) + "</span>" + statusPill(m) +
+    (when ? '<span class="when">' + esc(when) + "</span>" : "") + "</div>";
+  function row(id){
+    var cls = w ? (w===id ? " win" : " lose") : "";
+    var goal = played ? (id===m.home ? m.hs : m.as) : "–";
+    return '<div class="mrow' + cls + '">' + flagHtml(id) + '<span class="nm">' + esc(teamName(id)) + '</span><span class="goal">' + goal + "</span></div>";
+  }
+  var pens = "";
+  if(isKO && played && m.hs===m.as && m.ph!==null && m.ph!==undefined && m.pa!==null && m.pa!==undefined)
+    pens = '<div class="pens-line">পেনাল্টি শুটআউট: ' + esc(teamName(m.home)) + " " + m.ph + " – " + m.pa + " " + esc(teamName(m.away)) + (w ? " · জয়ী: <b style='color:var(--gold)'>" + esc(teamName(w)) + "</b>" : "") + "</div>";
+  else if(w) pens = '<div class="pens-line">জয়ী: <b style="color:var(--gold)">' + esc(teamName(w)) + "</b> — পরের রাউন্ডে উঠেছে</div>";
   var scorerHtml = "";
   if(m.scorers && m.scorers.length){
     scorerHtml = '<div class="scorers"><ul style="margin:0;padding-left:18px">' +
@@ -604,28 +704,29 @@ function matchRow(m, t, isKO){
     adminHtml = '<div class="scorers"><div class="frow">' +
       '<input type="number" min="0" id="hs-' + m.id + '" value="' + (m.hs===null?"":m.hs) + '" placeholder="H" aria-label="Home goals">' +
       '<input type="number" min="0" id="as-' + m.id + '" value="' + (m.as===null?"":m.as) + '" placeholder="A" aria-label="Away goals">' +
+      (isKO ? '<input type="number" min="0" id="ph-' + m.id + '" value="' + (m.ph==null?"":m.ph) + '" placeholder="Pen H" aria-label="Penalty home"><input type="number" min="0" id="pa-' + m.id + '" value="' + (m.pa==null?"":m.pa) + '" placeholder="Pen A" aria-label="Penalty away">' : "") +
+      '<select id="ms-' + m.id + '" aria-label="Match status">' +
+        ["upcoming","live","finished"].map(function(s){ return '<option value="' + s + '"' + (matchStatus(m)===s ? " selected" : "") + ">" + s.toUpperCase() + "</option>"; }).join("") + "</select>" +
       '<button class="btn btn-gold btn-sm" onclick="setScore(\'' + t.id + '\',\'' + m.id + '\',' + (isKO?"true":"false") + ')">স্কোর সেভ</button>' +
       '<button class="btn btn-danger btn-sm" onclick="delMatch(\'' + t.id + '\',\'' + m.id + '\',' + (isKO?"true":"false") + ')">মুছুন</button></div>' +
-      '<div class="frow" style="margin-top:8px"><input id="sp-' + m.id + '" placeholder="গোলদাতার নাম" style="flex:1;min-width:130px">' +
+      '<div class="frow" style="margin-top:8px"><input type="date" id="md-' + m.id + '" value="' + esc(m.date||"") + '"><input type="time" id="mt-' + m.id + '" value="' + esc(m.time||"") + '">' +
+      '<input id="sp-' + m.id + '" placeholder="গোলদাতার নাম" style="flex:1;min-width:130px">' +
       '<select id="st-' + m.id + '">' + [m.home,m.away].map(function(x){ return '<option value="' + x + '">' + esc(teamName(x)) + "</option>"; }).join("") + "</select>" +
       '<input type="number" min="1" value="1" id="sg-' + m.id + '" aria-label="Goals">' +
-      '<button class="btn btn-ghost btn-sm" onclick="addScorer(\'' + t.id + '\',\'' + m.id + '\',' + (isKO?"true":"false") + ')">+ গোলদাতা</button></div></div>';
+      '<button class="btn btn-ghost btn-sm" onclick="addScorer(\'' + t.id + '\',\'' + m.id + '\',' + (isKO?"true":"false") + ')">+ গোলদাতা</button></div>' +
+      (isKO ? '<p style="color:var(--muted);font-size:.84rem;margin:8px 0 0">নকআউটে স্কোর ড্র হলে Pen H / Pen A-তে পেনাল্টি শুটআউটের ফল দিন — জয়ী অটো পরের রাউন্ডে যাবে। (এক্সট্রা টাইমের গোল মূল স্কোরেই যোগ করুন।)</p>' : "") + "</div>";
   }
-  return '<div class="match"><span class="tm r">' + esc(teamName(m.home)) + '</span>' +
-    '<span class="sc' + (w && w===m.home ? " win":"") + '">' + sc + "</span>" +
-    '<span class="tm">' + esc(teamName(m.away)) + "</span>" +
-    (w ? '<span class="pill gold">Winner: ' + esc(teamName(w)) + "</span>" : "") +
-    scorerHtml + adminHtml + "</div>";
+  return '<div class="mcard">' + head + row(m.home) + row(m.away) + pens + scorerHtml + adminHtml + "</div>";
 }
 function pointsTableHtml(t, gname){
   var rows = computeTable(t, gname);
   if(!rows.length) return '<div class="empty">এই গ্রুপে এখনো কোনো টিম যোগ হয়নি।</div>';
   var body = rows.map(function(r, i){
-    return "<tr" + (i<2 ? ' class="q"' : "") + '><td class="rk">' + (i+1) + '</td><td class="team">' + esc(r.name || teamName(r.id)) + ' <span class="pill">' + r.id + '</span></td><td>' +
+    return "<tr" + (i<2 ? ' class="q"' : "") + '><td class="rk">' + (i+1) + '</td><td class="team"><span style="display:inline-flex;align-items:center;gap:7px">' + flagHtml(r.id, true) + esc(r.name || teamName(r.id)) + '</span> <span class="pill">' + r.id + '</span></td><td>' +
       r.p + "</td><td>" + r.w + "</td><td>" + r.d + "</td><td>" + r.l + "</td><td>" + r.gf + "</td><td>" + r.ga + "</td><td>" +
       (r.gd>0?"+":"") + r.gd + "</td><td><b>" + r.pts + "</b></td></tr>";
   }).join("");
-  return '<div class="tblwrap"><table><thead><tr><th>#</th><th class="team">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>' + body + "</tbody></table></div>";
+  return '<div class="tblwrap"><table><thead><tr><th>#</th><th class="team">Team</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead><tbody>' + body + "</tbody></table></div>";
 }
 
 /* ---------------- Home ---------------- */
@@ -689,8 +790,14 @@ function renderTournaments(){
 function renderTournament(){
   var t = state.tournaments[currentT];
   var tabs = [ ["overview","Overview"], ["teams","Teams"], ["groups","Groups & Points Table"], ["fixtures","Fixtures"], ["ko","Knockout"], ["scorers","Top Scorers"] ];
-  var html = '<button class="btn btn-ghost btn-sm" data-nav="tournaments">← সব টুর্নামেন্ট</button>' +
-    '<div class="sec-head" style="margin-top:12px"><h2>' + esc(t.name) + '</h2><p>' + esc(t.season) + " · " + t.teams.length + "/" + t.size + ' টিম · ' + t.groupCount + ' গ্রুপ</p></div>' +
+  var html = '<button class="btn btn-ghost btn-sm" data-nav="tournaments">← সব টুর্নামেন্ট</button>';
+  if(t.id==="wc"){
+    html += '<div class="wc-hero" style="margin-top:14px"><span class="hero-tag">FIFA World Cup Style · 32 Teams</span>' +
+      '<h2>DLS World <span>Cup</span></h2>' +
+      '<p style="color:#d5e0ee;max-width:640px;margin:8px 0 0">৮টি গ্রুপ (A–H), প্রতি গ্রুপে ৪ টিম। গ্রুপের সেরা ২ টিম যাবে Round of 16-তে — তারপর Quarter Final, Semi Final আর Final। পয়েন্ট টেবিল, কোয়ালিফিকেশন আর ব্র্যাকেট — সব স্কোর থেকে অটো আপডেট হয়।</p>' +
+      '<div class="wc-format"><span class="wc-step"><b>32</b>Teams</span><span class="wc-arrow">→</span><span class="wc-step"><b>8</b>Groups A–H</span><span class="wc-arrow">→</span><span class="wc-step"><b>16</b>Round of 16</span><span class="wc-arrow">→</span><span class="wc-step"><b>8</b>Quarter Final</span><span class="wc-arrow">→</span><span class="wc-step"><b>4</b>Semi Final</span><span class="wc-arrow">→</span><span class="wc-step"><b>🏆</b>Final</span></div></div>';
+  }
+  html += '<div class="sec-head" style="margin-top:12px"><h2>' + esc(t.name) + '</h2><p>' + esc(t.season) + " · " + t.teams.length + "/" + t.size + ' টিম · ' + t.groupCount + ' গ্রুপ</p></div>' +
     '<div class="tabs">' + tabs.map(function(x){ return '<button class="' + (currentTab===x[0]?"on":"") + '" onclick="setTab(\'' + x[0] + '\')">' + x[1] + "</button>"; }).join("") + "</div>";
   if(currentTab==="overview") html += tabOverview(t);
   if(currentTab==="teams") html += tabTeams(t);
@@ -710,8 +817,10 @@ function tabOverview(t){
     '<div class="stat"><b>' + goals + '</b><span>মোট গোল</span></div>' +
     '<div class="stat"><b>' + qualifiers(t).length + '</b><span>নকআউটে কোয়ালিফাই</span></div></div>';
   if(t.champion){
-    h += '<div class="champ-box"><span class="trophy">' + icons("trophy") + '</span><h3>চ্যাম্পিয়ন: ' + esc(teamName(t.champion)) + "</h3>" +
+    var gbTop = topScorers(t)[0];
+    h += '<div class="champ-box"><span class="trophy">' + icons("trophy") + '</span><div style="display:flex;justify-content:center;margin-bottom:6px">' + flagHtml(t.champion) + '</div><h3>চ্যাম্পিয়ন: ' + esc(teamName(t.champion)) + "</h3>" +
       '<p style="color:var(--muted);margin:4px 0">রানার-আপ: ' + esc(teamName(t.runnerUp)) + " · ফাইনাল স্কোর: " + esc(t.finalScore) + " · " + esc(t.season) + "</p></div>";
+    if(gbTop) h += '<div class="goldenboot"><span style="font-size:2rem" aria-hidden="true">👟</span><div><h3>Golden Boot Winner</h3><p style="margin:2px 0;color:#e8ddba"><b>' + esc(gbTop.player) + "</b> · " + esc(teamName(gbTop.team)) + " · " + gbTop.goals + " গোল — টুর্নামেন্টের সর্বোচ্চ গোলদাতা</p></div></div>";
   } else {
     h += '<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">টুর্নামেন্টের অবস্থা</h3><p style="color:var(--muted);margin:0">' +
       (t.teams.length < t.size ? "টিম রেজিস্ট্রেশন চলছে — " + (t.size - t.teams.length) + "টি জায়গা বাকি। অংশ নিতে Facebook পেজে মেসেজ করুন।" : "সব টিম পূর্ণ। গ্রুপ পর্বের ম্যাচগুলো দেখুন Groups ট্যাবে।") + "</p></div>";
@@ -733,13 +842,15 @@ function tabOverview(t){
 function tabTeams(t){
   var h = "";
   if(isAdmin){
-    h += '<div class="form"><h3>টিম যোগ করুন (Admin)</h3><div class="frow"><input id="new-team" placeholder="টিমের নাম লিখুন" style="flex:1;min-width:180px">' +
+    h += '<div class="form"><h3>টিম রেজিস্ট্রেশন (Admin)</h3><div class="frow"><input id="new-team" placeholder="টিমের নাম লিখুন" style="flex:1;min-width:180px">' +
+      '<input id="new-flag" placeholder="ফ্ল্যাগ ইমোজি (যেমন 🇧🇩)" style="width:170px">' +
       '<button class="btn btn-gold btn-sm" onclick="addTeam(\'' + t.id + '\')">+ টিম যোগ করুন</button></div>' +
-      '<p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">নতুন টিম অটোমেটিক স্থায়ী Team ID (যেমন DLS-001) পাবে — এই ID সব টুর্নামেন্টে একই থাকবে।</p></div>';
+      '<p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">নতুন টিম অটোমেটিক স্থায়ী Team ID (যেমন DLS-001) পাবে — এই ID সব টুর্নামেন্টে একই থাকবে। ফ্ল্যাগ না দিলে টিমের নামের আদ্যক্ষর লোগো হিসেবে দেখাবে।</p></div>';
   }
   if(!t.teams.length) return h + '<div class="empty">এখনো কোনো টিম যোগ হয়নি।</div>';
   h += '<div class="grid grid-3">' + t.teams.map(function(id){
-    return '<div class="card" style="padding:16px"><b style="font-size:1.1rem">' + esc(teamName(id)) + '</b> <span class="pill">' + id + "</span>" +
+    var grp = ""; t.groups.forEach(function(g){ if(g.teams.includes(id)) grp = g.name; });
+    return '<div class="card" style="padding:16px"><div style="display:flex;align-items:center;gap:10px">' + flagHtml(id) + '<b style="font-size:1.1rem">' + esc(teamName(id)) + '</b></div><div style="margin-top:8px"><span class="pill">' + id + "</span>" + (grp ? ' <span class="pill blue">' + esc(grp) + "</span>" : "") + "</div>" +
       (isAdmin ? '<div style="margin-top:10px"><button class="btn btn-danger btn-sm" onclick="removeTeam(\'' + t.id + '\',\'' + id + '\')">সরিয়ে দিন</button></div>' : "") + "</div>";
   }).join("") + "</div>";
   return h;
@@ -747,18 +858,49 @@ function tabTeams(t){
 function tabGroups(t){
   var h = "";
   if(isAdmin){
-    h += '<div class="form"><h3>গ্রুপ তৈরি (Admin)</h3><div class="frow">' +
+    h += '<div class="form"><h3>গ্রুপ ও ফিক্সচার তৈরি (Admin)</h3><div class="frow">' +
       '<button class="btn btn-gold btn-sm" onclick="makeGroups(\'' + t.id + '\')">অটো গ্রুপ বানান (' + t.groupCount + ' গ্রুপ)</button>' +
-      '<span style="color:var(--muted);font-size:.9rem">টিমগুলো সাজানো ক্রমে গ্রুপে ভাগ হবে। গ্রুপ বানানোর পর Fixtures ট্যাব থেকে ম্যাচ যোগ করুন।</span></div></div>';
+      '<button class="btn btn-blue btn-sm" onclick="genRoundRobin(\'' + t.id + '\')">রাউন্ড-রবিন ফিক্সচার বানান</button>' +
+      '<span style="color:var(--muted);font-size:.9rem">প্রতিটি গ্রুপে ৪টি টিম; প্রতিটি টিম গ্রুপের বাকি ৩ টিমের সঙ্গে খেলবে (মোট ৬ ম্যাচ/গ্রুপ)। সেরা ২ টিম নকআউটে যাবে। টাইব্রেকার: পয়েন্ট → GD → GF → নাম।</span></div></div>';
   }
-  if(!t.groups.length) return h + '<div class="empty">এখনো গ্রুপ তৈরি হয়নি।</div>';
-  h += t.groups.map(function(g){
+  if(!t.groups.length){
+    if(t.id==="wc"){
+      h += '<div class="group-grid">' + "ABCDEFGH".split("").map(function(L){
+        return '<div class="gcard"><div class="gcard-head"><h3>Group ' + L + '</h3><span class="sub">৪ টিম · সেরা ২ → Round of 16</span></div>' +
+          '<div style="padding:14px 16px;color:var(--muted)">টিম ড্র এখনো হয়নি — Admin টিম যোগ করে গ্রুপ বানালেই এখানে টিম, পয়েন্ট টেবিল ও ফিক্সচার দেখা যাবে।<div style="margin-top:10px;display:grid;gap:6px">' +
+          [1,2,3,4].map(function(n){ return '<div style="display:flex;align-items:center;gap:8px"><span class="flag sm">?</span><span>TBD — Slot ' + n + "</span></div>"; }).join("") + "</div></div></div>";
+      }).join("") + "</div>";
+      return h;
+    }
+    return h + '<div class="empty">এখনো গ্রুপ তৈরি হয়নি।</div>';
+  }
+  h += '<div class="group-grid">' + t.groups.map(function(g){
     var gm = t.matches.filter(function(m){ return m.group===g.name; });
-    return '<div style="margin-bottom:26px"><h3 style="font-size:1.3rem;color:var(--volt);margin-bottom:10px">' + esc(g.name) + '</h3>' +
+    var q = computeTable(t, g.name).slice(0,2);
+    return '<div class="gcard"><div class="gcard-head"><h3>' + esc(g.name) + '</h3><span class="sub">' + g.teams.length + ' টিম · ' + gm.length + ' ম্যাচ</span></div>' +
       pointsTableHtml(t, g.name) +
-      (gm.length ? '<div style="margin-top:12px">' + gm.map(function(m){ return matchRow(m, t, false); }).join("") + "</div>" : '<p style="color:var(--muted)">এই গ্রুপে এখনো ফিক্সচার যোগ হয়নি।</p>') + "</div>";
-  }).join("");
+      '<div class="qbar"><span><span class="qdot"></span>নীল সারি = নকআউটে কোয়ালিফাই</span>' + (q.length ? "<span>এখন পর্যন্ত: <b style='color:var(--text)'>" + q.map(function(r){ return esc(teamName(r.id)); }).join(", ") + "</b></span>" : "") + "</div>" +
+      (gm.length ? '<div class="gfix"><h4>Fixtures & Results</h4>' + gm.map(function(m){ return matchRow(m, t, false); }).join("") + "</div>" : '<p style="color:var(--muted);padding:0 16px 14px">এই গ্রুপে এখনো ফিক্সচার যোগ হয়নি — Admin রাউন্ড-রবিন ফিক্সচার বানাতে পারেন।</p>') + "</div>";
+  }).join("") + "</div>";
   return h;
+}
+function genRoundRobin(tid){
+  var t = state.tournaments[tid];
+  if(!t.groups.length){ toast("আগে গ্রুপ বানান।"); return; }
+  var made = 0;
+  t.groups.forEach(function(g){
+    var ids = g.teams;
+    var pairs = [[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+    pairs.forEach(function(p){
+      var h = ids[p[0]], a = ids[p[1]];
+      if(!h || !a) return;
+      if(t.matches.some(function(m){ return m.group===g.name && ((m.home===h && m.away===a) || (m.home===a && m.away===h)); })) return;
+      t.matches.push({ id: uid("m"), group:g.name, home:h, away:a, hs:null, as:null, status:"upcoming", date:"", time:"", scorers:[] });
+      made++;
+    });
+  });
+  save(); currentTab = "groups"; render();
+  toast(made ? made + "টি ফিক্সচার তৈরি হয়েছে।" : "সব ফিক্সচার আগেই তৈরি ছিল।");
 }
 function tabFixtures(t){
   var h = "";
@@ -767,6 +909,7 @@ function tabFixtures(t){
     var gopts = t.groups.map(function(g){ return '<option value="' + esc(g.name) + '">' + esc(g.name) + "</option>"; }).join("");
     h += '<div class="form"><h3>গ্রুপ ম্যাচ যোগ করুন (Admin)</h3><div class="frow">' +
       '<select id="fx-group">' + gopts + '</select><select id="fx-home">' + opts + '</select><span>vs</span><select id="fx-away">' + opts + "</select>" +
+      '<input type="date" id="fx-date" aria-label="Match date"><input type="time" id="fx-time" aria-label="Match time">' +
       '<button class="btn btn-gold btn-sm" onclick="addFixture(\'' + t.id + '\')">+ ফিক্সচার যোগ</button></div>' +
       (t.groups.length ? "" : '<p style="color:var(--red);margin:8px 0 0">আগে Groups ট্যাব থেকে গ্রুপ বানান।</p>') + "</div>";
   }
@@ -781,29 +924,68 @@ function tabFixtures(t){
   return h;
 }
 function roundName(r){ return { R16:"Round of 16", QF:"Quarter Final", SF:"Semi Final", F:"Final" }[r] || r; }
+var bracketTab = "R16";
+function setBracketTab(r){ bracketTab = r; render(); }
+function bracketMatchHtml(m, t){
+  var played = m.hs!==null && m.as!==null;
+  var w = koWinner(m);
+  function brow(id){
+    var g = played ? (id===m.home ? m.hs : m.as) : "–";
+    return '<div class="brow' + (w===id ? " win" : "") + '">' + flagHtml(id, true) + '<span class="nm">' + esc(teamName(id)) + '</span><span class="bs">' + g + "</span></div>";
+  }
+  var meta = '<div class="bmeta">' + statusPill(m) +
+    (m.date ? '<span style="color:var(--muted);font-size:.8rem">' + esc(m.date) + (m.time ? " · " + esc(m.time) : "") + "</span>" : "") +
+    (played && m.hs===m.as && m.ph!=null && m.pa!=null ? '<span style="color:var(--muted);font-size:.8rem">Pens ' + m.ph + "–" + m.pa + "</span>" : "") + "</div>";
+  return '<div class="bmatch">' + brow(m.home) + brow(m.away) + meta + "</div>";
+}
 function tabKO(t){
   var h = "";
   if(isAdmin){
     h += '<div class="form"><h3>নকআউট পরিচালনা (Admin)</h3><div class="frow">' +
-      '<button class="btn btn-gold btn-sm" onclick="genKO(\'' + t.id + '\')">কোয়ালিফাইড টিম দিয়ে নকআউট বানান</button>' +
-      '<span style="color:var(--muted);font-size:.9rem">প্রতিটি গ্রুপের সেরা ২ টিম কোয়ালিফাই করে। স্কোর দিলেই Winner অটো পরের রাউন্ডে যাবে; ফাইনাল শেষ হলে চ্যাম্পিয়ন অটো ঘোষণা হবে।</span></div></div>';
+      '<button class="btn btn-gold btn-sm" onclick="genKO(\'' + t.id + '\')">কোয়ালিফাইড টিম দিয়ে ব্র্যাকেট বানান</button>' +
+      '<span style="color:var(--muted);font-size:.9rem">প্রতিটি গ্রুপের সেরা ২ টিম কোয়ালিফাই করে (World Cup-এ মোট ১৬)। স্কোর দিলেই Winner অটো পরের রাউন্ডে যাবে; ড্র হলে পেনাল্টি শুটআউটের ফল দিন; ফাইনাল শেষ হলে চ্যাম্পিয়ন অটো ঘোষণা হবে।</span></div></div>';
   }
   var rounds = koRounds(t);
-  if(!t.ko.length) return h + '<div class="empty">নকআউট পর্ব এখনো শুরু হয়নি। গ্রুপ পর্ব শেষ হলে এখানে কোয়ার্টার-ফাইনাল, সেমি-ফাইনাল ও ফাইনালের ফিক্সচার দেখা যাবে।</div>';
-  h += '<div class="bracket">' + rounds.map(function(r){
-    var ms = t.ko.filter(function(m){ return m.round===r; });
-    if(!ms.length) return "";
-    return '<div class="round"><h3>' + roundName(r) + "</h3>" + ms.map(function(m){ return matchRow(m, t, true); }).join("") + "</div>";
-  }).join("") + "</div>";
+  var allRounds = t.size>=32 ? ["R16","QF","SF","F"] : rounds;
+  if(bracketTab!=="ALL" && !allRounds.includes(bracketTab)) bracketTab = allRounds[0] || "ALL";
+  if(!t.ko.length){
+    h += '<div class="empty">নকআউট পর্ব এখনো শুরু হয়নি। গ্রুপ পর্ব শেষ হলে প্রতিটি গ্রুপের সেরা ২ টিম নিয়ে এখানে FIFA-স্টাইল ব্র্যাকেট তৈরি হবে — Round of 16 থেকে Final পর্যন্ত।</div>';
+  } else {
+    /* Mobile round tabs */
+    h += '<div class="tabs" role="tablist">' + allRounds.map(function(r){
+      return '<button class="' + (bracketTab===r ? "on" : "") + '" onclick="setBracketTab(\'' + r + '\')">' + roundName(r) + "</button>";
+    }).join("") + '<button class="' + (bracketTab==="ALL" ? "on" : "") + '" onclick="setBracketTab(\'ALL\')">সব রাউন্ড</button></div>';
+    h += '<div class="bracket-scroll"><div class="bracket2">' + allRounds.map(function(r){
+      var ms = t.ko.filter(function(m){ return m.round===r; });
+      var hide = (bracketTab!=="ALL" && bracketTab!==r) ? " mhide" : "";
+      var body = ms.length ? ms.map(function(m){ return bracketMatchHtml(m, t); }).join("")
+        : '<div class="bmatch"><div class="brow"><span class="nm" style="color:var(--muted)">TBD — আগের রাউন্ডের জয়ী</span></div><div class="brow"><span class="nm" style="color:var(--muted)">TBD — আগের রাউন্ডের জয়ী</span></div></div>';
+      return '<div class="bcol' + hide + '"><h3>' + roundName(r) + '</h3><div class="bcol-body">' + body + "</div></div>";
+    }).join("") +
+    '<div class="bcol bchamp' + (bracketTab!=="ALL" && bracketTab!=="F" ? " mhide" : "") + '"><h3>Champion</h3>' +
+      (t.champion
+        ? '<div class="champ-box"><span class="trophy">' + icons("trophy") + "</span><div style='display:flex;justify-content:center;margin-bottom:6px'>" + flagHtml(t.champion) + '</div><h3 style="font-size:1.6rem">' + esc(teamName(t.champion)) + '</h3><p style="color:var(--muted);margin:4px 0">ফাইনাল: ' + esc(t.finalScore) + "</p></div>"
+        : '<div class="bmatch" style="text-align:center;color:var(--muted);padding:22px 12px">🏆<br>ফাইনালের জয়ী এখানে চ্যাম্পিয়ন হবে</div>') +
+      "</div></div></div>";
+    /* Detailed editable match cards under bracket */
+    h += '<h3 style="font-size:1.3rem;color:var(--volt);margin:20px 0 10px">সব নকআউট ম্যাচ — বিস্তারিত</h3>' +
+      allRounds.map(function(r){
+        var ms = t.ko.filter(function(m){ return m.round===r; });
+        if(!ms.length) return "";
+        return '<h4 style="margin:14px 0 8px;font-family:\'Barlow Condensed\',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)">' + roundName(r) + "</h4>" + ms.map(function(m){ return matchRow(m, t, true); }).join("");
+      }).join("");
+  }
   if(t.champion){
-    h += '<div class="champ-box" style="margin-top:18px"><span class="trophy">' + icons("trophy") + '</span><h3>চ্যাম্পিয়ন: ' + esc(teamName(t.champion)) + '</h3><p style="color:var(--muted);margin:4px 0">রানার-আপ: ' + esc(teamName(t.runnerUp)) + " · ফাইনাল: " + esc(t.finalScore) + "</p></div>";
+    var gb = topScorers(t)[0];
+    h += '<div class="champ-box" style="margin-top:18px"><span class="trophy">' + icons("trophy") + '</span><div style="display:flex;justify-content:center;margin-bottom:6px">' + flagHtml(t.champion) + '</div><h3>চ্যাম্পিয়ন: ' + esc(teamName(t.champion)) + '</h3><p style="color:var(--muted);margin:4px 0">রানার-আপ: ' + esc(teamName(t.runnerUp)) + " · ফাইনাল: " + esc(t.finalScore) + (gb ? "<br>Golden Boot: " + esc(gb.player) + " (" + esc(teamName(gb.team)) + ") — " + gb.goals + " গোল" : "") + "</p></div>";
   }
   return h;
 }
 function tabScorers(t){
   var sc = topScorers(t);
   if(!sc.length) return '<div class="empty">এখনো কোনো গোলদাতা রেকর্ড হয়নি। ম্যাচের স্কোরের সঙ্গে গোলদাতা যোগ করলেই তালিকা এখানে তৈরি হবে।</div>';
-  return '<div class="tblwrap"><table><thead><tr><th>#</th><th class="team">Player</th><th class="team">Team</th><th>Goals</th></tr></thead><tbody>' +
+  var boot = '<div class="goldenboot" style="margin:0 0 16px"><span style="font-size:2rem" aria-hidden="true">👟</span><div><h3>Golden Boot — শীর্ষে ' + esc(sc[0].player) + '</h3><p style="margin:2px 0;color:#e8ddba">' + esc(teamName(sc[0].team)) + " · " + sc[0].goals + " গোল</p></div></div>";
+  return boot + '<div class="tblwrap"><table><thead><tr><th>#</th><th class="team">Player</th><th class="team">Team</th><th>Goals</th></tr></thead><tbody>' +
     sc.map(function(s,i){ return "<tr" + (i===0 ? ' class="champ"' : "") + '><td class="rk">' + (i+1) + '</td><td class="team">' + esc(s.player) + '</td><td class="team">' + esc(teamName(s.team)) + "</td><td><b>" + s.goals + "</b></td></tr>"; }).join("") +
     "</tbody></table></div>";
 }
@@ -822,7 +1004,7 @@ function addTeam(tid){
   var name = inp.value.trim(); if(!name){ toast("টিমের নাম লিখুন।"); return; }
   var t = state.tournaments[tid];
   if(t.teams.length >= t.size){ toast("এই টুর্নামেন্টে আর জায়গা নেই (" + t.size + " টিম পূর্ণ)।"); return; }
-  var tm = regTeam(name);
+  var tm = regTeam(name, (document.getElementById("new-flag")||{}).value || "");
   if(t.teams.includes(tm.id)){ toast("এই টিম ইতিমধ্যে যোগ হয়েছে।"); return; }
   t.teams.push(tm.id); save(); render(); toast(tm.name + " যোগ হয়েছে (" + tm.id + ")");
 }
@@ -850,7 +1032,8 @@ function addFixture(tid){
   var a = document.getElementById("fx-away").value;
   if(!g){ toast("আগে গ্রুপ বানান।"); return; }
   if(h===a){ toast("একই টিম নিজের বিরুদ্ধে খেলতে পারে না।"); return; }
-  t.matches.push({ id: uid("m"), group:g, home:h, away:a, hs:null, as:null, scorers:[] });
+  var dEl = document.getElementById("fx-date"), tEl = document.getElementById("fx-time");
+  t.matches.push({ id: uid("m"), group:g, home:h, away:a, hs:null, as:null, status:"upcoming", date: dEl ? dEl.value : "", time: tEl ? tEl.value : "", scorers:[] });
   save(); currentTab = "fixtures"; render(); toast("ফিক্সচার যোগ হয়েছে।");
 }
 function findMatch(t, mid, isKO){ return (isKO ? t.ko : t.matches).find(function(m){ return m.id===mid; }); }
@@ -860,11 +1043,22 @@ function setScore(tid, mid, isKO){
   var hs = document.getElementById("hs-" + mid).value, as = document.getElementById("as-" + mid).value;
   m.hs = hs==="" ? null : Math.max(0, parseInt(hs,10)||0);
   m.as = as==="" ? null : Math.max(0, parseInt(as,10)||0);
+  var stEl = document.getElementById("ms-" + mid); if(stEl) m.status = stEl.value;
+  var dEl = document.getElementById("md-" + mid); if(dEl) m.date = dEl.value;
+  var tEl = document.getElementById("mt-" + mid); if(tEl) m.time = tEl.value;
+  if(m.hs!==null && m.as!==null && m.status!=="live") m.status = "finished";
+  if(m.hs===null || m.as===null){ if(m.status==="finished") m.status = "upcoming"; }
   if(isKO){
-    if(m.hs!==null && m.as!==null && m.hs===m.as){ toast("নকআউটে ড্র হয় না — জয়ী নির্ধারণে স্কোর বদলান (পেনাল্টি মিলিয়ে চূড়ান্ত স্কোর দিন)।"); m.hs=null; m.as=null; save(); render(); return; }
+    var phEl = document.getElementById("ph-" + mid), paEl = document.getElementById("pa-" + mid);
+    if(phEl){ m.ph = phEl.value==="" ? null : Math.max(0, parseInt(phEl.value,10)||0); }
+    if(paEl){ m.pa = paEl.value==="" ? null : Math.max(0, parseInt(paEl.value,10)||0); }
+    if(m.hs!==null && m.as!==null && m.hs===m.as && !koWinner(m)){
+      toast("স্কোর ড্র — জয়ী নির্ধারণে পেনাল্টি শুটআউটের ফল (Pen H / Pen A) দিন।");
+      save(); render(); return;
+    }
     advanceKO(t);
   }
-  save(); render(); toast("স্কোর সেভ হয়েছে — পয়েন্ট টেবিল আপডেট হয়েছে।");
+  save(); render(); toast("স্কোর সেভ হয়েছে — পয়েন্ট টেবিল ও কোয়ালিফিকেশন আপডেট হয়েছে।");
 }
 function delMatch(tid, mid, isKO){
   var t = state.tournaments[tid];
@@ -1028,12 +1222,12 @@ function renderChampions(){
   if(!cur){
     h += '<div class="empty">এখনো কোনো টুর্নামেন্টের ফাইনাল শেষ হয়নি। প্রথম চ্যাম্পিয়ন ঘোষণা হলেই তার নাম এখানে সোনালি অক্ষরে থাকবে।</div>';
   } else {
-    h += '<div class="champ-box"><span class="trophy">' + icons("crown") + '</span><p class="pill gold" style="margin-bottom:8px">Current Champion</p><h3>' + esc(cur.champion) + "</h3>" +
-      '<p style="color:var(--muted);margin:4px 0">' + esc(cur.tname) + " · " + esc(cur.season) + "<br>রানার-আপ: " + esc(cur.runnerUp) + " · ফাইনাল স্কোর: " + esc(cur.finalScore) + "</p></div>";
+    h += '<div class="champ-box"><span class="trophy">' + icons("crown") + '</span><p class="pill gold" style="margin-bottom:8px">Current Champion</p>' + (cur.championId ? '<div style="display:flex;justify-content:center;margin-bottom:6px">' + flagHtml(cur.championId) + "</div>" : "") + '<h3>' + esc(cur.champion) + "</h3>" +
+      '<p style="color:var(--muted);margin:4px 0">' + esc(cur.tname) + " · " + esc(cur.season) + "<br>রানার-আপ: " + esc(cur.runnerUp) + " · ফাইনাল স্কোর: " + esc(cur.finalScore) + (cur.goldenBoot ? "<br>Golden Boot: " + esc(cur.goldenBoot) : "") + "</p></div>";
     if(state.champions.length > 1){
       h += '<h3 style="font-size:1.3rem;margin:22px 0 10px">Previous Champions</h3><div class="grid grid-3">' +
         state.champions.slice(1).map(function(c){
-          return '<div class="card"><span class="pill">' + esc(c.season) + '</span><h3 style="font-size:1.25rem;margin:8px 0 4px">' + esc(c.champion) + '</h3><p style="color:var(--muted);margin:0">' + esc(c.tname) + "<br>রানার-আপ: " + esc(c.runnerUp) + " · ফাইনাল: " + esc(c.finalScore) + "</p></div>";
+          return '<div class="card"><span class="pill">' + esc(c.season) + '</span><h3 style="font-size:1.25rem;margin:8px 0 4px">' + esc(c.champion) + '</h3><p style="color:var(--muted);margin:0">' + esc(c.tname) + "<br>রানার-আপ: " + esc(c.runnerUp) + " · ফাইনাল: " + esc(c.finalScore) + (c.goldenBoot ? "<br>Golden Boot: " + esc(c.goldenBoot) : "") + "</p></div>";
         }).join("") + "</div>";
     }
   }
