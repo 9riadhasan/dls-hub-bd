@@ -358,7 +358,7 @@
       .home-menu-head h2::before{content:"";display:inline-block;width:10px;height:.72em;background:var(--volt);transform:skewX(-16deg);margin-right:11px}
       .home-menu-head p{color:var(--muted);margin:0;font-size:.95rem}
       .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-      .menu-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:20px 12px 16px;color:var(--text);font:inherit;cursor:pointer;width:100%;min-height:148px;justify-content:center;transition:border-color .15s,background .15s}
+      .menu-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:16px 10px 14px;color:var(--text);font:inherit;cursor:pointer;width:100%;min-height:110px;justify-content:center;transition:border-color .15s,background .15s}
       .menu-cell:hover,.menu-cell:focus-visible{border-color:var(--volt);background:linear-gradient(180deg,#0d2a5c,#061631)}
       .menu-cell .m-ic{width:54px;height:54px;border-radius:12px;background:#041a33;border:1px solid #155e75;display:grid;place-items:center;color:var(--volt);font-size:1.55rem;line-height:1}
       .menu-cell .m-ic.gold{color:var(--gold);border-color:#8a6d1f;background:#241a02}
@@ -379,7 +379,7 @@
       @media (max-width:900px){.tourn-grid{grid-template-columns:1fr 1fr}}
       @media (max-width:640px){
         .menu-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-        .menu-cell{min-height:138px;padding:16px 10px 14px}
+        .menu-cell{min-height:104px;padding:14px 8px 12px}
         .menu-cell .m-ic{width:48px;height:48px;font-size:1.4rem}
         .menu-cell h3{font-size:1.02rem}
         .menu-grid .menu-cell:last-child{grid-column:span 2}
@@ -491,7 +491,7 @@
         <div class="wrap hero-in">
           <span class="hero-tag">Dream League Soccer &middot; বাংলাদেশ</span>
           <h1>DLS Hub <span>BD</span></h1>
-          <p>এখানে সব টুর্নামেন্টের <b>ম্যাচের ফলাফল, পয়েন্ট টেবিল আর চ্যাম্পিয়ন</b> দেখতে পাবেন। নিচ থেকে একটা টুর্নামেন্ট বেছে নিন — বাকিটা খুব সহজ।</p>
+          <p>ফলাফল · পয়েন্ট টেবিল · চ্যাম্পিয়ন</p>
           <div class="hero-cta">
             <button class="btn btn-gold" data-nav="tournaments">👇 টুর্নামেন্ট বেছে নিন</button>
             <button class="btn btn-ghost" data-nav="tournament" data-tid="wc">🏆 বিশ্বকাপ দেখুন</button>
@@ -510,8 +510,7 @@
 
     <footer>
       <div class="wrap">
-        <p style="margin:0 0 6px"><b style="color:var(--text)">DLS Hub BD</b> — বাংলাদেশের Dream League Soccer খেলোয়াড়দের কমিউনিটি।</p>
-        <p style="margin:0">টুর্নামেন্টে খেলতে চাইলে আমাদের Facebook পেজে মেসেজ করুন।</p>
+        <p style="margin:0"><b style="color:var(--text)">DLS Hub BD</b> · খেলতে চাইলে Facebook পেজে মেসেজ করুন।</p>
         <p style="margin:14px 0 0;text-align:right"><button class="footer-admin" id="adminBtn" title="শুধু পরিচালকদের জন্য">Admin</button></p>
       </div>
     </footer>
@@ -519,7 +518,7 @@
     <dialog id="loginDlg">
       <form method="dialog">
         <h2 style="font-size:1.4rem;margin-bottom:6px">Admin Login</h2>
-        <p style="color:var(--muted);margin:0 0 12px" id="loginHint">এটা শুধু টুর্নামেন্ট পরিচালকদের (Admin) জন্য। সাধারণ দর্শকদের এখানে লগইন করার দরকার নেই — আপনারা এমনিতেই সব দেখতে পারবেন।</p>
+        <p style="color:var(--muted);margin:0 0 12px" id="loginHint">শুধু Admin-এর জন্য।</p>
         <div id="localLogin">
           <div id="localLoginExisting">
             <label class="fl">Admin-এর পাসওয়ার্ড
@@ -668,9 +667,9 @@ function matchStatus(m){
 }
 function statusPill(m){
   var s = matchStatus(m);
-  if(s==="live") return '<span class="status live">🔴 এখন খেলা চলছে</span>';
-  if(s==="finished") return '<span class="status fin">✅ খেলা শেষ</span>';
-  return '<span class="status up">🕐 এখনো শুরু হয়নি</span>';
+  if(s==="live") return '<span class="status live">🔴 LIVE</span>';
+  if(s==="finished") return '<span class="status fin">শেষ</span>';
+  return '<span class="status up">আসন্ন</span>';
 }
 
 /* ---------------- Tournament engine ---------------- */
@@ -889,7 +888,7 @@ function matchRow(m, t, isKO){
     pens = '<div class="et-line">⏱️ Extra Time: ' + esc(teamName(m.home)) + " " + ((m.hs||0)+(m.eth||0)) + " – " + ((m.as||0)+(m.eta||0)) + " " + esc(teamName(m.away)) + " (ET গোল: " + (m.eth||0) + "–" + (m.eta||0) + ")</div>";
   if(isKO && played && m.hs===m.as && !(m.eth||m.eta) && m.ph!==null && m.ph!==undefined && m.pa!==null && m.pa!==undefined)
     pens = '<div class="pens-line">পেনাল্টি শুটআউট: ' + esc(teamName(m.home)) + " " + m.ph + " – " + m.pa + " " + esc(teamName(m.away)) + (w ? " · জয়ী: <b style='color:var(--gold)'>" + esc(teamName(w)) + "</b>" : "") + "</div>";
-  else if(w) pens = '<div class="pens-line">জয়ী: <b style="color:var(--gold)">' + esc(teamName(w)) + "</b> — পরের রাউন্ডে উঠেছে</div>";
+  else if(w) pens = '<div class="pens-line">জয়ী: <b style="color:var(--gold)">' + esc(teamName(w)) + "</b></div>";
   var scorerHtml = "";
   if(m.scorers && m.scorers.length){
     scorerHtml = '<div class="scorers"><ul style="margin:0;padding-left:18px">' +
@@ -909,8 +908,7 @@ function matchRow(m, t, isKO){
       '<input id="sp-' + m.id + '" placeholder="গোলদাতার নাম" style="flex:1;min-width:130px">' +
       '<select id="st-' + m.id + '">' + [m.home,m.away].map(function(x){ return '<option value="' + x + '">' + esc(teamName(x)) + "</option>"; }).join("") + "</select>" +
       '<input type="number" min="1" value="1" id="sg-' + m.id + '" aria-label="Goals">' +
-      '<button class="btn btn-ghost btn-sm" onclick="addScorer(\'' + t.id + '\',\'' + m.id + '\',' + (isKO?"true":"false") + ')">+ গোলদাতা</button></div>' +
-      (isKO ? '<p style="color:var(--muted);font-size:.84rem;margin:8px 0 0">নকআউটে স্কোর ড্র হলে: আগে ET H / ET A-তে Extra Time-এর গোল দিন; তাও ড্র থাকলে Pen H / Pen A-তে পেনাল্টি শুটআউটের ফল দিন — জয়ী অটো পরের রাউন্ডে যাবে।</p>' : "") + "</div>";
+      '<button class="btn btn-ghost btn-sm" onclick="addScorer(\'' + t.id + '\',\'' + m.id + '\',' + (isKO?"true":"false") + ')">+ গোলদাতা</button></div></div>';
   }
   return '<div class="mcard">' + head + row(m.home) + row(m.away) + pens + scorerHtml + adminHtml + "</div>";
 }
@@ -922,15 +920,10 @@ function pointsTableHtml(t, gname){
       r.p + "</td><td>" + r.w + "</td><td>" + r.d + "</td><td>" + r.l + "</td><td>" + r.gf + "</td><td>" + r.ga + "</td><td>" +
       (r.gd>0?"+":"") + r.gd + '</td><td class="pts">' + r.pts + "</td></tr>";
   }).join("");
-  return '<div class="tblwrap"><table><thead><tr><th>POS</th><th class="team">TEAM</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead><tbody>' + body + "</tbody></table></div>" +
-    '<div class="legend-in"><b>সহজ করে:</b> MP = কয়টা ম্যাচ খেলেছে &middot; W = জিতেছে &middot; D = ড্র (কেউ জেতেনি) &middot; L = হেরেছে &middot; GF = গোল দিয়েছে &middot; GA = গোল খেয়েছে &middot; GD = গোলের পার্থক্য &middot; Pts = মোট পয়েন্ট। <b>জিতলে ৩ পয়েন্ট, ড্র হলে ১ পয়েন্ট।</b></div>';
+  return '<div class="tblwrap"><table><thead><tr><th>POS</th><th class="team">TEAM</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th></tr></thead><tbody>' + body + "</tbody></table></div>";
 }
 function legendHtml(){
-  return '<div class="legend"><h3>📖 পয়েন্ট টেবিল কীভাবে পড়বেন?</h3>' +
-    '<div class="legend-grid">' +
-    '<div><b>MP</b> কয়টা ম্যাচ খেলেছে</div><div><b>W</b> কয়টা জিতেছে</div><div><b>D</b> কয়টা ড্র হয়েছে</div><div><b>L</b> কয়টা হেরেছে</div>' +
-    '<div><b>GF</b> মোট গোল দিয়েছে</div><div><b>GA</b> মোট গোল খেয়েছে</div><div><b>GD</b> গোলের পার্থক্য (GF − GA)</div><div><b>Pts</b> মোট পয়েন্ট</div></div>' +
-    '<p>✅ <b>নিয়ম:</b> জিতলে <b>৩ পয়েন্ট</b>, ড্র হলে <b>১ পয়েন্ট</b>, হারলে <b>০</b>। পয়েন্ট বেশি থাকা দল উপরে থাকে। পয়েন্ট সমান হলে গোলের পার্থক্য (GD) বেশি থাকা দল এগিয়ে থাকে। প্রতি গ্রুপের <b>প্রথম ২ দল</b> পরের ধাপে (নকআউটে) যায় — টেবিলে তারা নীল রঙে দেখানো হয়।</p></div>';
+  return '<p style="color:var(--muted);font-size:.88rem;margin:14px 0 0;text-align:center">জিতলে ৩ · ড্র ১ · হার ০ পয়েন্ট &middot; প্রতি গ্রুপের সেরা ২ দল নকআউটে</p>';
 }
 
 function currentStage(t){
@@ -954,39 +947,33 @@ function currentStage(t){
 function prevChampsHtml(t){
   var hist = (t.history||[]).slice().reverse();
   if(!hist.length) return "";
-  return '<div style="margin-top:14px;text-align:left"><h4 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0;color:var(--gold);margin:0 0 8px">📜 আগের চ্যাম্পিয়নরা (Previous Champions)</h4><div class="hist-list">' +
+  return '<div style="margin-top:14px;text-align:left"><h4 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0;color:var(--gold);margin:0 0 8px">আগের চ্যাম্পিয়ন</h4><div class="hist-list">' +
     hist.map(function(x){ return '<div class="hist-row">' + flagHtml(x.champion, true) + '<span><b>' + esc(teamName(x.champion)) + '</b> · ' + esc(x.season) + (x.runnerUp ? ' · রানার-আপ: ' + esc(teamName(x.runnerUp)) : '') + (x.finalScore ? ' · ফাইনাল: ' + esc(x.finalScore) : '') + '</span></div>'; }).join("") + "</div></div>";
 }
 /* ---------------- Tournaments hub ---------------- */
 function renderTournaments(){
   var meta = [
-    { id:"t8", bn:"৮ দলের টুর্নামেন্ট", tag:"ছোট ও দ্রুত", desc:"মাত্র ৮টি দল। ২টি গ্রুপ, তারপর সেমি-ফাইনাল ও ফাইনাল।" },
-    { id:"t16", bn:"১৬ দলের টুর্নামেন্ট", tag:"সবচেয়ে জনপ্রিয়", desc:"১৬টি দল, ৪টি গ্রুপ। আমাদের নিয়মিত টুর্নামেন্ট।" },
-    { id:"wc", bn:"বিশ্বকাপ — ৩২ দল", tag:"সবচেয়ে বড়", desc:"৩২টি দল, ৮টি গ্রুপ। বিশ্বকাপের মতোই — গ্রুপ পর্ব, তারপর নকআউট, শেষে ফাইনাল।" }
+    { id:"t8", bn:"৮ দলের টুর্নামেন্ট", tag:"ছোট ও দ্রুত", desc:"২ গ্রুপ · সেমি · ফাইনাল" },
+    { id:"t16", bn:"১৬ দলের টুর্নামেন্ট", tag:"জনপ্রিয়", desc:"৪ গ্রুপ · নিয়মিত আসর" },
+    { id:"wc", bn:"বিশ্বকাপ — ৩২ দল", tag:"সবচেয়ে বড়", desc:"৮ গ্রুপ · নকআউট · ফাইনাল" }
   ];
-  var guide = '<div class="guide"><h2>👋 কীভাবে দেখবেন? (মাত্র ৩ ধাপ)</h2>' +
-    '<p class="lead">এই সাইটে আপনি শুধু <b>দেখবেন</b> — কিছু লিখতে বা বদলাতে হবে না। নিচের ৩ ধাপ মানলেই সব বুঝে যাবেন।</p>' +
-    '<div class="guide-steps">' +
-    '<div class="gstep"><span class="num">১</span><b>টুর্নামেন্ট বেছে নিন</b><span>নিচে ৩টি টুর্নামেন্ট আছে। যেটা দেখতে চান, তার বড় বোতামে চাপ দিন।</span></div>' +
-    '<div class="gstep"><span class="num">২</span><b>গ্রুপ ও পয়েন্ট টেবিল দেখুন</b><span>কোন দল কয়টা ম্যাচ জিতেছে, কার পয়েন্ট কত — সব এক টেবিলে। জিতলে ৩ পয়েন্ট, ড্র হলে ১ পয়েন্ট। প্রতি গ্রুপের সেরা ২ দল পরের ধাপে যায়।</span></div>' +
-    '<div class="gstep"><span class="num">৩</span><b>নকআউট ও চ্যাম্পিয়ন দেখুন</b><span>গ্রুপের পর সেরা দলগুলো মুখোমুখি হয় — হারলেই বাদ। সবশেষ ম্যাচ (ফাইনাল) জিতলেই চ্যাম্পিয়ন 🏆</span></div>' +
-    '</div></div>';
+  var guide = '';
   var wcT = state.tournaments.wc, t16T = state.tournaments.t16, t8T = state.tournaments.t8;
   function cellCount(t){ var p = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length; return t.teams.length + "/" + t.size + " দল · " + p + " ম্যাচ হয়েছে"; }
-  var menuGrid = '<div class="home-menu"><div class="home-menu-head"><h2>সব অপশন — এক ছকে</h2><p>যে ঘরে চাপ দেবেন, সেই পেজ খুলবে।</p></div>' +
+  var menuGrid = '<div class="home-menu"><div class="home-menu-head"><h2>মেনু</h2></div>' +
     '<div class="menu-grid" role="navigation" aria-label="হোম পেজের অপশন">' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t8" data-tab="overview"><span class="m-ic">👥</span><h3>৮ দলের টুর্নামেন্ট</h3><p>২ গ্রুপ · সেমি-ফাইনাল · ফাইনাল</p><span class="m-count">' + cellCount(t8T) + '</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="overview"><span class="m-ic">⚽</span><h3>১৬ দলের টুর্নামেন্ট</h3><p>৪ গ্রুপ · নিয়মিত টুর্নামেন্ট</p><span class="m-count">' + cellCount(t16T) + '</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="overview"><span class="m-ic gold">🏆</span><h3>বিশ্বকাপ — ৩২ দল</h3><p>৮ গ্রুপ (A–H) · সবচেয়ে বড় আসর</p><span class="m-count">' + cellCount(wcT) + '</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="groups"><span class="m-ic">📋</span><h3>গ্রুপ ও পয়েন্ট টেবিল</h3><p>কোন দল এগিয়ে, কার কত পয়েন্ট</p><span class="m-count">জিতলে <b>৩</b> · ড্র হলে <b>১</b> পয়েন্ট</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="ko"><span class="m-ic gold">🥇</span><h3>নকআউট ও চ্যাম্পিয়ন</h3><p>ব্র্যাকেট, ফাইনাল আর চ্যাম্পিয়ন</p><span class="m-count">' + (wcT.champion ? "🏆 " + esc(teamName(wcT.champion)) : "চ্যাম্পিয়ন এখনো ঠিক হয়নি") + '</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="ranking"><span class="m-ic">📊</span><h3>টিম র‍্যাংকিং</h3><p>স্থায়ী Top 100 — কখনো রিসেট হয় না</p><span class="m-count">' + state.registry.length + 'টি দল র‍্যাংকিংয়ে</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="qual"><span class="m-ic">🎟️</span><h3>বিশ্বকাপ বাছাই</h3><p>বাছাই পর্ব থেকে ফাইনাল ৩২ দল</p><span class="m-count">' + ((state.qual && state.qual.teams ? state.qual.teams.length : 0)) + 'টি দল বাছাইয়ে</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="fixtures"><span class="m-ic">📅</span><h3>ম্যাচের ফলাফল</h3><p>সব ম্যাচের স্কোর ও সময়</p><span class="m-count">✅ শেষ · 🔴 লাইভ · 🕐 আসন্ন</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="scorers"><span class="m-ic gold">👟</span><h3>সর্বোচ্চ গোলদাতা</h3><p>Golden Boot — কার গোল সবচেয়ে বেশি</p><span class="m-count">গোলদাতাদের তালিকা দেখুন</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t8" data-tab="overview"><span class="m-ic">👥</span><h3>৮ দল</h3><span class="m-count">' + cellCount(t8T) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="overview"><span class="m-ic">⚽</span><h3>১৬ দল</h3><span class="m-count">' + cellCount(t16T) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="overview"><span class="m-ic gold">🏆</span><h3>বিশ্বকাপ</h3><span class="m-count">' + cellCount(wcT) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="groups"><span class="m-ic">📋</span><h3>পয়েন্ট টেবিল</h3></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="ko"><span class="m-ic gold">🥇</span><h3>নকআউট</h3><span class="m-count">' + (wcT.champion ? "🏆 " + esc(teamName(wcT.champion)) : "") + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="ranking"><span class="m-ic">📊</span><h3>র‍্যাংকিং</h3></button>' +
+    '<button type="button" class="menu-cell" data-nav="qual"><span class="m-ic">🎟️</span><h3>বাছাই</h3></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="fixtures"><span class="m-ic">📅</span><h3>ফলাফল</h3></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="scorers"><span class="m-ic gold">👟</span><h3>গোলদাতা</h3></button>' +
     '</div></div>';
   document.getElementById("view-tournaments").innerHTML = menuGrid + guide +
-    '<div class="sec-head"><h2>কোন টুর্নামেন্ট দেখবেন?</h2><p>নিচের ৩টি ঘর থেকে একটিতে চাপ দিন — গ্রুপ, পয়েন্ট টেবিল, ফলাফল আর চ্যাম্পিয়ন সব পাবেন।</p></div>' +
+    '<div class="sec-head"><h2>টুর্নামেন্ট</h2></div>' +
     '<div class="tourn-grid">' + meta.map(function(m){
       var t = state.tournaments[m.id];
       var played = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length;
@@ -1011,23 +998,21 @@ function bnTournamentName(t){
 function stageFlowHtml(t){
   var hasKO = t.ko.length > 0;
   return '<div class="stage-flow" aria-label="টুর্নামেন্টের ধাপ">' +
-    '<div class="sf done"><b>ধাপ ১ · গ্রুপ পর্ব</b><span>সব দল গ্রুপে খেলে, সেরা ২ দল এগোয়</span></div><span class="arr">→</span>' +
-    '<div class="sf' + (hasKO ? " done" : "") + '"><b>ধাপ ২ · নকআউট</b><span>সেরা দলগুলো মুখোমুখি, হারলেই বাদ</span></div><span class="arr">→</span>' +
-    '<div class="sf' + (t.champion ? " done" : "") + '"><b>ধাপ ৩ · ফাইনাল ও চ্যাম্পিয়ন 🏆</b><span>' + (t.champion ? esc(teamName(t.champion)) : "এখনো ঠিক হয়নি") + '</span></div></div>';
+    '<div class="sf done"><b>গ্রুপ</b></div><span class="arr">→</span>' +
+    '<div class="sf' + (hasKO ? " done" : "") + '"><b>নকআউট</b></div><span class="arr">→</span>' +
+    '<div class="sf' + (t.champion ? " done" : "") + '"><b>ফাইনাল 🏆</b><span>' + (t.champion ? esc(teamName(t.champion)) : "") + '</span></div></div>';
 }
 function renderTournament(){
   var t = state.tournaments[currentT];
-  var tabs = [ ["overview","🏠 মূল পাতা"], ["teams","👥 দলগুলো"], ["groups","📋 গ্রুপ ও পয়েন্ট টেবিল"], ["fixtures","⚽ ম্যাচের ফলাফল"], ["ko","🏆 নকআউট (শেষ ধাপ)"], ["scorers","👟 সর্বোচ্চ গোলদাতা"] ];
+  var tabs = [ ["overview","মূল"], ["teams","দল"], ["groups","গ্রুপ"], ["fixtures","ফলাফল"], ["ko","নকআউট"], ["scorers","গোলদাতা"] ];
   var html = '<button class="btn btn-ghost btn-sm" data-nav="tournaments">← সব টুর্নামেন্টে ফিরে যান</button>';
   if(t.id==="wc"){
-    html += '<div class="wc-hero" style="margin-top:14px"><span class="hero-tag">বিশ্বকাপ · ৩২টি দল</span>' +
+    html += '<div class="wc-hero" style="margin-top:14px"><span class="hero-tag">বিশ্বকাপ · ৩২ দল</span>' +
       '<h2>DLS World <span>Cup</span></h2>' +
-      '<p style="color:#d5e0ee;max-width:640px;margin:8px 0 0">খুব সহজ: <b>৩২টি দল, ৮টি গ্রুপ</b> (A থেকে H)। প্রতি গ্রুপে ৪টি দল — সবাই সবার সঙ্গে খেলবে। প্রতি গ্রুপের <b>সেরা ২ দল</b> পরের ধাপে (নকআউটে) যাবে। শেষে ফাইনাল জিতলেই চ্যাম্পিয়ন।</p>' +
       '<div class="wc-format"><span class="wc-step"><b>৩২</b>দল</span><span class="wc-arrow">→</span><span class="wc-step"><b>৮</b>গ্রুপ (A–H)</span><span class="wc-arrow">→</span><span class="wc-step"><b>১৬</b>দল নকআউটে</span><span class="wc-arrow">→</span><span class="wc-step"><b>৮</b>কোয়ার্টার ফাইনাল</span><span class="wc-arrow">→</span><span class="wc-step"><b>৪</b>সেমি-ফাইনাল</span><span class="wc-arrow">→</span><span class="wc-step"><b>🏆</b>ফাইনাল</span></div></div>';
   }
-  html += '<div class="sec-head" style="margin-top:12px"><h2 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + bnTournamentName(t) + '</h2><p>' + esc(t.name) + " · " + esc(t.season) + " · " + t.teams.length + "/" + t.size + 'টি দল · ' + t.groupCount + 'টি গ্রুপ</p></div>' +
+  html += '<div class="sec-head" style="margin-top:12px"><h2 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + bnTournamentName(t) + '</h2><p>' + esc(t.season) + " · " + t.teams.length + "/" + t.size + ' দল</p></div>' +
     stageFlowHtml(t) +
-    '<p class="big-note">👇 নিচের বোতামগুলো থেকে বেছে নিন — <b>গ্রুপ ও পয়েন্ট টেবিল</b> দেখতে চাইলে সেটাতে চাপ দিন, <b>ম্যাচের ফলাফল</b> দেখতে চাইলে সেটাতে।</p>' +
     '<div class="tabs">' + tabs.map(function(x){ return '<button class="' + (currentTab===x[0]?"on":"") + '" onclick="setTab(\'' + x[0] + '\')">' + x[1] + "</button>"; }).join("") + "</div>";
   if(currentTab==="overview") html += tabOverview(t);
   if(currentTab==="teams") html += tabTeams(t);
@@ -1041,23 +1026,23 @@ function setTab(x){ currentTab = x; render(); }
 function tabOverview(t){
   var played = t.matches.concat(t.ko).filter(function(m){ return m.hs!==null; }).length;
   var goals = 0; t.matches.concat(t.ko).forEach(function(m){ if(m.hs!==null) goals += m.hs + m.as; });
-  var h = '<p class="big-note">এটা এই টুর্নামেন্টের <b>মূল পাতা</b> — এক নজরে দেখুন কয়টা দল আছে, কয়টা ম্যাচ হয়ে গেছে, আর চ্যাম্পিয়ন হয়েছে কিনা। বিস্তারিত দেখতে উপরের বোতামগুলো ব্যবহার করুন।</p><div class="stat-row">' +
+  var h = '<div class="stat-row">' +
     '<div class="stat"><b>' + t.teams.length + '</b><span>মোট দল</span></div>' +
     '<div class="stat"><b>' + played + '</b><span>ম্যাচ হয়ে গেছে</span></div>' +
     '<div class="stat"><b>' + goals + '</b><span>মোট গোল হয়েছে</span></div>' +
-    '<div class="stat"><b>' + qualifiers(t).length + '</b><span>দল পরের ধাপে (নকআউটে) গেছে</span></div></div>';
+    '<div class="stat"><b>' + qualifiers(t).length + '</b><span>নকআউটে</span></div></div>';
   if(t.champion){
     var gbTop = topScorers(t)[0];
     h += '<div class="champ-box"><span class="trophy">' + icons("trophy") + '</span><div style="display:flex;justify-content:center;margin-bottom:6px">' + flagHtml(t.champion) + '</div><h3>চ্যাম্পিয়ন: ' + esc(teamName(t.champion)) + "</h3>" +
-      '<p style="color:var(--muted);margin:4px 0">রানার-আপ: ' + esc(teamName(t.runnerUp)) + " · ফাইনাল স্কোর: " + esc(t.finalScore) + " · Season: " + esc(t.season) + "</p>" + prevChampsHtml(t) + "</div>";
-    if(gbTop) h += '<div class="goldenboot"><span style="font-size:2rem" aria-hidden="true">👟</span><div><h3>সর্বোচ্চ গোলদাতা (Golden Boot)</h3><p style="margin:2px 0;color:#e8ddba"><b>' + esc(gbTop.player) + "</b> · " + esc(teamName(gbTop.team)) + " · " + gbTop.goals + " গোল — পুরো টুর্নামেন্টে সবচেয়ে বেশি গোল দিয়েছেন তিনিই</p></div></div>";
+      '<p style="color:var(--muted);margin:4px 0">রানার-আপ: ' + esc(teamName(t.runnerUp)) + " · " + esc(t.finalScore) + " · " + esc(t.season) + "</p>" + prevChampsHtml(t) + "</div>";
+    if(gbTop) h += '<div class="goldenboot"><span style="font-size:2rem" aria-hidden="true">👟</span><div><h3>Golden Boot</h3><p style="margin:2px 0;color:#e8ddba"><b>' + esc(gbTop.player) + "</b> · " + esc(teamName(gbTop.team)) + " · " + gbTop.goals + " গোল</p></div></div>";
   } else {
-    h += '<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">এখন টুর্নামেন্টের অবস্থা</h3><p style="color:var(--muted);margin:0">' +
-      (t.teams.length < t.size ? "এখনো দল নেওয়া হচ্ছে — আরও " + (t.size - t.teams.length) + "টি দলের জায়গা খালি আছে। খেলতে চাইলে আমাদের Facebook পেজে মেসেজ করুন।" : "সব দল ঠিক হয়ে গেছে। গ্রুপের খেলা আর পয়েন্ট দেখতে উপরে <b>\"📋 গ্রুপ ও পয়েন্ট টেবিল\"</b> বোতামে চাপ দিন।") + "</p></div>";
+    h += '<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">অবস্থা</h3><p style="color:var(--muted);margin:0">' +
+      (t.teams.length < t.size ? "আরও " + (t.size - t.teams.length) + "টি জায়গা খালি" : "সব দল পূর্ণ") + "</p></div>";
   }
   var sc = topScorers(t);
   if(sc.length){
-    h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.25rem;margin-bottom:8px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">👟 সবচেয়ে বেশি গোল দিয়েছেন যারা (সেরা ৩)</h3>' +
+    h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.25rem;margin-bottom:8px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">👟 সেরা গোলদাতা</h3>' +
       sc.slice(0,3).map(function(s,i){ return '<div class="attr"><b>' + (i+1) + ". " + esc(s.player) + '</b><span>' + esc(teamName(s.team)) + " · " + s.goals + " গোল</span></div>"; }).join("") + "</div>";
   }
   if(isAdmin){
@@ -1070,14 +1055,13 @@ function tabOverview(t){
   return h;
 }
 function tabTeams(t){
-  var h = '<p class="big-note">📌 এই টুর্নামেন্টে <b>মোট ' + t.teams.length + 'টি দল</b> খেলছে (সর্বোচ্চ ' + t.size + 'টি)। নিচে সব দলের নাম দেখুন — কোন দল কোন গ্রুপে আছে, তাও লেখা আছে।</p>';
+  var h = '';
   if(isAdmin){
     h += '<div class="form"><h3>টিম রেজিস্ট্রেশন (Admin)</h3><div class="frow"><input id="new-team" placeholder="টিমের নাম লিখুন" style="flex:1;min-width:180px">' +
       '<input id="new-flag" placeholder="ফ্ল্যাগ ইমোজি (যেমন 🇧🇩)" style="width:170px">' +
-      '<button class="btn btn-gold btn-sm" onclick="addTeam(\'' + t.id + '\')">+ টিম যোগ করুন</button></div>' +
-      '<p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">নতুন টিম অটোমেটিক স্থায়ী Team ID (যেমন DLS-001) পাবে — এই ID সব টুর্নামেন্টে একই থাকবে। ফ্ল্যাগ না দিলে টিমের নামের আদ্যক্ষর লোগো হিসেবে দেখাবে।</p></div>';
+      '<button class="btn btn-gold btn-sm" onclick="addTeam(\'' + t.id + '\')">+ টিম যোগ করুন</button></div></div>';
   }
-  if(!t.teams.length) return h + '<div class="empty">এখনো কোনো দল যোগ হয়নি। দল ঠিক হলেই এখানে নাম দেখা যাবে।</div>';
+  if(!t.teams.length) return h + '<div class="empty">কোনো দল নেই।</div>';
   h += '<div class="grid grid-3">' + t.teams.map(function(id){
     var grp = ""; t.groups.forEach(function(g){ if(g.teams.includes(id)) grp = g.name; });
     return '<div class="card" style="padding:16px"><div style="display:flex;align-items:center;gap:10px">' + flagHtml(id) + '<b style="font-size:1.1rem">' + esc(teamName(id)) + '</b></div><div style="margin-top:8px">' + (isAdmin ? '<span class="pill">' + id + "</span> " : "") + (grp ? '<span class="pill blue">' + esc(grp.replace("Group","গ্রুপ")) + " — এই গ্রুপে খেলবে</span>" : '<span class="pill">গ্রুপ এখনো ঠিক হয়নি</span>') + "</div>" +
@@ -1086,31 +1070,29 @@ function tabTeams(t){
   return h;
 }
 function tabGroups(t){
-  var h = '<p class="big-note">📌 <b>গ্রুপ পর্ব মানে:</b> দলগুলোকে ছোট ছোট গ্রুপে ভাগ করা হয়েছে। প্রতি গ্রুপে ৪টি দল, সবাই সবার সঙ্গে একবার করে খেলবে। নিচের টেবিলে দেখুন কোন দল এগিয়ে আছে — <b>প্রথম ২টি দল (নীল রঙে)</b> পরের ধাপে যাবে।</p>' + legendHtml();
+  var h = legendHtml();
   if(isAdmin){
     h += '<div class="form"><h3>গ্রুপ ও ফিক্সচার তৈরি (Admin)</h3><div class="frow">' +
       '<button class="btn btn-gold btn-sm" onclick="makeGroups(\'' + t.id + '\')">অটো গ্রুপ বানান (' + t.groupCount + ' গ্রুপ)</button>' +
-      '<button class="btn btn-blue btn-sm" onclick="genRoundRobin(\'' + t.id + '\')">রাউন্ড-রবিন ফিক্সচার বানান</button>' +
-      '<span style="color:var(--muted);font-size:.9rem">প্রতিটি গ্রুপে ৪টি টিম; প্রতিটি টিম গ্রুপের বাকি ৩ টিমের সঙ্গে খেলবে (মোট ৬ ম্যাচ/গ্রুপ)। সেরা ২ টিম নকআউটে যাবে। টাইব্রেকার: পয়েন্ট → GD → GF → নাম।</span></div></div>';
+      '<button class="btn btn-blue btn-sm" onclick="genRoundRobin(\'' + t.id + '\')">রাউন্ড-রবিন ফিক্সচার বানান</button></div></div>';
   }
   if(!t.groups.length){
     if(t.id==="wc"){
       h += '<div class="group-grid">' + "ABCDEFGH".split("").map(function(L){
-        return '<div class="gcard"><div class="gcard-head"><h3>গ্রুপ ' + L + '</h3><span class="sub">৪টি দল · সেরা ২ দল পরের ধাপে যাবে</span></div>' +
-          '<div style="padding:14px 16px;color:#667085">এই গ্রুপের দলগুলো এখনো ঠিক হয়নি। দল ঠিক হলেই এখানে নাম, পয়েন্ট টেবিল আর ম্যাচের ফলাফল দেখা যাবে।<div style="margin-top:10px;display:grid;gap:6px">' +
-          [1,2,3,4].map(function(n){ return '<div style="display:flex;align-items:center;gap:8px"><span class="flag sm">?</span><span>দল এখনো ঠিক হয়নি (' + n + ' নম্বর জায়গা)</span></div>'; }).join("") + "</div></div></div>";
+        return '<div class="gcard"><div class="gcard-head"><h3>গ্রুপ ' + L + '</h3><span class="sub">৪ দল</span></div>' +
+          '<div style="padding:14px 16px;color:#667085">দল ঠিক হয়নি<div style="margin-top:10px;display:grid;gap:6px">' +
+          [1,2,3,4].map(function(n){ return '<div style="display:flex;align-items:center;gap:8px"><span class="flag sm">?</span><span>TBD</span></div>'; }).join("") + "</div></div></div>";
       }).join("") + "</div>";
       return h;
     }
-    return h + '<div class="empty">এখনো গ্রুপ তৈরি হয়নি।</div>';
+    return h + '<div class="empty">গ্রুপ হয়নি।</div>';
   }
   h += '<div class="group-grid">' + t.groups.map(function(g){
     var gm = t.matches.filter(function(m){ return m.group===g.name; });
     var q = computeTable(t, g.name).slice(0,2);
-    return '<div class="gcard"><div class="gcard-head"><h3>' + esc(g.name.replace("Group","গ্রুপ")) + '</h3><span class="sub">' + g.teams.length + 'টি দল · ' + gm.length + 'টি ম্যাচ</span></div>' +
+    return '<div class="gcard"><div class="gcard-head"><h3>' + esc(g.name.replace("Group","গ্রুপ")) + '</h3><span class="sub">' + gm.length + ' ম্যাচ</span></div>' +
       pointsTableHtml(t, g.name) +
-      '<div class="qbar"><span><span class="qdot"></span>নীল রঙের প্রথম ২ দল পরের ধাপে (নকআউটে) যাবে</span>' + (q.length ? "<span>এখন এগিয়ে: <b>" + q.map(function(r){ return esc(teamName(r.id)); }).join(", ") + "</b></span>" : "") + "</div>" +
-      (gm.length ? '<div class="gfix"><h4>⚽ এই গ্রুপের ম্যাচ ও ফলাফল</h4>' + gm.map(function(m){ return matchRow(m, t, false); }).join("") + "</div>" : '<p style="color:#667085;padding:0 16px 14px">এই গ্রুপের ম্যাচ এখনো ঠিক হয়নি। ঠিক হলেই এখানে দেখা যাবে।</p>') + "</div>";
+      (gm.length ? '<div class="gfix"><h4>ম্যাচ</h4>' + gm.map(function(m){ return matchRow(m, t, false); }).join("") + "</div>" : "") + "</div>";
   }).join("") + "</div>";
   return h;
 }
@@ -1133,7 +1115,7 @@ function genRoundRobin(tid){
   toast(made ? made + "টি ফিক্সচার তৈরি হয়েছে।" : "সব ফিক্সচার আগেই তৈরি ছিল।");
 }
 function tabFixtures(t){
-  var h = '<p class="big-note">📌 এখানে <b>সব ম্যাচের তারিখ, সময় আর ফলাফল</b> একসঙ্গে দেখুন। <b>✅ খেলা শেষ</b> মানে ফলাফল দেওয়া আছে, <b>🕐 এখনো শুরু হয়নি</b> মানে ম্যাচটা পরে হবে, <b>🔴 এখন খেলা চলছে</b> মানে লাইভ।</p>';
+  var h = '';
   if(isAdmin){
     var opts = t.teams.map(function(id){ return '<option value="' + id + '">' + esc(teamName(id)) + "</option>"; }).join("");
     var gopts = t.groups.map(function(g){ return '<option value="' + esc(g.name) + '">' + esc(g.name) + "</option>"; }).join("");
@@ -1143,7 +1125,7 @@ function tabFixtures(t){
       '<button class="btn btn-gold btn-sm" onclick="addFixture(\'' + t.id + '\')">+ ফিক্সচার যোগ</button></div>' +
       (t.groups.length ? "" : '<p style="color:var(--red);margin:8px 0 0">আগে Groups ট্যাব থেকে গ্রুপ বানান।</p>') + "</div>";
   }
-  if(!t.matches.length) return h + '<div class="empty">এখনো কোনো ফিক্সচার নেই।</div>';
+  if(!t.matches.length) return h + '<div class="empty">কোনো ম্যাচ নেই।</div>';
   h += t.groups.map(function(g){
     var gm = t.matches.filter(function(m){ return m.group===g.name; });
     if(!gm.length) return "";
@@ -1210,9 +1192,8 @@ function wcbPanelHtml(t, allRounds){
     '<div class="wcb-final" data-final="1">' + (fin ? wcbTeamRow(fin, fin.home) + wcbTeamRow(fin, fin.away) : wcbTeamRow(null, "") + wcbTeamRow(null, "")) + "</div>" +
     (t.champion ? '<div class="wcb-champ">🏆 ' + esc(teamName(t.champion)) + "</div>" : "") + "</div>";
   var head = '<div class="wcb-title">' + esc(t.name.toUpperCase()) + '</div>' +
-    '<p class="wcb-sub">🏆 নকআউট ব্র্যাকেট · ' + esc(t.season) + ' — দুই পাশ থেকে জিততে জিততে মাঝখানের ট্রফির দিকে</p>';
-  return '<div class="wcb-panel">' + head + '<div class="wcb"><svg class="wcb-lines" aria-hidden="true" focusable="false"></svg>' + left + center + rightCols.join("") + "</div>" +
-    '<p class="wcb-note">পতাকার পাশের ৩ অক্ষর = দলের ছোট নাম · জয়ী দল সোনালি রঙে · লাল লাইন ধরে দেখুন — কোন ম্যাচ জিতলে কোন ম্যাচে যাওয়া যায় · প্রতিটি ম্যাচের পুরো বিবরণ নিচে দেওয়া আছে</p></div>';
+    '<p class="wcb-sub">' + esc(t.season) + '</p>';
+  return '<div class="wcb-panel">' + head + '<div class="wcb"><svg class="wcb-lines" aria-hidden="true" focusable="false"></svg>' + left + center + rightCols.join("") + "</div></div>";
 }
 /* ----- ধাপে ধাপে (elbow) কানেক্টর: প্রতিটি জোড়া ম্যাচ -> পরের রাউন্ড -----
    ছবির মতো: দুই ম্যাচ থেকে ছোট লাইন বেরিয়ে মাঝখানে মিলে, সেখান থেকে
@@ -1284,21 +1265,19 @@ window.addEventListener("resize", function(){
 window.addEventListener("load", drawWcbLines);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ drawWcbLines(); });
 function tabKO(t){
-  var h = '<p class="big-note">📌 <b>নকআউট:</b> দুই পাশের দলগুলো জিততে জিততে মাঝখানের <b>ট্রফির</b> দিকে এগোয়। <b>হারলেই বাদ</b> — সবশেষে ফাইনাল জিতলেই চ্যাম্পিয়ন 🏆</p>';
+  var h = '';
   if(isAdmin){
-    h += '<div class="form"><h3>নকআউট পরিচালনা (Admin)</h3><div class="frow">' +
-      '<button class="btn btn-gold btn-sm" onclick="genKO(\'' + t.id + '\')">কোয়ালিফাইড টিম দিয়ে ব্র্যাকেট বানান</button>' +
-      '<span style="color:var(--muted);font-size:.9rem">প্রতিটি গ্রুপের সেরা ২ টিম কোয়ালিফাই করে (World Cup-এ মোট ১৬)। স্কোর দিলেই Winner অটো পরের রাউন্ডে যাবে; ড্র হলে পেনাল্টি শুটআউটের ফল দিন; ফাইনাল শেষ হলে চ্যাম্পিয়ন অটো ঘোষণা হবে।</span></div></div>';
+    h += '<div class="form"><h3>নকআউট (Admin)</h3><div class="frow">' +
+      '<button class="btn btn-gold btn-sm" onclick="genKO(\'' + t.id + '\')">ব্র্যাকেট বানান</button></div></div>';
   }
   var rounds = koRounds(t);
   var allRounds = t.size>=32 ? ["R16","QF","SF","F"] : rounds;
   if(bracketTab!=="ALL" && !allRounds.includes(bracketTab)) bracketTab = allRounds[0] || "ALL";
   if(!t.ko.length){
-    h += '<div class="empty">নকআউট পর্ব এখনো শুরু হয়নি।<br>আগে গ্রুপের সব ম্যাচ শেষ হবে, তারপর প্রতি গ্রুপের সেরা ২ দল নিয়ে এখানে নকআউটের ম্যাচগুলো দেখা যাবে — শেষ ১৬ থেকে ফাইনাল পর্যন্ত।</div>';
+    h += '<div class="empty">নকআউট শুরু হয়নি।</div>';
   } else {
     h += wcbPanelHtml(t, allRounds);
-    /* Detailed editable match cards under bracket — Round অনুযায়ী ট্যাব */
-    h += '<h3 style="font-size:1.3rem;color:var(--volt);margin:20px 0 6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">সব নকআউট ম্যাচ — একটা একটা করে</h3>' +
+    h += '<h3 style="font-size:1.3rem;color:var(--volt);margin:20px 0 6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">ম্যাচসমূহ</h3>' +
       '<div class="ko-tabs">' + [["ALL","সব রাউন্ড"]].concat(allRounds.map(function(r){ return [r, roundName(r)]; })).map(function(x){ return '<button class="' + (bracketTab===x[0]?"on":"") + '" onclick="setBracketTab(\'' + x[0] + '\')">' + x[1] + "</button>"; }).join("") + "</div>" +
       allRounds.map(function(r){
         if(bracketTab!=="ALL" && bracketTab!==r) return "";
@@ -1309,14 +1288,14 @@ function tabKO(t){
   }
   if(t.champion){
     var gb = topScorers(t)[0];
-    h += '<div class="champ-box" style="margin-top:18px"><span class="trophy">' + icons("trophy") + '</span><div style="display:flex;justify-content:center;margin-bottom:6px">' + flagHtml(t.champion) + '</div><h3>🏆 চ্যাম্পিয়ন: ' + esc(teamName(t.champion)) + '</h3><p style="color:var(--muted);margin:4px 0">দ্বিতীয় হয়েছে (রানার-আপ): ' + esc(teamName(t.runnerUp)) + " · ফাইনালের ফলাফল: " + esc(t.finalScore) + " · Season: " + esc(t.season) + (gb ? "<br>সর্বোচ্চ গোলদাতা (Golden Boot): " + esc(gb.player) + " (" + esc(teamName(gb.team)) + ") — " + gb.goals + " গোল" : "") + "</p>" + prevChampsHtml(t) + "</div>";
+    h += '<div class="champ-box" style="margin-top:18px"><span class="trophy">' + icons("trophy") + '</span><div style="display:flex;justify-content:center;margin-bottom:6px">' + flagHtml(t.champion) + '</div><h3>🏆 ' + esc(teamName(t.champion)) + '</h3><p style="color:var(--muted);margin:4px 0">রানার-আপ: ' + esc(teamName(t.runnerUp)) + " · " + esc(t.finalScore) + (gb ? " · 👟 " + esc(gb.player) + " (" + gb.goals + ")" : "") + "</p>" + prevChampsHtml(t) + "</div>";
   }
   return h;
 }
 function tabScorers(t){
   var sc = topScorers(t);
-  if(!sc.length) return '<p class="big-note">📌 এখানে দেখা যাবে <b>কে সবচেয়ে বেশি গোল দিয়েছে</b>।</p><div class="empty">এখনো কারো গোলের হিসাব যোগ হয়নি। ম্যাচ শেষে গোলদাতাদের নাম যোগ হলেই তালিকাটা এখানে তৈরি হবে।</div>';
-  var boot = '<p class="big-note">📌 এই তালিকায় আছে <b>কে কয়টা গোল দিয়েছে</b>। সবচেয়ে বেশি গোল দেওয়া খেলোয়াড় পাবেন <b>Golden Boot (সোনার জুতা)</b> পুরস্কার।</p><div class="goldenboot" style="margin:0 0 16px"><span style="font-size:2rem" aria-hidden="true">👟</span><div><h3>সর্বোচ্চ গোলদাতা — ' + esc(sc[0].player) + '</h3><p style="margin:2px 0;color:#e8ddba">' + esc(teamName(sc[0].team)) + " · মোট " + sc[0].goals + " গোল</p></div></div>";
+  if(!sc.length) return '<div class="empty">এখনো কোনো গোল হয়নি।</div>';
+  var boot = '<div class="goldenboot" style="margin:0 0 16px"><span style="font-size:2rem" aria-hidden="true">👟</span><div><h3>' + esc(sc[0].player) + '</h3><p style="margin:2px 0;color:#e8ddba">' + esc(teamName(sc[0].team)) + " · " + sc[0].goals + " গোল</p></div></div>";
   return boot + '<div class="tblwrap"><table><thead><tr><th>ক্রম</th><th class="team">খেলোয়াড়ের নাম</th><th class="team">দল</th><th>মোট গোল</th></tr></thead><tbody>' +
     sc.map(function(s,i){ return "<tr" + (i===0 ? ' class="champ"' : "") + '><td class="rk">' + (i+1) + '</td><td class="team">' + esc(s.player) + '</td><td class="team">' + esc(teamName(s.team)) + "</td><td><b>" + s.goals + "</b></td></tr>"; }).join("") +
     "</tbody></table></div>";
@@ -1462,8 +1441,7 @@ function rankingTableHtml(rows){
 }
 function renderRanking(){
   var rows = rankingData();
-  var h = '<div class="sec-head"><h2>টিম র‍্যাংকিং — Top 100</h2><p>সব টুর্নামেন্ট মিলিয়ে স্থায়ী পয়েন্ট · Win = 3, Draw = 1, Loss = 0 · টুর্নামেন্ট শেষ হলেও এই পয়েন্ট কখনো রিসেট হয় না</p></div>';
-  h += '<p class="big-note">📌 প্রতিটি টিমের একটি <b>স্থায়ী Team ID</b> (যেমন DLS-001) আছে। সব টুর্নামেন্টের জয়-ড্র-গোল মিলিয়ে এই র‍্যাংকিং নিজে নিজে আপডেট হয়। পয়েন্ট সমান হলে গোল পার্থক্য (GD) বেশি থাকা টিম এগিয়ে থাকে।</p>';
+  var h = '<div class="sec-head"><h2>র‍্যাংকিং — Top 100</h2><p>Win 3 · Draw 1 · Loss 0</p></div>';
   h += rankingTableHtml(rows);
   if((state.archive||[]).length){
     h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.25rem;margin-bottom:8px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📜 Ranking History — আগের টুর্নামেন্টসমূহ</h3>' +
@@ -1498,7 +1476,7 @@ function qualMatchRow(m){
 }
 function renderQual(){
   var q = state.qual;
-  var h = '<div class="sec-head"><h2>বিশ্বকাপ বাছাই (Qualification)</h2><p>প্রতি ৩ মাসে World Cup-এর আগে বাছাই পর্ব হয় · Qualification পয়েন্টে সেরা ৩২টি টিমই মূল World Cup-এ জায়গা পায় · Admin বাছাই পরিচালনা করেন</p></div>';
+  var h = '<div class="sec-head"><h2>বিশ্বকাপ বাছাই</h2><p>সেরা ৩২ দল বিশ্বকাপে</p></div>';
   if(isAdmin){
     var regOpts = state.registry.map(function(t){ return '<option value="' + t.id + '">' + esc(t.name) + " (" + t.id + ")</option>"; }).join("");
     h += '<div class="form"><h3>বাছাই পরিচালনা (Admin)</h3><div class="frow">' +
@@ -1507,15 +1485,15 @@ function renderQual(){
       '<div class="frow" style="margin-top:10px"><button class="btn btn-gold btn-sm" onclick="qualMakeGroups()">অটো গ্রুপ বানান (৪ টিম/গ্রুপ)</button>' +
       '<button class="btn btn-blue btn-sm" onclick="qualGenFixtures()">রাউন্ড-রবিন ফিক্সচার বানান</button>' +
       '<button class="btn btn-blue btn-sm" onclick="sendQualToWC()">🏆 সেরা ৩২ টিমকে World Cup-এ পাঠান</button></div>' +
-      '<p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">বাছাই পয়েন্ট অনুযায়ী সেরা টিমগুলো World Cup (৩২ দল) টুর্নামেন্টে যোগ হবে। ইতিমধ্যে থাকা টিম আবার যোগ হবে না।</p></div>';
+      '</div>';
     if(q.groups.length){
       var opts2 = q.teams.map(function(id){ return '<option value="' + id + '">' + esc(teamName(id)) + "</option>"; }).join("");
       var gopts2 = q.groups.map(function(g){ return '<option value="' + esc(g.name) + '">' + esc(g.name) + "</option>"; }).join("");
       h += '<div class="form"><h3>বাছাই ম্যাচ যোগ করুন (Admin)</h3><div class="frow"><select id="qfx-group">' + gopts2 + '</select><select id="qfx-home">' + opts2 + '</select><span>vs</span><select id="qfx-away">' + opts2 + '</select><input type="date" id="qfx-date"><input type="time" id="qfx-time"><button class="btn btn-gold btn-sm" onclick="qualAddFixture()">+ ফিক্সচার যোগ</button></div></div>';
     }
   }
-  if(!q.teams.length){ document.getElementById("view-qual").innerHTML = h + '<div class="empty">বাছাই পর্ব এখনো শুরু হয়নি। পরের World Cup-এর আগে এখানে বাছাইয়ের গ্রুপ, ম্যাচ আর পয়েন্ট টেবিল দেখা যাবে।</div>'; return; }
-  h += '<p class="big-note">📌 বাছাইয়ে অংশ নেওয়া টিম: <b>' + q.teams.length + 'টি</b> · Qualification পয়েন্টে এগিয়ে থাকা <b>সেরা ৩২টি</b> টিম World Cup-এ খেলবে।</p>';
+  if(!q.teams.length){ document.getElementById("view-qual").innerHTML = h + '<div class="empty">বাছাই শুরু হয়নি।</div>'; return; }
+  h += '<p style="color:var(--muted);margin:0 0 12px">' + q.teams.length + ' দল বাছাইয়ে</p>';
   h += '<div class="grid grid-3">' + q.teams.map(function(id){
     var grp = ""; q.groups.forEach(function(g){ if(g.teams.includes(id)) grp = g.name; });
     return '<div class="card" style="padding:14px 16px"><div style="display:flex;align-items:center;gap:10px">' + flagHtml(id) + '<b>' + esc(teamName(id)) + '</b></div><div style="margin-top:6px"><span class="pill">' + id + "</span> " + (grp ? '<span class="pill blue">' + esc(grp.replace("Group","গ্রুপ")) + "</span>" : '<span class="pill">গ্রুপ হয়নি</span>') + "</div>" +
@@ -1669,12 +1647,12 @@ function adminDashboardHtml(){
     }).join("") + "</div>";
   /* Ranking preview */
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📊 Team Ranking — Top 100 (স্থায়ী)</h3>' +
-    '<p style="color:var(--muted);margin:0 0 12px">সব টুর্নামেন্টের ফলাফল থেকে অটো আপডেট হয় · Win = 3, Draw = 1, Loss = 0 · টাই হলে GD · টুর্নামেন্ট শেষ/রিসেট হলেও Ranking পয়েন্ট মুছে যায় না।</p>' +
+    '<p style="color:var(--muted);margin:0 0 12px">Win 3 · Draw 1 · Loss 0</p>' +
     rankingTableHtml(rankingData()) +
     '<div class="frow" style="margin-top:12px"><button class="btn btn-ghost btn-sm" data-nav="ranking">সবার জন্য Ranking পেজ দেখুন →</button><button class="btn btn-ghost btn-sm" data-nav="qual">🎟️ World Cup Qualification পরিচালনা →</button></div></div>';
   /* Champion Management */
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">👑 Champion Management</h3>' +
-    '<p style="color:var(--muted);margin:0 0 10px">ফাইনালের স্কোর সেভ হলেই Champion, Runner-up ও Final Score অটো ঘোষণা হয়। নিচে বর্তমান ও আগের সব চ্যাম্পিয়ন:</p>' +
+    '<p style="color:var(--muted);margin:0 0 10px"></p>' +
     all.map(function(t){
       return '<div style="margin-bottom:12px"><b>' + esc(t.name) + " · " + esc(t.season) + "</b>" +
         (t.champion ? '<div class="hist-row" style="margin-top:6px">' + flagHtml(t.champion, true) + "<span>🏆 <b>" + esc(teamName(t.champion)) + "</b> · রানার-আপ: " + esc(teamName(t.runnerUp)) + " · ফাইনাল: " + esc(t.finalScore) + "</span></div>" : '<p style="color:var(--muted);margin:4px 0">চ্যাম্পিয়ন এখনো হয়নি।</p>') +
@@ -1693,33 +1671,32 @@ var FB_STEPS = "<ol class='steps' style='margin:0;padding-left:20px'>" +
   "<li>Firestore <b>Rules</b> ট্যাবে নিচের নিয়ম বসান — তাহলে ভিজিটররা শুধু পড়তে পারবে, লিখতে পারবে শুধু লগইন করা Admin।</li></ol>";
 function renderAdmin(){
   var connected = fb.ready;
-  var h = '<div class="sec-head"><h2>Admin Panel</h2><p>' + (isAdmin ? "আপনি Admin হিসেবে লগইন করেছেন — টুর্নামেন্ট পেজে এখন তথ্য বদলানোর বোতাম দেখা যাচ্ছে।" : "এটা শুধু পরিচালকদের জন্য। সাধারণ দর্শকদের এখানে কিছু করতে হবে না।") + "</p></div>";
+  var h = '<div class="sec-head"><h2>Admin Panel</h2><p>' + (isAdmin ? "আপনি Admin হিসেবে লগইন করেছেন — টুর্নামেন্ট পেজে এখন তথ্য বদলানোর বোতাম দেখা যাচ্ছে।" : "শুধু Admin-এর জন্য।") + "</p></div>";
   if(!isAdmin){
-    h += '<div class="card"><h3 style="font-size:1.3rem;margin-bottom:8px">আপনি কি Admin?</h3><p style="color:var(--muted);margin:0 0 12px">দল যোগ করা, স্কোর দেওয়া — এসব শুধু Admin করতে পারেন। আপনি দর্শক হলে ফিরে যান, সব তথ্য এমনিতেই দেখতে পারবেন।</p><div class="frow"><button class="btn btn-gold" onclick="openLogin()">Admin Login</button><button class="btn btn-ghost" data-nav="tournaments">← টুর্নামেন্টে ফিরে যান</button></div></div>';
+    h += '<div class="card"><h3 style="font-size:1.3rem;margin-bottom:8px">আপনি কি Admin?</h3><div class="frow"><button class="btn btn-gold" onclick="openLogin()">Admin Login</button><button class="btn btn-ghost" data-nav="tournaments">← টুর্নামেন্টে ফিরে যান</button></div></div>';
     document.getElementById("view-admin").innerHTML = h;
     return;
   }
   h += '<div class="card"><h3 style="font-size:1.3rem;margin-bottom:10px">Admin Session</h3><p style="color:var(--muted);margin:0 0 12px">টুর্নামেন্টের টিম, গ্রুপ, ফিক্সচার, স্কোর ও নকআউট এডিট করতে টুর্নামেন্ট ড্যাশবোর্ড ব্যবহার করুন।</p><div class="frow"><button class="btn btn-gold btn-sm" data-nav="tournaments">টুর্নামেন্টে যান</button><button class="btn btn-danger btn-sm" onclick="logout()">Logout</button></div></div>';
   h += adminDashboardHtml();
   /* --- Admin Guide (বাংলা, ধাপে ধাপে) --- */
-  h += '<div class="card" style="margin-top:16px;border-color:var(--volt)"><h3 style="font-size:1.45rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0;color:var(--gold)">📖 Admin গাইড — কীভাবে যোগ / পরিবর্তন করবেন</h3>' +
-    '<p style="color:var(--muted);margin:0 0 14px">নিচের ধাপগুলো পরপর অনুসরণ করুন। প্রতিটি ধাপে কোন ট্যাবে যেতে হবে, কোন বোতাম চাপতে হবে — সব লেখা আছে। সাধারণ দর্শকরা এই বোতামগুলো দেখতে পান না, শুধু আপনি Admin হিসেবে লগইন থাকলেই দেখা যাবে।</p>' +
-    '<div style="display:grid;gap:12px">' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ১ — টুর্নামেন্ট বেছে নিন</b><p style="color:var(--muted);margin:6px 0 0">হোম পেজ থেকে <b style="color:var(--text)">৮ দল / ১৬ দল / বিশ্বকাপ (৩২ দল)</b> — যেটা পরিচালনা করবেন, তার <b style="color:var(--text)">“এই টুর্নামেন্ট দেখুন”</b> বোতামে চাপ দিন। ভেতরে উপরে ৬টি ট্যাব দেখবেন।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ২ — দল যোগ করুন &nbsp;<span class="pill blue">👥 দলগুলো ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">টিমের নাম লিখুন, চাইলে ফ্ল্যাগ ইমোজি দিন (যেমন 🇧🇩), তারপর <b style="color:var(--text)">+ টিম যোগ করুন</b> চাপুন। প্রতিটি নতুন দল অটো একটি স্থায়ী ID পাবে (DLS-001, DLS-002…)। ভুল দল যোগ হলে কার্ডের <b style="color:var(--text)">সরিয়ে দিন</b> বোতামে মুছে ফেলুন।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৩ — গ্রুপ ও ফিক্সচার বানান &nbsp;<span class="pill blue">📋 গ্রুপ ও পয়েন্ট টেবিল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">প্রথমে <b style="color:var(--text)">অটো গ্রুপ বানান</b> চাপুন — দলগুলো সমান ভাগে গ্রুপে বসে যাবে। তারপর <b style="color:var(--text)">রাউন্ড-রবিন ফিক্সচার বানান</b> চাপুন — প্রতি গ্রুপে সব ম্যাচ (প্রতি দল বাকি ৩ দলের সঙ্গে) অটো তৈরি হবে। আলাদা করে ম্যাচ যোগ করতে চাইলে <b style="color:var(--text)">⚽ ম্যাচের ফলাফল</b> ট্যাবে “গ্রুপ ম্যাচ যোগ করুন” ফর্ম ব্যবহার করুন।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৪ — স্কোর দিন &nbsp;<span class="pill blue">⚽ ম্যাচের ফলাফল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">প্রতিটি ম্যাচ কার্ডে দুই দলের গোল সংখ্যা (H = হোম দল, A = অ্যাওয়ে দল), তারিখ-সময় বসান, অবস্থা বেছে নিন — <b style="color:var(--text)">UPCOMING</b> (এখনো শুরু হয়নি), <b style="color:var(--text)">LIVE</b> (শুধু আপনি Live ঘোষণা করলেই), <b style="color:var(--text)">FINISHED</b> (খেলা শেষ) — তারপর <b style="color:var(--text)">স্কোর সেভ</b> চাপুন। স্কোর সেভ হলেই পয়েন্ট টেবিল (MP, W, D, L, GF, GA, GD, Pts) নিজে নিজে আপডেট হবে। ভুল স্কোর দিলে আবার বদলে সেভ করলেই ঠিক হয়ে যাবে।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৫ — গোলদাতা যোগ করুন</b><p style="color:var(--muted);margin:6px 0 0">একই ম্যাচ কার্ডের নিচের অংশে গোলদাতার <b style="color:var(--text)">নাম</b>, তিনি কোন <b style="color:var(--text)">দলের</b> খেলোয়াড়, আর <b style="color:var(--text)">কয়টা গোল</b> করেছেন — লিখে <b style="color:var(--text)">+ গোলদাতা</b> চাপুন। এভাবেই <b style="color:var(--text)">👟 সর্বোচ্চ গোলদাতা</b> তালিকা ও Golden Boot অটো তৈরি হয়। এক ম্যাচে একাধিক গোলদাতা থাকলে একে একে যোগ করুন।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৬ — নকআউট ব্র্যাকেট &nbsp;<span class="pill blue">🏆 নকআউট ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">গ্রুপ পর্বের সব ম্যাচ শেষ হলে এই ট্যাবে <b style="color:var(--text)">কোয়ালিফাইড টিম দিয়ে ব্র্যাকেট বানান</b> চাপুন — প্রতি গ্রুপের সেরা ২ দল নিয়ে Round of 16 / কোয়ার্টার / সেমি ব্র্যাকেট তৈরি হবে। নকআউট ম্যাচে স্কোর দিলে জয়ী অটো পরের রাউন্ডে যাবে। <b style="color:var(--text)">স্কোর ড্র হলে</b> Pen H / Pen A ঘরে পেনাল্টি শুটআউটের ফল (যেমন 4 – 3) বসিয়ে সেভ করুন, নইলে জয়ী ঠিক হবে না।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৭ — ফাইনাল ও চ্যাম্পিয়ন</b><p style="color:var(--muted);margin:6px 0 0">ফাইনাল ম্যাচের স্কোর সেভ করলেই <b style="color:var(--text)">চ্যাম্পিয়ন, রানার-আপ ও ফাইনাল স্কোর</b> অটো ঘোষণা হয়ে মূল পাতা ও নকআউট ট্যাবে বড় করে দেখাবে — আলাদা করে কিছু করতে হবে না। Season-এর নাম বদলাতে চাইলে টুর্নামেন্টের <b style="color:var(--text)">🏠 মূল পাতা</b> ট্যাবের নিচে “টুর্নামেন্ট সেটিংস (Admin)” থেকে বদলে সেভ করুন।</p></div>' +
-    '<div style="background:rgba(245,197,24,.08);border:1px solid #6b5a14;border-radius:10px;padding:14px"><b style="font-size:1.05rem;color:var(--gold)">⚠️ দুটি জরুরি কথা</b><ul style="color:var(--muted);margin:8px 0 0;padding-left:18px;line-height:1.6"><li>' + (fb.ready ? 'Firebase কানেক্টেড আছে — Admin হিসেবে লগইন করে বদলানো তথ্য <b style="color:var(--text)">সবার জন্য লাইভ</b> Firestore-এ সেভ হবে এবং সব ভিজিটর সঙ্গে সঙ্গে দেখতে পাবেন। লগইন ছাড়া বদলালে তা শুধু এই ব্রাউজারেই থাকবে।' : 'এখন Firebase কানেক্ট করা নেই, তাই আপনার বদলানো তথ্য <b style="color:var(--text)">শুধু এই ব্রাউজারেই</b> সেভ থাকে — অন্য ফোন/ব্রাউজারে দেখা যাবে না। সবার জন্য লাইভ করতে নিচের Firebase Setup ধাপগুলো শেষ করুন।') + '</li><li>“টুর্নামেন্ট রিসেট” চাপলে ওই টুর্নামেন্টের সব দল, গ্রুপ, ম্যাচ ও স্কোর মুছে যাবে — নিশ্চিত না হলে চাপবেন না।</li></ul></div>' +
-    '</div></div>';
+  h += '<details class="card" style="margin-top:16px;border-color:var(--volt)"><summary style="font-size:1.2rem;font-weight:700;color:var(--gold);cursor:pointer">📖 Admin গাইড</summary>' +
+    '<div style="display:grid;gap:10px;margin-top:12px">' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ১ — টুর্নামেন্ট বেছে নিন</b><p style="color:var(--muted);margin:6px 0 0">টুর্নামেন্ট খুলুন।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ২ — দল যোগ করুন &nbsp;<span class="pill blue">👥 দলগুলো ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">নাম লিখে + টিম যোগ করুন।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৩ — গ্রুপ ও ফিক্সচার বানান &nbsp;<span class="pill blue">📋 গ্রুপ ও পয়েন্ট টেবিল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">অটো গ্রুপ → ফিক্সচার।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৪ — স্কোর দিন &nbsp;<span class="pill blue">⚽ ম্যাচের ফলাফল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">গোল বসিয়ে স্কোর সেভ।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৫ — গোলদাতা যোগ করুন</b><p style="color:var(--muted);margin:6px 0 0">নাম + গোল → + গোলদাতা।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৬ — নকআউট ব্র্যাকেট &nbsp;<span class="pill blue">🏆 নকআউট ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">ব্র্যাকেট → স্কোর। ড্র হলে Pen।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৭ — ফাইনাল ও চ্যাম্পিয়ন</b><p style="color:var(--muted);margin:6px 0 0">ফাইনাল স্কোর = চ্যাম্পিয়ন অটো।</p></div>' +
+    '<div style="background:rgba(245,197,24,.08);border:1px solid #6b5a14;border-radius:10px;padding:14px"><b style="font-size:1.05rem;color:var(--gold)">⚠️ দুটি জরুরি কথা</b><ul style="color:var(--muted);margin:8px 0 0;padding-left:18px;line-height:1.6"><li>' + (fb.ready ? 'Firebase কানেক্টেড আছে — Admin হিসেবে লগইন করে বদলানো তথ্য <b style="color:var(--text)">সবার জন্য লাইভ</b> Firestore-এ সেভ হবে এবং সব ভিজিটর সঙ্গে সঙ্গে দেখতে পাবেন। লগইন ছাড়া বদলালে তা শুধু এই ব্রাউজারেই থাকবে।' : 'এখন Firebase কানেক্ট করা নেই, তাই আপনার বদলানো তথ্য <b style="color:var(--text)">শুধু এই ব্রাউজারেই</b> সেভ থাকে — অন্য ফোন/ব্রাউজারে দেখা যাবে না। সবার জন্য লাইভ করতে নিচের Firebase Setup ধাপগুলো শেষ করুন।') + '</li><li>রিসেট = সব মুছে যাবে।</li></ul></div>' +
+    '</div></details>';
   /* --- নিজের পাসওয়ার্ড সেট করুন --- */
   var isLocalMode = !fb.ready;
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">🔐 নিজের পাসওয়ার্ড সেট করুন</h3>' +
     (isLocalMode
-      ? '<p style="color:var(--muted);margin:0 0 6px">বর্তমানে আপনি নিজের তৈরি করা <b style="color:var(--text)">লোকাল পাসওয়ার্ড</b> দিয়ে লগইন করেন — পেজে কোনো তৈরি পাসওয়ার্ড থাকে না। চাইলে এখান থেকে যেকোনো সময় পাসওয়ার্ড বদলে নিন; শুধু তার হ্যাশ এই ব্রাউজারে থাকে, আসল লেখাটা থাকে না।</p><p style="color:var(--muted2);margin:0 0 12px;font-size:.9rem">নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে এবং পরের বার থেকে সেটা দিয়েই লগইন করতে হবে। সবার জন্য আসল সুরক্ষা চাইলে Firebase Authentication চালু করুন — তখন পাসওয়ার্ড Firebase-এ থাকবে।</p>'
-      : '<p style="color:var(--muted);margin:0 0 12px">Firebase কানেক্টেড আছে — পাসওয়ার্ড Firebase Authentication-এ বদলাবে। নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।</p>') +
+      ? '<p style="color:var(--muted);margin:0 0 12px">কমপক্ষে ৬ অক্ষর।</p>'
+      : '<p style="color:var(--muted);margin:0 0 12px">কমপক্ষে ৬ অক্ষর।</p>') +
     '<div class="frow" style="align-items:flex-end">' +
     '<label class="fl">বর্তমান পাসওয়ার্ড<input type="password" id="pw-current" autocomplete="current-password" placeholder="বর্তমান পাসওয়ার্ড লিখুন"></label>' +
     '<label class="fl">নতুন পাসওয়ার্ড<input type="password" id="pw-new" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"></label>' +
@@ -1731,7 +1708,7 @@ function renderAdmin(){
     '<div class="codebox" style="margin-top:12px">' + esc(FB_RULES) + "</div>" +
     '<label class="fl" style="margin-top:14px">এই সেশনের জন্য firebaseConfig পেস্ট করুন (JSON)<textarea id="fb-config" placeholder=\'{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}\'></textarea></label>' +
     '<div class="frow" style="margin-top:10px"><button class="btn btn-blue btn-sm" onclick="connectFirebase()">Firebase কানেক্ট করুন</button></div>' +
-    '<p style="color:var(--muted);font-size:.9rem;margin:10px 0 0">স্থায়ীভাবে সবার জন্য লাইভ করতে হলে একই config এই ফাইলের FIREBASE_CONFIG অংশে বসিয়ে পেজটি আবার পাবলিশ করতে হবে — তখন প্রতিটি ভিজিটর Firestore থেকে লাইভ ডাটা দেখবে এবং Admin লগইন হবে Firebase Authentication দিয়ে।</p></div>';
+    '</div>';
   document.getElementById("view-admin").innerHTML = h;
 }
 /* ---------------- Auth ---------------- */
