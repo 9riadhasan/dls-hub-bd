@@ -410,9 +410,20 @@
         <h2 style="font-size:1.4rem;margin-bottom:6px">Admin Login</h2>
         <p style="color:var(--muted);margin:0 0 12px" id="loginHint">এটা শুধু টুর্নামেন্ট পরিচালকদের (Admin) জন্য। সাধারণ দর্শকদের এখানে লগইন করার দরকার নেই — আপনারা এমনিতেই সব দেখতে পারবেন।</p>
         <div id="localLogin">
-          <label class="fl">Admin-এর পাসওয়ার্ড
-            <input type="password" id="adminPass" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" />
-          </label>
+          <div id="localLoginExisting">
+            <label class="fl">Admin-এর পাসওয়ার্ড
+              <input type="password" id="adminPass" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" />
+            </label>
+          </div>
+          <div id="localSetup" class="hidden">
+            <p style="color:var(--muted);margin:0 0 10px">এই ব্রাউজারে এখনো কোনো Admin পাসওয়ার্ড তৈরি হয়নি। আপনি মালিক হলে নিজের একটি পাসওয়ার্ড তৈরি করুন — পরের বার থেকে এটা দিয়েই লগইন হবে। সবার জন্য আসল সুরক্ষা চাইলে Firebase Authentication চালু করুন (Admin প্যানেলে Setup গাইড আছে)।</p>
+            <label class="fl">নতুন পাসওয়ার্ড তৈরি করুন (কমপক্ষে ৬ অক্ষর)
+              <input type="password" id="setupPass" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড" />
+            </label>
+            <label class="fl" style="margin-top:8px">পাসওয়ার্ড আবার লিখুন
+              <input type="password" id="setupPass2" autocomplete="new-password" placeholder="আবার একই পাসওয়ার্ড" />
+            </label>
+          </div>
         </div>
         <div id="fbLogin" class="hidden">
           <label class="fl">Admin Email
@@ -453,7 +464,24 @@ var FIREBASE_CONFIG = {
   messagingSenderId: "",
   appId: ""
 };
-var LOCAL_ADMIN_PASSWORD = "admin123"; /* Firebase কানেক্ট না থাকলে লোকাল Admin পাসওয়ার্ড — এখান থেকে বদলান */
+/* লোকাল Admin পাসওয়ার্ড: পেজে কোনো তৈরি/ডিফল্ট পাসওয়ার্ড থাকে না।
+   মালিক প্রথমবার লগইন স্ক্রিন থেকেই নিজের পাসওয়ার্ড তৈরি করেন;
+   শুধু তার হ্যাশ এই ব্রাউজারে থাকে। আসল সুরক্ষার জন্য Firebase
+   Authentication ব্যবহার করুন (নিচের Setup দেখুন)। */
+var ADMIN_PW_KEY = "dlshubbd_admin_pw_hash_v2";
+try { localStorage.removeItem("dlshubbd_admin_pw_v1"); } catch(e){}
+function hashPw(s){
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  s = String(s || "");
+  for(var i=0;i<s.length;i++){ var ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
+  return (h2>>>0).toString(16).padStart(8,"0") + (h1>>>0).toString(16).padStart(8,"0");
+}
+function getAdminPasswordHash(){ try { return localStorage.getItem(ADMIN_PW_KEY) || ""; } catch(e){ return ""; } }
+function hasAdminPassword(){ return !!getAdminPasswordHash(); }
+function verifyAdminPassword(pw){ var stored = getAdminPasswordHash(); return !!stored && hashPw(pw) === stored; }
+function storeAdminPassword(pw){ try { localStorage.setItem(ADMIN_PW_KEY, hashPw(pw)); return true; } catch(e){ return false; } }
 
 /* ---------------- State ---------------- */
 var DB_KEY = "dlshubbd_state_v1";
@@ -1155,6 +1183,30 @@ function renderAdmin(){
     return;
   }
   h += '<div class="card"><h3 style="font-size:1.3rem;margin-bottom:10px">Admin Session</h3><p style="color:var(--muted);margin:0 0 12px">টুর্নামেন্টের টিম, গ্রুপ, ফিক্সচার, স্কোর ও নকআউট এডিট করতে টুর্নামেন্ট ড্যাশবোর্ড ব্যবহার করুন।</p><div class="frow"><button class="btn btn-gold btn-sm" data-nav="tournaments">টুর্নামেন্টে যান</button><button class="btn btn-danger btn-sm" onclick="logout()">Logout</button></div></div>';
+  /* --- Admin Guide (বাংলা, ধাপে ধাপে) --- */
+  h += '<div class="card" style="margin-top:16px;border-color:var(--volt)"><h3 style="font-size:1.45rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0;color:var(--gold)">📖 Admin গাইড — কীভাবে যোগ / পরিবর্তন করবেন</h3>' +
+    '<p style="color:var(--muted);margin:0 0 14px">নিচের ধাপগুলো পরপর অনুসরণ করুন। প্রতিটি ধাপে কোন ট্যাবে যেতে হবে, কোন বোতাম চাপতে হবে — সব লেখা আছে। সাধারণ দর্শকরা এই বোতামগুলো দেখতে পান না, শুধু আপনি Admin হিসেবে লগইন থাকলেই দেখা যাবে।</p>' +
+    '<div style="display:grid;gap:12px">' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ১ — টুর্নামেন্ট বেছে নিন</b><p style="color:var(--muted);margin:6px 0 0">হোম পেজ থেকে <b style="color:var(--text)">৮ দল / ১৬ দল / বিশ্বকাপ (৩২ দল)</b> — যেটা পরিচালনা করবেন, তার <b style="color:var(--text)">“এই টুর্নামেন্ট দেখুন”</b> বোতামে চাপ দিন। ভেতরে উপরে ৬টি ট্যাব দেখবেন।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ২ — দল যোগ করুন &nbsp;<span class="pill blue">👥 দলগুলো ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">টিমের নাম লিখুন, চাইলে ফ্ল্যাগ ইমোজি দিন (যেমন 🇧🇩), তারপর <b style="color:var(--text)">+ টিম যোগ করুন</b> চাপুন। প্রতিটি নতুন দল অটো একটি স্থায়ী ID পাবে (DLS-001, DLS-002…)। ভুল দল যোগ হলে কার্ডের <b style="color:var(--text)">সরিয়ে দিন</b> বোতামে মুছে ফেলুন।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৩ — গ্রুপ ও ফিক্সচার বানান &nbsp;<span class="pill blue">📋 গ্রুপ ও পয়েন্ট টেবিল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">প্রথমে <b style="color:var(--text)">অটো গ্রুপ বানান</b> চাপুন — দলগুলো সমান ভাগে গ্রুপে বসে যাবে। তারপর <b style="color:var(--text)">রাউন্ড-রবিন ফিক্সচার বানান</b> চাপুন — প্রতি গ্রুপে সব ম্যাচ (প্রতি দল বাকি ৩ দলের সঙ্গে) অটো তৈরি হবে। আলাদা করে ম্যাচ যোগ করতে চাইলে <b style="color:var(--text)">⚽ ম্যাচের ফলাফল</b> ট্যাবে “গ্রুপ ম্যাচ যোগ করুন” ফর্ম ব্যবহার করুন।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৪ — স্কোর দিন &nbsp;<span class="pill blue">⚽ ম্যাচের ফলাফল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">প্রতিটি ম্যাচ কার্ডে দুই দলের গোল সংখ্যা (H = হোম দল, A = অ্যাওয়ে দল), তারিখ-সময় বসান, অবস্থা বেছে নিন — <b style="color:var(--text)">UPCOMING</b> (এখনো শুরু হয়নি), <b style="color:var(--text)">LIVE</b> (শুধু আপনি Live ঘোষণা করলেই), <b style="color:var(--text)">FINISHED</b> (খেলা শেষ) — তারপর <b style="color:var(--text)">স্কোর সেভ</b> চাপুন। স্কোর সেভ হলেই পয়েন্ট টেবিল (MP, W, D, L, GF, GA, GD, Pts) নিজে নিজে আপডেট হবে। ভুল স্কোর দিলে আবার বদলে সেভ করলেই ঠিক হয়ে যাবে।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৫ — গোলদাতা যোগ করুন</b><p style="color:var(--muted);margin:6px 0 0">একই ম্যাচ কার্ডের নিচের অংশে গোলদাতার <b style="color:var(--text)">নাম</b>, তিনি কোন <b style="color:var(--text)">দলের</b> খেলোয়াড়, আর <b style="color:var(--text)">কয়টা গোল</b> করেছেন — লিখে <b style="color:var(--text)">+ গোলদাতা</b> চাপুন। এভাবেই <b style="color:var(--text)">👟 সর্বোচ্চ গোলদাতা</b> তালিকা ও Golden Boot অটো তৈরি হয়। এক ম্যাচে একাধিক গোলদাতা থাকলে একে একে যোগ করুন।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৬ — নকআউট ব্র্যাকেট &nbsp;<span class="pill blue">🏆 নকআউট ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">গ্রুপ পর্বের সব ম্যাচ শেষ হলে এই ট্যাবে <b style="color:var(--text)">কোয়ালিফাইড টিম দিয়ে ব্র্যাকেট বানান</b> চাপুন — প্রতি গ্রুপের সেরা ২ দল নিয়ে Round of 16 / কোয়ার্টার / সেমি ব্র্যাকেট তৈরি হবে। নকআউট ম্যাচে স্কোর দিলে জয়ী অটো পরের রাউন্ডে যাবে। <b style="color:var(--text)">স্কোর ড্র হলে</b> Pen H / Pen A ঘরে পেনাল্টি শুটআউটের ফল (যেমন 4 – 3) বসিয়ে সেভ করুন, নইলে জয়ী ঠিক হবে না।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৭ — ফাইনাল ও চ্যাম্পিয়ন</b><p style="color:var(--muted);margin:6px 0 0">ফাইনাল ম্যাচের স্কোর সেভ করলেই <b style="color:var(--text)">চ্যাম্পিয়ন, রানার-আপ ও ফাইনাল স্কোর</b> অটো ঘোষণা হয়ে মূল পাতা ও নকআউট ট্যাবে বড় করে দেখাবে — আলাদা করে কিছু করতে হবে না। Season-এর নাম বদলাতে চাইলে টুর্নামেন্টের <b style="color:var(--text)">🏠 মূল পাতা</b> ট্যাবের নিচে “টুর্নামেন্ট সেটিংস (Admin)” থেকে বদলে সেভ করুন।</p></div>' +
+    '<div style="background:rgba(245,197,24,.08);border:1px solid #6b5a14;border-radius:10px;padding:14px"><b style="font-size:1.05rem;color:var(--gold)">⚠️ দুটি জরুরি কথা</b><ul style="color:var(--muted);margin:8px 0 0;padding-left:18px;line-height:1.6"><li>এখন Firebase কানেক্ট করা নেই, তাই আপনার বদলানো তথ্য <b style="color:var(--text)">শুধু এই ব্রাউজারেই</b> সেভ থাকে — অন্য ফোন/ব্রাউজারে দেখা যাবে না। সবার জন্য লাইভ করতে নিচের Firebase Setup ধাপগুলো শেষ করুন।</li><li>“টুর্নামেন্ট রিসেট” চাপলে ওই টুর্নামেন্টের সব দল, গ্রুপ, ম্যাচ ও স্কোর মুছে যাবে — নিশ্চিত না হলে চাপবেন না।</li></ul></div>' +
+    '</div></div>';
+  /* --- নিজের পাসওয়ার্ড সেট করুন --- */
+  var isLocalMode = !fb.ready;
+  h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">🔐 নিজের পাসওয়ার্ড সেট করুন</h3>' +
+    (isLocalMode
+      ? '<p style="color:var(--muted);margin:0 0 6px">বর্তমানে আপনি নিজের তৈরি করা <b style="color:var(--text)">লোকাল পাসওয়ার্ড</b> দিয়ে লগইন করেন — পেজে কোনো তৈরি পাসওয়ার্ড থাকে না। চাইলে এখান থেকে যেকোনো সময় পাসওয়ার্ড বদলে নিন; শুধু তার হ্যাশ এই ব্রাউজারে থাকে, আসল লেখাটা থাকে না।</p><p style="color:var(--muted2);margin:0 0 12px;font-size:.9rem">নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে এবং পরের বার থেকে সেটা দিয়েই লগইন করতে হবে। সবার জন্য আসল সুরক্ষা চাইলে Firebase Authentication চালু করুন — তখন পাসওয়ার্ড Firebase-এ থাকবে।</p>'
+      : '<p style="color:var(--muted);margin:0 0 12px">Firebase কানেক্টেড আছে — পাসওয়ার্ড Firebase Authentication-এ বদলাবে। নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।</p>') +
+    '<div class="frow" style="align-items:flex-end">' +
+    '<label class="fl">বর্তমান পাসওয়ার্ড<input type="password" id="pw-current" autocomplete="current-password" placeholder="বর্তমান পাসওয়ার্ড লিখুন"></label>' +
+    '<label class="fl">নতুন পাসওয়ার্ড<input type="password" id="pw-new" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"></label>' +
+    '<label class="fl">নতুন পাসওয়ার্ড আবার লিখুন<input type="password" id="pw-confirm" autocomplete="new-password" placeholder="আবার একই পাসওয়ার্ড"></label>' +
+    '</div><div class="frow" style="margin-top:12px"><button class="btn btn-gold btn-sm" onclick="changeAdminPassword()">পাসওয়ার্ড বদলান</button><span id="pw-msg" style="color:var(--muted);font-size:.92rem"></span></div></div>';
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.3rem;margin-bottom:8px">Firebase Setup — আসল পাবলিক ডাটাবেস</h3>' +
     '<p style="margin:0 0 10px"><span class="pill ' + (connected ? "green" : "gold") + '">' + (connected ? "Firebase কানেক্টেড" + (fb.user ? " · Admin: " + esc(fb.user.email) : " · লগইন হয়নি") : "লোকাল মোড — ডাটা শুধু এই ব্রাউজারে থাকে") + "</span></p>" +
     FB_STEPS +
@@ -1168,6 +1220,19 @@ function renderAdmin(){
 function openLogin(){
   document.getElementById("fbLogin").classList.toggle("hidden", !fb.ready);
   document.getElementById("localLogin").classList.toggle("hidden", fb.ready);
+  if(!fb.ready){
+    var needsSetup = !hasAdminPassword();
+    var ex = document.getElementById("localLoginExisting");
+    var su = document.getElementById("localSetup");
+    if(ex) ex.classList.toggle("hidden", needsSetup);
+    if(su) su.classList.toggle("hidden", !needsSetup);
+    var btn = document.getElementById("doLogin");
+    if(btn) btn.textContent = needsSetup ? "পাসওয়ার্ড তৈরি করে লগইন" : "Login";
+    var hint = document.getElementById("loginHint");
+    if(hint) hint.textContent = needsSetup
+      ? "এটা শুধু টুর্নামেন্ট পরিচালকদের (Admin) জন্য। প্রথমবার — নিজের Admin পাসওয়ার্ড তৈরি করুন।"
+      : "এটা শুধু টুর্নামেন্ট পরিচালকদের (Admin) জন্য। সাধারণ দর্শকদের এখানে লগইন করার দরকার নেই — আপনারা এমনিতেই সব দেখতে পারবেন।";
+  }
   document.getElementById("loginDlg").showModal();
 }
 document.getElementById("adminBtn").addEventListener("click", function(){
@@ -1181,8 +1246,18 @@ document.getElementById("doLogin").addEventListener("click", function(e){
     fb.auth.signInWithEmailAndPassword(em, pw).then(function(){
       document.getElementById("loginDlg").close();
     }).catch(function(err){ toast("লগইন ব্যর্থ: " + err.message); });
+  } else if(!hasAdminPassword()){
+    var sp = document.getElementById("setupPass").value;
+    var sp2 = document.getElementById("setupPass2").value;
+    if(!sp || sp.length < 6){ toast("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"); return; }
+    if(sp !== sp2){ toast("পাসওয়ার্ড দুইবার একই লিখুন — মিলছে না।"); return; }
+    if(!storeAdminPassword(sp)){ toast("পাসওয়ার্ড সেভ করা যায়নি — ব্রাউজার স্টোরেজ বন্ধ আছে।"); return; }
+    setAdmin(true);
+    document.getElementById("loginDlg").close();
+    toast("আপনার Admin পাসওয়ার্ড তৈরি হয়েছে।");
+    go("admin");
   } else {
-    if(document.getElementById("adminPass").value === LOCAL_ADMIN_PASSWORD){
+    if(verifyAdminPassword(document.getElementById("adminPass").value)){
       setAdmin(true);
       document.getElementById("loginDlg").close();
       toast("Admin মোড চালু হয়েছে।");
@@ -1202,6 +1277,39 @@ function setAdmin(on){
 function logout(){
   if(fb.ready && fb.auth) fb.auth.signOut();
   setAdmin(false); save(); go("tournaments"); toast("লগআউট হয়েছে।");
+}
+function changeAdminPassword(){
+  var curEl = document.getElementById("pw-current");
+  var newEl = document.getElementById("pw-new");
+  var confEl = document.getElementById("pw-confirm");
+  var msgEl = document.getElementById("pw-msg");
+  function fail(m){ if(msgEl){ msgEl.style.color = "#fda4af"; msgEl.textContent = m; } toast(m); }
+  if(!curEl || !newEl || !confEl) return;
+  var cur = curEl.value, nw = newEl.value, cf = confEl.value;
+  if(!cur){ fail("বর্তমান পাসওয়ার্ড লিখুন।"); return; }
+  if(!nw || nw.length < 6){ fail("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"); return; }
+  if(nw !== cf){ fail("নতুন পাসওয়ার্ড দুইবার একই লিখুন — মিলছে না।"); return; }
+  if(nw === cur){ fail("নতুন পাসওয়ার্ড বর্তমানের থেকে আলাদা হতে হবে।"); return; }
+  if(fb.ready && fb.user){
+    /* Firebase মোড: আগে বর্তমান পাসওয়ার্ড যাচাই করে তারপর বদলানো হয় */
+    var cred = firebase.auth.EmailAuthProvider.credential(fb.user.email, cur);
+    fb.user.reauthenticateWithCredential(cred).then(function(){
+      return fb.user.updatePassword(nw);
+    }).then(function(){
+      if(msgEl){ msgEl.style.color = "#4ade80"; msgEl.textContent = "✓ পাসওয়ার্ড বদলে গেছে। পরের বার নতুন পাসওয়ার্ড দিয়ে লগইন করুন।"; }
+      curEl.value = ""; newEl.value = ""; confEl.value = "";
+      toast("পাসওয়ার্ড বদলে গেছে।");
+    }).catch(function(err){
+      fail(err && err.code === "auth/wrong-password" ? "বর্তমান পাসওয়ার্ড ভুল।" : ("পাসওয়ার্ড বদলানো যায়নি: " + (err.message || err)));
+    });
+    return;
+  }
+  /* লোকাল মোড */
+  if(!verifyAdminPassword(cur)){ fail("বর্তমান পাসওয়ার্ড ভুল।"); return; }
+  if(!storeAdminPassword(nw)){ fail("পাসওয়ার্ড সেভ করা যায়নি — ব্রাউজার স্টোরেজ বন্ধ আছে।"); return; }
+  if(msgEl){ msgEl.style.color = "#4ade80"; msgEl.textContent = "✓ পাসওয়ার্ড বদলে গেছে। পরের বার থেকে নতুন পাসওয়ার্ড দিয়ে লগইন করুন।"; }
+  curEl.value = ""; newEl.value = ""; confEl.value = "";
+  toast("নতুন পাসওয়ার্ড সেট হয়েছে।");
 }
 
 /* ---------------- Firebase layer ---------------- */
