@@ -14,6 +14,22 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="DLS Hub BD" />
+    <script>
+      /* অ্যাপের ভেতরে (APK WebView / ইনস্টল করা PWA standalone) খুললে APK ডাউনলোড কার্ড দেখানো হবে না — কার্ডটা শুধু ব্রাউজারে দেখাবে।
+         পেজ রেন্ডারের আগেই শনাক্ত করা হয় যাতে কার্ডটা এক ঝলকও না দেখায়। */
+      (function(){
+        var ua = navigator.userAgent || "";
+        var inApp = false;
+        try{
+          if(window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: minimal-ui)").matches)) inApp = true;
+        }catch(e){}
+        if(window.navigator.standalone === true) inApp = true;                    /* iOS হোম-স্ক্রিন অ্যাপ */
+        if(/; wv\)/.test(ua)) inApp = true;                                        /* Android WebView — APK-এর ভেতরে */
+        if(/\bwebview\b/i.test(ua)) inApp = true;                                  /* WebView-ভিত্তিক অ্যাপ র‍্যাপার */
+        window.__inApp = inApp;
+        if(inApp) document.documentElement.classList.add("in-app");
+      })();
+    </script>
     <title>DLS Hub BD — Tournament</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -417,8 +433,9 @@
       .ko-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
       .ko-tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;font-family:"Hind Siliguri",sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;min-height:40px;border-radius:8px}
       .ko-tabs button.on{background:var(--volt);color:#0a0f05;border-color:var(--volt)}
-      body.is-standalone .install-card{display:none}
-      body.is-standalone .install-done{display:flex}
+      html.in-app .install-card, body.is-standalone .install-card{display:none}
+      html.in-app .install-done, body.is-standalone .install-done{display:flex}
+      html.in-app .apk-foot, body.is-standalone .apk-foot{display:none}
       @media (max-width:560px){.install-card{padding:14px}.install-card img{width:52px;height:52px}.install-card .ic-actions{width:100%}.install-card .ic-actions .btn{flex:1}}
     </style>
   </head>
@@ -482,7 +499,7 @@
       <div class="wrap">
         <p style="margin:0 0 6px"><b style="color:var(--text)">DLS Hub BD</b> — বাংলাদেশের Dream League Soccer খেলোয়াড়দের কমিউনিটি।</p>
         <p style="margin:0">টুর্নামেন্টে খেলতে চাইলে আমাদের Facebook পেজে মেসেজ করুন।</p>
-        <p style="margin:8px 0 0"><a class="install-how" href="DLS-Hub-BD.apk" download="DLS-Hub-BD.apk" style="padding-left:0;display:inline-block">📱 APK ডাউনলোড করে অ্যাপ ইনস্টল করো</a></p>
+        <p class="apk-foot" style="margin:8px 0 0"><a class="install-how" href="DLS-Hub-BD.apk" download="DLS-Hub-BD.apk" style="padding-left:0;display:inline-block">📱 APK ডাউনলোড করে অ্যাপ ইনস্টল করো</a></p>
         <p style="margin:14px 0 0;text-align:right"><button class="footer-admin" id="adminBtn" title="শুধু পরিচালকদের জন্য">Admin</button></p>
       </div>
     </footer>
@@ -1849,7 +1866,8 @@ if(FIREBASE_CONFIG.apiKey){ initFirebase(FIREBASE_CONFIG); }
 /* ---------------- PWA: অ্যাপ হিসেবে ইনস্টল ---------------- */
 var deferredInstallPrompt = null;
 function isStandaloneApp(){
-  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  /* window.__inApp: head-এর স্ক্রিপ্টে শনাক্ত করা APK WebView / standalone অবস্থা */
+  return window.__inApp === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
 }
 if(isStandaloneApp()) document.body.classList.add("is-standalone");
 window.addEventListener("beforeinstallprompt", function(e){
