@@ -458,6 +458,19 @@
       .ko-tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;font-family:"Hind Siliguri",sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;min-height:40px;border-radius:8px}
       .ko-tabs button.on{background:var(--volt);color:#0a0f05;border-color:var(--volt)}
       html.in-app .apk-chip, body.is-standalone .apk-chip{display:none}
+      /* ---------- আলাদা সূচি ও কাউন্টডাউন + ম্যাচ ইতিহাস ---------- */
+      .cd-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,197,24,.14);border:1px solid #8a6d1f;color:var(--gold2);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.86rem;white-space:nowrap}
+      .cd-badge.soon{background:rgba(251,77,109,.14);border-color:#7f1d3a;color:#fda4af}
+      .cd-badge.livecd{background:rgba(251,77,109,.16);border-color:#7f1d3a;color:#fda4af}
+      .sched-list{display:grid;gap:10px}
+      .sched-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:12px;padding:14px 16px}
+      .sched-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+      .sched-top .when{color:var(--muted);font-size:.9rem;font-weight:600}
+      .sched-teams{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .sched-teams .vs{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--muted2);letter-spacing:.08em}
+      .sched-teams .tmname{font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;gap:8px}
+      .sched-foot{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .hist-note{color:var(--muted);font-size:.92rem;margin:0 0 12px}
     </style>
   </head>
   <body>
@@ -474,6 +487,7 @@
         </button>
         <nav class="main" id="mainNav" aria-label="প্রধান মেনু">
           <button data-nav="tournaments">🏠 সব টুর্নামেন্ট</button>
+          <button data-nav="schedule">📅 সূচি ও কাউন্টডাউন</button>
           <button data-nav="tournament" data-tid="wc">🏆 বিশ্বকাপ (৩২ দল)</button>
           <button data-nav="ranking">📊 টিম র‍্যাংকিং</button>
           <button data-nav="qual">🎟️ বিশ্বকাপ বাছাই</button>
@@ -500,6 +514,7 @@
     <main class="wrap">
       <section class="view" id="view-tournaments"></section>
       <section class="view" id="view-tournament"></section>
+      <section class="view" id="view-schedule"></section>
       <section class="view" id="view-ranking"></section>
       <section class="view" id="view-qual"></section>
       <section class="view" id="view-admin"></section>
@@ -668,6 +683,88 @@ function statusPill(m){
   if(s==="finished") return '<span class="status fin">শেষ</span>';
   return '<span class="status up">আসন্ন</span>';
 }
+/* ---------- তারিখ/সময় ও কাউন্টডাউন (আলাদা সূচি তালিকার জন্য) ---------- */
+function matchDateObj(m){
+  if(!m || !m.date) return null;
+  var dt = new Date(m.date + "T" + (m.time || "00:00") + ":00");
+  return isNaN(dt.getTime()) ? null : dt;
+}
+function matchIso(m){ var d = matchDateObj(m); return d ? d.toISOString() : ""; }
+function cdTextForMs(diff){
+  if(diff <= 0) return "⏳ শুরু হওয়ার সময় হয়ে গেছে";
+  var s = Math.floor(diff/1000);
+  var d = Math.floor(s/86400); s %= 86400;
+  var h = Math.floor(s/3600); s %= 3600;
+  var mi = Math.floor(s/60); var se = s % 60;
+  function p(n){ return String(n).padStart(2,"0"); }
+  if(d > 0) return "⏳ " + d + " দিন " + h + " ঘণ্টা " + mi + " মিনিট বাকি";
+  if(h > 0) return "⏳ " + p(h) + ":" + p(mi) + ":" + p(se) + " বাকি";
+  return "⏳ " + p(mi) + ":" + p(se) + " মিনিট বাকি";
+}
+function countdownBadge(m){
+  var s = matchStatus(m);
+  if(s === "live") return '<span class="cd-badge livecd">🔴 এখন লাইভ চলছে</span>';
+  if(s === "finished") return "";
+  var dt = matchDateObj(m);
+  if(!dt) return '<span class="cd-badge">📅 তারিখ/সময় ঠিক হয়নি</span>';
+  var diff = dt.getTime() - Date.now();
+  var soon = diff > 0 && diff < 24*3600*1000 ? " soon" : "";
+  return '<span class="cd-badge' + soon + '" data-cd-iso="' + dt.toISOString() + '">' + cdTextForMs(diff) + '</span>';
+}
+function updateCountdowns(){
+  var now = Date.now();
+  document.querySelectorAll("[data-cd-iso]").forEach(function(el){
+    var t = new Date(el.getAttribute("data-cd-iso")).getTime();
+    if(isNaN(t)) return;
+    var diff = t - now;
+    el.textContent = cdTextForMs(diff);
+    el.classList.toggle("soon", diff > 0 && diff < 24*3600*1000);
+  });
+}
+setInterval(updateCountdowns, 1000);
+/* সব টুর্নামেন্ট মিলিয়ে আসন্ন ম্যাচ — তারিখ অনুযায়ী সাজানো */
+function collectUpcoming(){
+  var out = [];
+  Object.keys(state.tournaments).forEach(function(k){
+    var t = state.tournaments[k];
+    t.matches.forEach(function(m){ if(matchStatus(m) !== "finished" && m.hs === null) out.push({ t:t, m:m, isKO:false, label:(m.group||"গ্রুপ").replace("Group","গ্রুপ") }); });
+    t.ko.forEach(function(m){ if(matchStatus(m) !== "finished" && m.hs === null) out.push({ t:t, m:m, isKO:true, label:roundName(m.round) }); });
+  });
+  (state.qual.matches || []).forEach(function(m){ if(matchStatus(m) !== "finished" && m.hs === null) out.push({ t:{ id:"qual", name:"বিশ্বকাপ বাছাই" }, m:m, isKO:false, label:(m.group||"বাছাই").replace("Group","গ্রুপ") }); });
+  out.sort(function(a,b){
+    var da = matchDateObj(a.m), db = matchDateObj(b.m);
+    var la = matchStatus(a.m) === "live" ? 0 : 1, lb = matchStatus(b.m) === "live" ? 0 : 1;
+    if(la !== lb) return la - lb;
+    if(da && db) return da - db;
+    if(da) return -1; if(db) return 1; return 0;
+  });
+  return out;
+}
+function collectFinished(t){
+  var list = t.matches.concat(t.ko).filter(function(m){ return m.hs !== null && m.as !== null; });
+  list.sort(function(a,b){
+    var da = matchDateObj(a), db = matchDateObj(b);
+    if(da && db) return db - da; if(db) return 1; if(da) return -1; return 0;
+  });
+  return list;
+}
+function schedCardHtml(item){
+  var m = item.m, t = item.t;
+  var when = [m.date, m.time].filter(Boolean).join(" · ") || "তারিখ/সময় ঠিক হয়নি";
+  var isKOItem = item.isKO || (t.ko && t.ko.indexOf(m) >= 0);
+  return '<div class="sched-card"><div class="sched-top"><span class="pill blue">' + esc(item.label || "") + '</span><span class="pill gold">' + esc(t.name || "") + '</span>' + statusPill(m) + '<span class="when">📅 ' + esc(when) + '</span></div>' +
+    '<div class="sched-teams"><span class="tmname">' + flagHtml(m.home) + esc(teamName(m.home)) + '</span><span class="vs">VS</span><span class="tmname">' + flagHtml(m.away) + esc(teamName(m.away)) + '</span></div>' +
+    '<div class="sched-foot">' + countdownBadge(m) + (isAdmin && t.id && state.tournaments[t.id] ? '<button class="btn btn-ghost btn-sm" data-nav="tournament" data-tid="' + t.id + '" data-tab="schedule">সূচিতে যান →</button>' : "") + '</div></div>';
+}
+function renderSchedule(){
+  var list = collectUpcoming();
+  var h = '<div class="sec-head"><h2 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📅 ম্যাচ সূচি ও কাউন্টডাউন</h2><p>সবার আসন্ন ম্যাচ — এক আলাদা তালিকায়</p></div>';
+  h += '<p class="hist-note">এখানে সব টুর্নামেন্টের আসন্ন ম্যাচ তারিখ ও সময় অনুযায়ী সাজানো আছে। কাউন্টডাউন প্রতি সেকেন্ডে নিজে নিজে কমে। শেষ হওয়া ম্যাচ এখানে থাকবে না — সেগুলো প্রতিটি টুর্নামেন্টের <b style="color:var(--text)">“ইতিহাস”</b> ট্যাবে আলাদা আছে।</p>';
+  if(!list.length){ h += '<div class="empty">এখন কোনো আসন্ন ম্যাচের সূচি নেই। Admin ফিক্সচারে তারিখ ও সময় দিলে এখানে কাউন্টডাউনসহ দেখা যাবে।</div>'; }
+  else h += '<div class="sched-list">' + list.map(schedCardHtml).join("") + "</div>";
+  document.getElementById("view-schedule").innerHTML = h;
+  updateCountdowns();
+}
 
 /* ---------------- Tournament engine ---------------- */
 function computeTable(t, gname){
@@ -821,7 +918,7 @@ function go(view, tid){
   window.scrollTo({ top:0 });
 }
 function render(){
-  ({ tournaments:renderTournaments, tournament:renderTournament, admin:renderAdmin, ranking:renderRanking, qual:renderQual }[currentView] || renderTournaments)();
+  ({ tournaments:renderTournaments, tournament:renderTournament, admin:renderAdmin, ranking:renderRanking, qual:renderQual, schedule:renderSchedule }[currentView] || renderTournaments)();
   if(window.requestAnimationFrame) requestAnimationFrame(drawWcbLines);
 }
 document.addEventListener("click", function(e){
@@ -862,7 +959,7 @@ function matchRow(m, t, isKO){
   var w = isKO ? koWinner(m) : "";
   var when = [m.date, m.time].filter(Boolean).join(" · ");
   var head = '<div class="mcard-head"><span class="pill blue">' + (isKO ? roundName(m.round) : esc((m.group || "ম্যাচ").replace("Group","গ্রুপ"))) + "</span>" + statusPill(m) +
-    (when ? '<span class="when">' + esc(when) + "</span>" : "") + "</div>";
+    (when ? '<span class="when">📅 ' + esc(when) + "</span>" : "") + countdownBadge(m) + "</div>";
   function row(id){
     var cls = w ? (w===id ? " win" : " lose") : "";
     var goal = played ? (id===m.home ? m.hs : m.as) : "–";
@@ -945,9 +1042,13 @@ function renderTournaments(){
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="ko"><span class="m-ic gold">🥇</span><h3>নকআউট</h3><span class="m-count">' + (wcT.champion ? "🏆 " + esc(teamName(wcT.champion)) : "") + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="ranking"><span class="m-ic">📊</span><h3>র‍্যাংকিং</h3></button>' +
     '<button type="button" class="menu-cell" data-nav="qual"><span class="m-ic">🎟️</span><h3>বাছাই</h3></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="fixtures"><span class="m-ic">📅</span><h3>ফলাফল</h3></button>' +
+    '<button type="button" class="menu-cell" data-nav="schedule"><span class="m-ic">⏳</span><h3>সূচি ও কাউন্টডাউন</h3></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="fixtures"><span class="m-ic">📜</span><h3>ম্যাচ ইতিহাস</h3></button>' +
     '</div></div>';
-  document.getElementById("view-tournaments").innerHTML = menuGrid + guide +
+  var upList = collectUpcoming();
+  var upPreview = '<div style="margin:0 0 22px"><div class="home-menu-head"><h2>আসন্ন ম্যাচ — কাউন্টডাউন</h2><p>সবার ম্যাচ এক আলাদা তালিকায়</p></div>' +
+    (upList.length ? '<div class="sched-list">' + upList.slice(0,5).map(schedCardHtml).join("") + '</div><div style="margin-top:10px"><button class="btn btn-gold btn-sm" data-nav="schedule">সব আসন্ন ম্যাচের সূচি দেখুন →</button></div>' : '<div class="empty">এখন কোনো আসন্ন ম্যাচের সূচি নেই।</div>') + "</div>";
+  document.getElementById("view-tournaments").innerHTML = menuGrid + upPreview + guide +
     '<div class="sec-head"><h2>টুর্নামেন্ট</h2></div>' +
     '<div class="tourn-grid">' + meta.map(function(m){
       var t = state.tournaments[m.id];
@@ -979,7 +1080,7 @@ function stageFlowHtml(t){
 }
 function renderTournament(){
   var t = state.tournaments[currentT];
-  var tabs = [ ["overview","মূল"], ["teams","দল"], ["groups","গ্রুপ"], ["fixtures","ফলাফল"], ["ko","নকআউট"] ];
+  var tabs = [ ["overview","মূল"], ["teams","দল"], ["groups","গ্রুপ"], ["schedule","📅 সূচি"], ["fixtures","📜 ইতিহাস"], ["ko","নকআউট"] ];
   var html = '<button class="btn btn-ghost btn-sm" data-nav="tournaments">← সব টুর্নামেন্টে ফিরে যান</button>';
   if(t.id==="wc"){
     html += '<div class="wc-hero" style="margin-top:14px"><span class="hero-tag">বিশ্বকাপ · ৩২ দল</span>' +
@@ -992,6 +1093,7 @@ function renderTournament(){
   if(currentTab==="overview") html += tabOverview(t);
   if(currentTab==="teams") html += tabTeams(t);
   if(currentTab==="groups") html += tabGroups(t);
+  if(currentTab==="schedule") html += tabSchedule(t);
   if(currentTab==="fixtures") html += tabFixtures(t);
   if(currentTab==="ko") html += tabKO(t);
   document.getElementById("view-tournament").innerHTML = html;
@@ -1054,12 +1156,33 @@ function tabGroups(t){
     }
     return h + '<div class="empty">গ্রুপ হয়নি।</div>';
   }
+  h += '<p class="hist-note">এখানে শুধু পয়েন্ট টেবিল আছে — কোনো ম্যাচ এখানে দেখানো হয় না। আসন্ন ম্যাচ দেখতে <b style="color:var(--text)">“📅 সূচি”</b> ট্যাবে যান, আর শেষ হওয়া ম্যাচ দেখতে <b style="color:var(--text)">“📜 ইতিহাস”</b> ট্যাবে যান।</p>';
   h += '<div class="group-grid">' + t.groups.map(function(g){
     var gm = t.matches.filter(function(m){ return m.group===g.name; });
-    var q = computeTable(t, g.name).slice(0,2);
-    return '<div class="gcard"><div class="gcard-head"><h3>' + esc(g.name.replace("Group","গ্রুপ")) + '</h3><span class="sub">' + gm.length + ' ম্যাচ</span></div>' +
+    return '<div class="gcard"><div class="gcard-head"><h3>' + esc(g.name.replace("Group","গ্রুপ")) + '</h3><span class="sub">' + gm.length + ' ম্যাচ · সেরা ২ নকআউটে</span></div>' +
       pointsTableHtml(t, g.name) +
-      (gm.length ? '<div class="gfix"><h4>ম্যাচ</h4>' + gm.map(function(m){ return matchRow(m, t, false); }).join("") + "</div>" : "") + "</div>";
+      '<div class="qbar"><span><span class="qdot"></span>সবুজ/নীল সারি = নকআউটে যাওয়ার জায়গায় আছে</span></div></div>';
+  }).join("") + "</div>";
+  return h;
+}
+function tabSchedule(t){
+  var h = '<p class="hist-note">এই টুর্নামেন্টের সব আসন্ন ম্যাচ — তারিখ ও সময় অনুযায়ী সাজানো, লাইভ কাউন্টডাউনসহ। শেষ হওয়া ম্যাচ এখানে নেই, সেগুলো “📜 ইতিহাস” ট্যাবে।</p>';
+  if(isAdmin){
+    var opts = t.teams.map(function(id){ return '<option value="' + id + '">' + esc(teamName(id)) + "</option>"; }).join("");
+    var gopts = t.groups.map(function(g){ return '<option value="' + esc(g.name) + '">' + esc(g.name) + "</option>"; }).join("");
+    h += '<div class="form"><h3>ম্যাচের সূচি যোগ করুন (Admin)</h3><div class="frow">' +
+      '<select id="fx-group">' + gopts + '</select><select id="fx-home">' + opts + '</select><span>vs</span><select id="fx-away">' + opts + "</select>" +
+      '<input type="date" id="fx-date" aria-label="Match date"><input type="time" id="fx-time" aria-label="Match time">' +
+      '<button class="btn btn-gold btn-sm" onclick="addFixture(\'' + t.id + '\')">+ সূচিতে যোগ করুন</button></div>' +
+      (t.groups.length ? "" : '<p style="color:var(--red);margin:8px 0 0">আগে Groups ট্যাব থেকে গ্রুপ বানান।</p>') + "</div>";
+  }
+  var upcoming = t.matches.concat(t.ko).filter(function(m){ return matchStatus(m) !== "finished" && m.hs === null; });
+  upcoming.sort(function(a,b){ var da = matchDateObj(a), db = matchDateObj(b); var la = matchStatus(a)==="live"?0:1, lb = matchStatus(b)==="live"?0:1; if(la!==lb) return la-lb; if(da && db) return da-db; if(da) return -1; if(db) return 1; return 0; });
+  if(!upcoming.length) return h + '<div class="empty">এই টুর্নামেন্টে এখন কোনো আসন্ন ম্যাচ নেই।</div>';
+  /* লাইভ আগে, তারপর গ্রুপ ম্যাচ, তারপর নকআউট — কিন্তু তারিখের ক্রমই প্রধান */
+  h += '<div class="sched-list">' + upcoming.map(function(m){
+    var isKO = t.ko.indexOf(m) >= 0;
+    return matchRow(m, t, isKO);
   }).join("") + "</div>";
   return h;
 }
@@ -1078,28 +1201,18 @@ function genRoundRobin(tid){
       made++;
     });
   });
-  save(); currentTab = "groups"; render();
-  toast(made ? made + "টি ফিক্সচার তৈরি হয়েছে।" : "সব ফিক্সচার আগেই তৈরি ছিল।");
+  save(); currentTab = "schedule"; render();
+  toast(made ? made + "টি ফিক্সচার তৈরি হয়েছে — সূচি ট্যাবে দেখুন, তারিখ/সময় দিলে কাউন্টডাউন চালু হবে।" : "সব ফিক্সচার আগেই তৈরি ছিল।");
 }
 function tabFixtures(t){
-  var h = '';
-  if(isAdmin){
-    var opts = t.teams.map(function(id){ return '<option value="' + id + '">' + esc(teamName(id)) + "</option>"; }).join("");
-    var gopts = t.groups.map(function(g){ return '<option value="' + esc(g.name) + '">' + esc(g.name) + "</option>"; }).join("");
-    h += '<div class="form"><h3>গ্রুপ ম্যাচ যোগ করুন (Admin)</h3><div class="frow">' +
-      '<select id="fx-group">' + gopts + '</select><select id="fx-home">' + opts + '</select><span>vs</span><select id="fx-away">' + opts + "</select>" +
-      '<input type="date" id="fx-date" aria-label="Match date"><input type="time" id="fx-time" aria-label="Match time">' +
-      '<button class="btn btn-gold btn-sm" onclick="addFixture(\'' + t.id + '\')">+ ফিক্সচার যোগ</button></div>' +
-      (t.groups.length ? "" : '<p style="color:var(--red);margin:8px 0 0">আগে Groups ট্যাব থেকে গ্রুপ বানান।</p>') + "</div>";
-  }
-  if(!t.matches.length) return h + '<div class="empty">কোনো ম্যাচ নেই।</div>';
-  h += t.groups.map(function(g){
-    var gm = t.matches.filter(function(m){ return m.group===g.name; });
-    if(!gm.length) return "";
-    return '<h3 style="font-size:1.2rem;color:var(--volt);margin:14px 0 10px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + esc(g.name.replace("Group","গ্রুপ")) + " — এর ম্যাচগুলো</h3>" + gm.map(function(m){ return matchRow(m, t, false); }).join("");
+  /* ম্যাচ ইতিহাস — শুধু শেষ হওয়া ম্যাচ, গ্রুপের নিচে নয়, আলাদা তালিকায় */
+  var h = '<p class="hist-note">শুধু শেষ হওয়া ম্যাচের ইতিহাস — নতুন থেকে পুরনো অনুযায়ী সাজানো। আসন্ন ম্যাচ এখানে নেই, সেগুলো “📅 সূচি” ট্যাবে কাউন্টডাউনসহ আছে।</p>';
+  var done = collectFinished(t);
+  if(!done.length) return h + '<div class="empty">এখনো কোনো ম্যাচ শেষ হয়নি — ইতিহাস খালি।</div>';
+  h += done.map(function(m){
+    var isKO = t.ko.indexOf(m) >= 0;
+    return matchRow(m, t, isKO);
   }).join("");
-  var loose = t.matches.filter(function(m){ return !t.groups.some(function(g){ return g.name===m.group; }); });
-  if(loose.length) h += loose.map(function(m){ return matchRow(m, t, false); }).join("");
   return h;
 }
 function roundName(r){ return { R16:"শেষ ১৬ (Round of 16)", QF:"কোয়ার্টার ফাইনাল — শেষ ৮", SF:"সেমি-ফাইনাল — শেষ ৪", F:"ফাইনাল 🏆" }[r] || r; }
@@ -1319,7 +1432,7 @@ function addFixture(tid){
   if(h===a){ toast("একই টিম নিজের বিরুদ্ধে খেলতে পারে না।"); return; }
   var dEl = document.getElementById("fx-date"), tEl = document.getElementById("fx-time");
   t.matches.push({ id: uid("m"), group:g, home:h, away:a, hs:null, as:null, status:"upcoming", date: dEl ? dEl.value : "", time: tEl ? tEl.value : "", scorers:[] });
-  save(); currentTab = "fixtures"; render(); toast("ফিক্সচার যোগ হয়েছে।");
+  save(); currentTab = "schedule"; render(); toast("ফিক্সচার সূচিতে যোগ হয়েছে।");
 }
 function findMatch(t, mid, isKO){ return (isKO ? t.ko : t.matches).find(function(m){ return m.id===mid; }); }
 function setScore(tid, mid, isKO){
@@ -1406,7 +1519,7 @@ function qualRankedIds(){
 function qualMatchRow(m){
   var played = m.hs!==null && m.as!==null;
   var when = [m.date, m.time].filter(Boolean).join(" · ");
-  var h = '<div class="mcard"><div class="mcard-head"><span class="pill blue">' + esc((m.group||"").replace("Group","গ্রুপ")) + "</span>" + statusPill(m) + (when ? '<span class="when">' + esc(when) + "</span>" : "") + "</div>" +
+  var h = '<div class="mcard"><div class="mcard-head"><span class="pill blue">' + esc((m.group||"").replace("Group","গ্রুপ")) + "</span>" + statusPill(m) + (when ? '<span class="when">📅 ' + esc(when) + "</span>" : "") + countdownBadge(m) + "</div>" +
     '<div class="mrow">' + flagHtml(m.home) + '<span class="nm">' + esc(teamName(m.home)) + '</span><span class="goal">' + (played ? m.hs : "–") + "</span></div>" +
     '<div class="mrow">' + flagHtml(m.away) + '<span class="nm">' + esc(teamName(m.away)) + '</span><span class="goal">' + (played ? m.as : "–") + "</span></div>";
   if(isAdmin){
@@ -1446,13 +1559,16 @@ function renderQual(){
       (isAdmin ? '<div style="margin-top:8px"><button class="btn btn-danger btn-sm" onclick="qualRemoveTeam(\'' + id + '\')">সরিয়ে দিন</button></div>' : "") + "</div>";
   }).join("") + "</div>";
   if(q.groups.length){
-    h += '<h3 style="font-size:1.35rem;color:var(--volt);margin:20px 0 10px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">বাছাই গ্রুপ ও পয়েন্ট টেবিল</h3><div class="group-grid">' +
+    h += '<h3 style="font-size:1.35rem;color:var(--volt);margin:20px 0 10px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">বাছাই গ্রুপ ও পয়েন্ট টেবিল</h3><p class="hist-note">এখানে শুধু পয়েন্ট টেবিল — ম্যাচগুলো নিচে আলাদা সূচি ও ইতিহাস তালিকায় আছে।</p><div class="group-grid">' +
       q.groups.map(function(g){
-        var gm = q.matches.filter(function(m){ return m.group===g.name; });
         return '<div class="gcard"><div class="gcard-head"><h3>' + esc(g.name.replace("Group","গ্রুপ")) + '</h3><span class="sub">' + g.teams.length + 'টি দল</span></div>' +
-          pointsTableHtml(qualPseudo(), g.name) +
-          (gm.length ? '<div class="gfix"><h4>⚽ এই গ্রুপের ম্যাচ</h4>' + gm.map(qualMatchRow).join("") + "</div>" : "") + "</div>";
+          pointsTableHtml(qualPseudo(), g.name) + "</div>";
       }).join("") + "</div>";
+    var qUp = q.matches.filter(function(m){ return matchStatus(m) !== "finished" && m.hs === null; });
+    qUp.sort(function(a,b){ var da = matchDateObj(a), db = matchDateObj(b); if(da && db) return da-db; if(da) return -1; if(db) return 1; return 0; });
+    if(qUp.length) h += '<h3 style="font-size:1.35rem;color:var(--volt);margin:22px 0 10px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📅 বাছাই সূচি ও কাউন্টডাউন</h3>' + qUp.map(qualMatchRow).join("");
+    var qDone = q.matches.filter(function(m){ return m.hs !== null && m.as !== null; });
+    if(qDone.length) h += '<h3 style="font-size:1.35rem;color:var(--volt);margin:22px 0 10px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📜 বাছাই ম্যাচ ইতিহাস</h3>' + qDone.map(qualMatchRow).join("");
   }
   var ranked = qualRankedIds();
   if(ranked.length){
@@ -1631,7 +1747,7 @@ function renderAdmin(){
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ১ — টুর্নামেন্ট বেছে নিন</b><p style="color:var(--muted);margin:6px 0 0">টুর্নামেন্ট খুলুন।</p></div>' +
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ২ — দল যোগ করুন &nbsp;<span class="pill blue">👥 দলগুলো ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">নাম লিখে + টিম যোগ করুন।</p></div>' +
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৩ — গ্রুপ ও ফিক্সচার বানান &nbsp;<span class="pill blue">📋 গ্রুপ ও পয়েন্ট টেবিল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">অটো গ্রুপ → ফিক্সচার।</p></div>' +
-    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৪ — স্কোর দিন &nbsp;<span class="pill blue">⚽ ম্যাচের ফলাফল ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">গোল বসিয়ে স্কোর সেভ।</p></div>' +
+    '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৪ — স্কোর দিন &nbsp;<span class="pill blue">📅 সূচি ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">সূচিতে তারিখ/সময় দিয়ে ম্যাচ যোগ করুন, গোল বসিয়ে স্কোর সেভ করুন — শেষ হলে ম্যাচটি “📜 ইতিহাস” ট্যাবে চলে যাবে।</p></div>' +
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৫ — নকআউট ব্র্যাকেট &nbsp;<span class="pill blue">🏆 নকআউট ট্যাব</span></b><p style="color:var(--muted);margin:6px 0 0">ব্র্যাকেট → স্কোর। ড্র হলে Pen।</p></div>' +
     '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px"><b style="font-size:1.05rem">ধাপ ৬ — ফাইনাল ও চ্যাম্পিয়ন</b><p style="color:var(--muted);margin:6px 0 0">ফাইনাল স্কোর = চ্যাম্পিয়ন অটো।</p></div>' +
     '<div style="background:rgba(245,197,24,.08);border:1px solid #6b5a14;border-radius:10px;padding:14px"><b style="font-size:1.05rem;color:var(--gold)">⚠️ দুটি জরুরি কথা</b><ul style="color:var(--muted);margin:8px 0 0;padding-left:18px;line-height:1.6"><li>' + (fb.ready ? 'Firebase কানেক্টেড আছে — Admin হিসেবে লগইন করে বদলানো তথ্য <b style="color:var(--text)">সবার জন্য লাইভ</b> Firestore-এ সেভ হবে এবং সব ভিজিটর সঙ্গে সঙ্গে দেখতে পাবেন। লগইন ছাড়া বদলালে তা শুধু এই ব্রাউজারেই থাকবে।' : 'এখন Firebase কানেক্ট করা নেই, তাই আপনার বদলানো তথ্য <b style="color:var(--text)">শুধু এই ব্রাউজারেই</b> সেভ থাকে — অন্য ফোন/ব্রাউজারে দেখা যাবে না। সবার জন্য লাইভ করতে নিচের Firebase Setup ধাপগুলো শেষ করুন।') + '</li><li>রিসেট = সব মুছে যাবে।</li></ul></div>' +
