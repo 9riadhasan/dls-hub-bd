@@ -351,6 +351,41 @@
       .tabs button{font-family:"Hind Siliguri",sans-serif;text-transform:none;letter-spacing:0;font-size:1.02rem;font-weight:700;padding:10px 16px}
       .pick-card{cursor:pointer}
       .pick-card .big-btn{width:100%;font-size:1.2rem;padding:14px}
+      /* ---------- হোম পেজ — ছক আকারে ঘর ঘর অপশন গ্রিড ---------- */
+      .home-menu{margin:0 0 22px}
+      .home-menu-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+      .home-menu-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);font-weight:700;line-height:1;font-family:"Hind Siliguri",sans-serif;text-transform:none;letter-spacing:0}
+      .home-menu-head h2::before{content:"";display:inline-block;width:10px;height:.72em;background:var(--volt);transform:skewX(-16deg);margin-right:11px}
+      .home-menu-head p{color:var(--muted);margin:0;font-size:.95rem}
+      .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      .menu-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:20px 12px 16px;color:var(--text);font:inherit;cursor:pointer;width:100%;min-height:148px;justify-content:center;transition:border-color .15s,background .15s}
+      .menu-cell:hover,.menu-cell:focus-visible{border-color:var(--volt);background:linear-gradient(180deg,#0d2a5c,#061631)}
+      .menu-cell .m-ic{width:54px;height:54px;border-radius:12px;background:#041a33;border:1px solid #155e75;display:grid;place-items:center;color:var(--volt);font-size:1.55rem;line-height:1}
+      .menu-cell .m-ic.gold{color:var(--gold);border-color:#8a6d1f;background:#241a02}
+      .menu-cell h3{font-family:"Hind Siliguri",sans-serif;text-transform:none;letter-spacing:0;font-size:1.12rem;font-weight:700;line-height:1.25;margin:2px 0 0}
+      .menu-cell p{color:var(--muted);font-size:.84rem;line-height:1.4;margin:0}
+      .menu-cell .m-count{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--volt);font-size:.92rem;letter-spacing:.04em}
+      .menu-cell .m-count b{color:var(--gold)}
+      /* টুর্নামেন্ট কার্ড — সমান মাপের ঘর */
+      .tourn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+      .tourn-grid .pick-card{display:flex;flex-direction:column;height:100%;margin:0}
+      .tourn-grid .pick-card .big-btn{margin-top:auto}
+      .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
+      .mini-stat{background:#02081c;border:1px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center}
+      .mini-stat b{font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;line-height:1;color:var(--volt);display:block}
+      .mini-stat span{color:var(--muted);font-size:.76rem;line-height:1.3;display:block;margin-top:2px}
+      .stage-line{display:flex;gap:6px;align-items:flex-start;font-size:.88rem;color:var(--muted);border-top:1px dashed #1d335c;padding-top:9px;margin-top:2px}
+      .stage-line b{color:var(--text);text-align:right;margin-left:auto}
+      @media (max-width:900px){.tourn-grid{grid-template-columns:1fr 1fr}}
+      @media (max-width:640px){
+        .menu-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+        .menu-cell{min-height:138px;padding:16px 10px 14px}
+        .menu-cell .m-ic{width:48px;height:48px;font-size:1.4rem}
+        .menu-cell h3{font-size:1.02rem}
+        .menu-grid .menu-cell:last-child{grid-column:span 2}
+        .tourn-grid{grid-template-columns:1fr}
+      }
+      @media (min-width:641px) and (max-width:900px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
       /* ---------- Knockout poster bracket (World Cup 2022 style) ---------- */
       .wcb-panel{background:
         radial-gradient(640px 280px at 50% -40px,rgba(255,77,109,.30),transparent 62%),
@@ -852,7 +887,7 @@ function render(){
 }
 document.addEventListener("click", function(e){
   var n = e.target.closest("[data-nav]");
-  if(n){ e.preventDefault(); go(n.dataset.nav, n.dataset.tid || null); }
+  if(n){ e.preventDefault(); if(n.dataset.tab) currentTab = n.dataset.tab; go(n.dataset.nav, n.dataset.tid || null); }
 });
 document.getElementById("menuBtn").addEventListener("click", function(){
   document.getElementById("mainNav").classList.toggle("open");
@@ -981,24 +1016,37 @@ function renderTournaments(){
     '<div class="gstep"><span class="num">২</span><b>গ্রুপ ও পয়েন্ট টেবিল দেখুন</b><span>কোন দল কয়টা ম্যাচ জিতেছে, কার পয়েন্ট কত — সব এক টেবিলে। জিতলে ৩ পয়েন্ট, ড্র হলে ১ পয়েন্ট। প্রতি গ্রুপের সেরা ২ দল পরের ধাপে যায়।</span></div>' +
     '<div class="gstep"><span class="num">৩</span><b>নকআউট ও চ্যাম্পিয়ন দেখুন</b><span>গ্রুপের পর সেরা দলগুলো মুখোমুখি হয় — হারলেই বাদ। সবশেষ ম্যাচ (ফাইনাল) জিতলেই চ্যাম্পিয়ন 🏆</span></div>' +
     '</div></div>';
-  document.getElementById("view-tournaments").innerHTML = guide +
-    '<div class="sec-head"><h2>কোন টুর্নামেন্ট দেখবেন?</h2><p>একটিতে চাপ দিলেই গ্রুপ, পয়েন্ট টেবিল, ম্যাচের ফলাফল আর চ্যাম্পিয়ন — সব দেখতে পাবেন।</p></div>' +
-    '<div class="grid grid-3">' + meta.map(function(m){
+  var wcT = state.tournaments.wc, t16T = state.tournaments.t16, t8T = state.tournaments.t8;
+  function cellCount(t){ var p = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length; return t.teams.length + "/" + t.size + " দল · " + p + " ম্যাচ হয়েছে"; }
+  var menuGrid = '<div class="home-menu"><div class="home-menu-head"><h2>সব অপশন — এক ছকে</h2><p>যে ঘরে চাপ দেবেন, সেই পেজ খুলবে।</p></div>' +
+    '<div class="menu-grid" role="navigation" aria-label="হোম পেজের অপশন">' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t8" data-tab="overview"><span class="m-ic">👥</span><h3>৮ দলের টুর্নামেন্ট</h3><p>২ গ্রুপ · সেমি-ফাইনাল · ফাইনাল</p><span class="m-count">' + cellCount(t8T) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="overview"><span class="m-ic">⚽</span><h3>১৬ দলের টুর্নামেন্ট</h3><p>৪ গ্রুপ · নিয়মিত টুর্নামেন্ট</p><span class="m-count">' + cellCount(t16T) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="overview"><span class="m-ic gold">🏆</span><h3>বিশ্বকাপ — ৩২ দল</h3><p>৮ গ্রুপ (A–H) · সবচেয়ে বড় আসর</p><span class="m-count">' + cellCount(wcT) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="groups"><span class="m-ic">📋</span><h3>গ্রুপ ও পয়েন্ট টেবিল</h3><p>কোন দল এগিয়ে, কার কত পয়েন্ট</p><span class="m-count">জিতলে <b>৩</b> · ড্র হলে <b>১</b> পয়েন্ট</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="ko"><span class="m-ic gold">🥇</span><h3>নকআউট ও চ্যাম্পিয়ন</h3><p>ব্র্যাকেট, ফাইনাল আর চ্যাম্পিয়ন</p><span class="m-count">' + (wcT.champion ? "🏆 " + esc(teamName(wcT.champion)) : "চ্যাম্পিয়ন এখনো ঠিক হয়নি") + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="ranking"><span class="m-ic">📊</span><h3>টিম র‍্যাংকিং</h3><p>স্থায়ী Top 100 — কখনো রিসেট হয় না</p><span class="m-count">' + state.registry.length + 'টি দল র‍্যাংকিংয়ে</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="qual"><span class="m-ic">🎟️</span><h3>বিশ্বকাপ বাছাই</h3><p>বাছাই পর্ব থেকে ফাইনাল ৩২ দল</p><span class="m-count">' + ((state.qual && state.qual.teams ? state.qual.teams.length : 0)) + 'টি দল বাছাইয়ে</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="fixtures"><span class="m-ic">📅</span><h3>ম্যাচের ফলাফল</h3><p>সব ম্যাচের স্কোর ও সময়</p><span class="m-count">✅ শেষ · 🔴 লাইভ · 🕐 আসন্ন</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="scorers"><span class="m-ic gold">👟</span><h3>সর্বোচ্চ গোলদাতা</h3><p>Golden Boot — কার গোল সবচেয়ে বেশি</p><span class="m-count">গোলদাতাদের তালিকা দেখুন</span></button>' +
+    '</div></div>';
+  document.getElementById("view-tournaments").innerHTML = menuGrid + guide +
+    '<div class="sec-head"><h2>কোন টুর্নামেন্ট দেখবেন?</h2><p>নিচের ৩টি ঘর থেকে একটিতে চাপ দিন — গ্রুপ, পয়েন্ট টেবিল, ফলাফল আর চ্যাম্পিয়ন সব পাবেন।</p></div>' +
+    '<div class="tourn-grid">' + meta.map(function(m){
       var t = state.tournaments[m.id];
       var played = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length;
-      return '<div class="card pick-card"><span class="pill gold">' + m.tag + '</span><h3 style="font-size:1.65rem;margin:10px 0 2px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + m.bn + '</h3>' +
+      var totalMatches = t.matches.length + t.ko.length;
+      return '<div class="card pick-card"><span class="pill gold" style="align-self:flex-start">' + m.tag + '</span><h3 style="font-size:1.55rem;margin:10px 0 2px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + m.bn + '</h3>' +
         '<p style="color:var(--muted2);margin:0;font-size:.85rem">' + esc(t.name) + ' &middot; ' + esc(t.season) + '</p>' +
-        '<p style="color:var(--muted);margin:8px 0">' + m.desc + "</p>" +
-        '<div class="meta-list">' +
-        '<div><span>Tournament Name</span><b>' + esc(t.name) + '</b></div>' +
-        '<div><span>Season</span><b>' + esc(t.season) + '</b></div>' +
-        '<div><span>Total Teams</span><b>' + t.size + 'টি</b></div>' +
-        '<div><span>Registered Teams</span><b>' + t.teams.length + 'টি</b></div>' +
-        '<div><span>Matches Played</span><b>' + played + 'টি</b></div>' +
-        '<div><span>Current Stage</span><b>' + currentStage(t) + '</b></div>' +
-        '<div><span>Champion</span><b>' + (t.champion ? esc(teamName(t.champion)) : 'এখনো ঠিক হয়নি') + '</b></div></div>' +
-        (t.champion ? '<p style="margin:8px 0 0">🏆 চ্যাম্পিয়ন: <b style="color:var(--gold)">' + esc(teamName(t.champion)) + "</b></p>" : '<p style="margin:8px 0 0;color:var(--muted)">🏆 চ্যাম্পিয়ন এখনো ঠিক হয়নি — খেলা চলছে</p>') +
-        '<button class="btn btn-gold big-btn" style="margin-top:14px" data-nav="tournament" data-tid="' + t.id + '">এই টুর্নামেন্ট দেখুন →</button></div>';
+        '<p style="color:var(--muted);margin:8px 0 0">' + m.desc + "</p>" +
+        '<div class="mini-stats">' +
+        '<div class="mini-stat"><b>' + t.size + '</b><span>মোট দল (Total)</span></div>' +
+        '<div class="mini-stat"><b>' + t.teams.length + '</b><span>নিবন্ধিত দল</span></div>' +
+        '<div class="mini-stat"><b>' + played + (totalMatches ? " / " + totalMatches : "") + '</b><span>ম্যাচ হয়েছে</span></div>' +
+        '<div class="mini-stat"><b>' + t.groupCount + '</b><span>গ্রুপ সংখ্যা</span></div></div>' +
+        '<div class="stage-line"><span>বর্তমান ধাপ</span><b>' + currentStage(t) + '</b></div>' +
+        '<div class="stage-line"><span>চ্যাম্পিয়ন</span><b>' + (t.champion ? "🏆 " + esc(teamName(t.champion)) : "এখনো ঠিক হয়নি") + '</b></div>' +
+        '<button class="btn btn-gold big-btn" style="margin-top:14px" data-nav="tournament" data-tid="' + t.id + '" data-tab="overview">এই টুর্নামেন্ট দেখুন →</button></div>';
     }).join("") + "</div>" + legendHtml();
 }
 /* ---------------- Tournament dashboard ---------------- */
