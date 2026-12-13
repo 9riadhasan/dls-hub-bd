@@ -530,21 +530,19 @@
       .sched-teams .tmname{font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;gap:8px}
       .sched-foot{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
       .hist-note{color:var(--muted);font-size:.92rem;margin:0 0 12px}
-      /* ---------- FIFA SUM/Elo Ranking ---------- */
-      .pts-now{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.2rem;color:var(--text)}
-      .pts-prev{color:var(--muted);font-size:.9rem}
-      .chg-pos{color:#4ade80;font-weight:700}
-      .chg-neg{color:#fda4af;font-weight:700}
-      .chg-zero{color:var(--muted)}
-      .fifa-formula{background:linear-gradient(135deg,#0d2a5c,#081d42);border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin:0 0 16px}
-      .fifa-formula code{background:#02081c;border:1px solid var(--line2);border-radius:6px;padding:2px 8px;color:var(--volt);font-size:.95rem}
-      .fifa-formula p{color:var(--muted);margin:8px 0 0;font-size:.93rem;line-height:1.6}
+      /* ---------- Team Ranking — আগের সিস্টেম (Win 3 / Draw 1 / Loss 0, স্থায়ী) ---------- */
+      .pts-now{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.25rem;color:var(--gold)}
+      .rank-note{background:linear-gradient(135deg,#0d2a5c,#081d42);border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+      .rank-note p{color:var(--muted);margin:6px 0 0;font-size:.95rem;line-height:1.6}
+      .rank-note p b{color:var(--text)}
       .rank-hist{background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;margin:10px 0 16px}
       .rank-hist h4{margin:0 0 8px;color:var(--gold);font-family:'Hind Siliguri',sans-serif;text-transform:none;letter-spacing:0;font-size:1.05rem}
       .hist-tbl{overflow-x:auto}
-      .hist-tbl table{min-width:640px;font-size:.86rem}
+      .hist-tbl table{min-width:560px;font-size:.86rem}
       .hist-btn{background:var(--panel3);border:1px solid var(--line2);color:var(--volt);padding:5px 12px;border-radius:6px;cursor:pointer;font-weight:700;font-size:.85rem;min-height:34px}
-      .imp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+      .res-w{color:#4ade80;font-weight:700}
+      .res-d{color:var(--volt);font-weight:700}
+      .res-l{color:#fda4af;font-weight:700}
     </style>
   </head>
   <body>
@@ -688,13 +686,11 @@ function emptyTournament(id, name, size, groups, season){
   return { id:id, name:name, size:size, groupCount:groups, season:season, status:"registration",
     teams:[], groups:[], matches:[], ko:[], champion:"", runnerUp:"", finalScore:"", history:[] };
 }
-var FIFA_DEFAULTS = { initialRating: 1000, friendly: 10, qualification: 25, t8: 35, t16: 35, wcGroup: 50, wcR16: 50, qf: 60, sf: 60, final: 60 };
 function seedState(){
   return {
     teamSeq: 0,
-    registry: [],           /* {id:'DLS-001', name, flag, code, initialRating, correction} — স্থায়ী Team ID */
-    fifaSettings: Object.assign({}, FIFA_DEFAULTS), /* FIFA SUM/Elo — Match Importance (I) ও Default Initial Rating */
-    archive: [],            /* শেষ হওয়া টুর্নামেন্টের কপি — Ranking কখনো রিসেট হয় না */
+    registry: [],           /* {id:'DLS-001', name, flag, code} — স্থায়ী Team ID */
+    archive: [],            /* শেষ হওয়া টুর্নামেন্টের কপি — Ranking পয়েন্ট এখান থেকেও যোগ থাকে, কখনো রিসেট হয় না */
     qual: { teams:[], groups:[], matches:[] },  /* World Cup Qualification */
     tournaments: {
       t8:  emptyTournament("t8","8 Teams Tournament",8,2,"Season 1"),
@@ -713,10 +709,10 @@ if(!Array.isArray(state.archive)) state.archive = [];
 if(!state.qual || !Array.isArray(state.qual.teams)) state.qual = { teams:[], groups:[], matches:[] };
 if(!Array.isArray(state.qual.groups)) state.qual.groups = [];
 if(!Array.isArray(state.qual.matches)) state.qual.matches = [];
-if(!state.fifaSettings || typeof state.fifaSettings !== "object") state.fifaSettings = Object.assign({}, FIFA_DEFAULTS);
-Object.keys(FIFA_DEFAULTS).forEach(function(k){ if(typeof state.fifaSettings[k] !== "number" || isNaN(state.fifaSettings[k])) state.fifaSettings[k] = FIFA_DEFAULTS[k]; });
+/* আগের Elo সিস্টেমের সেটিংস থাকলে সরিয়ে ফেলা হয় — Ranking এখন আগের সহজ সিস্টেমে (Win 3 / Draw 1 / Loss 0) */
+delete state.fifaSettings;
 if(!Array.isArray(state.registry)) state.registry = [];
-state.registry.forEach(function(t){ if(typeof t.correction !== "number" || isNaN(t.correction)) t.correction = 0; });
+state.registry.forEach(function(t){ delete t.initialRating; delete t.correction; });
 Object.keys(state.tournaments).forEach(function(k){ var tt = state.tournaments[k]; if(!Array.isArray(tt.history)) tt.history = []; if(!tt.status) tt.status = tt.champion ? "finished" : "registration"; });
 
 var isAdmin = false;
@@ -1199,7 +1195,7 @@ function tabOverview(t){
       '<label class="fl">Season নাম<input id="t-season" value="' + esc(t.season) + '"></label>' +
       '<button class="btn btn-gold btn-sm" onclick="saveSeason(\'' + t.id + '\')">সেভ করুন</button>' +
       '<button class="btn btn-danger btn-sm" onclick="resetTournament(\'' + t.id + '\')">টুর্নামেন্ট রিসেট</button></div>' +
-      '<p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">রিসেট করলে এই টুর্নামেন্টের টিম, গ্রুপ, ম্যাচ ও স্কোর মুছে যাবে।</p></div>';
+      '<p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">রিসেট করলে এই টুর্নামেন্টের টিম, গ্রুপ, ম্যাচ ও স্কোর এই স্লট থেকে মুছে যাবে — তবে Ranking পয়েন্ট স্থায়ীভাবে থেকে যাবে, রিসেট হবে না।</p></div>';
   }
   return h;
 }
@@ -1454,14 +1450,17 @@ function tabKO(t){
 /* ---------------- Admin actions: tournaments ---------------- */
 function saveSeason(tid){ var t = state.tournaments[tid]; t.season = document.getElementById("t-season").value.trim() || t.season; save(); render(); toast("Season সেভ হয়েছে।"); }
 function resetTournament(tid){
-  askConfirm("এই টুর্নামেন্টের সব টিম, গ্রুপ, ম্যাচ ও স্কোর মুছে যাবে। নিশ্চিত?", function(){
+  askConfirm("এই টুর্নামেন্টের টিম, গ্রুপ, ম্যাচ ও স্কোর এই স্লট থেকে মুছে যাবে — তবে Ranking পয়েন্ট (W/D/L) স্থায়ীভাবে থেকে যাবে, রিসেট হবে না। নিশ্চিত?", function(){
     var old = state.tournaments[tid];
     var keepHist = old.history || [];
     if(old.champion && !keepHist.some(function(x){ return x.season===old.season && x.champion===old.champion; }))
       keepHist.push({ season:old.season, champion:old.champion, runnerUp:old.runnerUp, finalScore:old.finalScore });
+    /* শেষ হওয়া ম্যাচ থাকলে কপি আর্কাইভে রাখা হয় — তাই টুর্নামেন্ট রিসেট হলেও Ranking-এর স্থায়ী পয়েন্ট (Win 3 / Draw 1 / Loss 0) থেকে যায় */
+    var hasPlayed = (old.matches||[]).concat(old.ko||[]).some(function(m){ return m.hs!==null && m.as!==null; });
+    if(hasPlayed) state.archive.push(JSON.parse(JSON.stringify(old)));
     state.tournaments[tid] = emptyTournament(old.id, old.name, old.size, old.groupCount, old.season);
     state.tournaments[tid].history = keepHist;
-    save(); render(); toast("টুর্নামেন্ট রিসেট হয়েছে।");
+    save(); render(); toast("টুর্নামেন্ট রিসেট হয়েছে — Ranking পয়েন্ট স্থায়ীভাবে থেকে গেছে।");
   });
 }
 function addTeam(tid){
@@ -1539,7 +1538,7 @@ function setScore(tid, mid, isKO){
     }
     advanceKO(t);
   }
-  save(); render(); toast("স্কোর সেভ হয়েছে — পয়েন্ট টেবিল, FIFA Ranking ও History আপডেট হয়েছে।");
+  save(); render(); toast("স্কোর সেভ হয়েছে — পয়েন্ট টেবিল ও স্থায়ী Ranking (W/D/L) আপডেট হয়েছে।");
 }
 function delMatch(tid, mid, isKO){
   var t = state.tournaments[tid];
@@ -1549,46 +1548,24 @@ function delMatch(tid, mid, isKO){
 }
 function genKO(tid){ generateKO(state.tournaments[tid]); }
 
-/* ---------------- FIFA World Ranking — SUM / Elo (স্থায়ী, Top 100, কখনো রিসেট হয় না) ----------------
-   সূত্র: Pnew = Pold + I × (W − We)  ·  We = 1 / (10^(−dr/600) + 1)  ·  dr = নিজের আগের পয়েন্ট − প্রতিপক্ষের আগের পয়েন্ট
-   W: জয় 1 · ড্র 0.5 · হার 0 · পেনাল্টি জয় 0.75 · পেনাল্টি হার 0.5
-   প্রতিবার পুরো হিসাব সব শেষ হওয়া ম্যাচ ধরে শুরু থেকে আবার করা হয় (deterministic recalculation) —
-   তাই Admin পুরনো ম্যাচের ফল বদলালেও Ranking, Position ও History নিজে নিজে ঠিক হয়ে যায়।
-   গ্রুপ পয়েন্ট টেবিল আলাদা — সেখানে আগের মতোই Win 3 / Draw 1 / Loss 0 থাকে; এই Elo শুধু স্থায়ী World Ranking-এর জন্য। */
-function fifaSettings(){ return state.fifaSettings || FIFA_DEFAULTS; }
-function fmtPts(n){ return (Math.round((Number(n)||0)*100)/100).toFixed(2); }
-function fmtChg(n){ var v = Math.round((Number(n)||0)*100)/100; return (v>0?"+":"") + v.toFixed(2); }
-function teamInitial(id){
-  var t = teamObj(id);
-  if(t && typeof t.initialRating === "number" && !isNaN(t.initialRating)) return t.initialRating;
-  return fifaSettings().initialRating;
-}
-function matchImportance(tid, m, isKO){
-  var F = fifaSettings();
-  if(tid === "qual") return F.qualification;
-  if(tid === "t8") return F.t8;
-  if(tid === "t16") return F.t16;
-  if(tid === "wc"){
-    if(!isKO) return F.wcGroup;
-    if(m.round === "R16") return F.wcR16;
-    if(m.round === "QF") return F.qf;
-    if(m.round === "SF") return F.sf;
-    if(m.round === "F") return F.final;
-    return F.wcGroup;
-  }
-  return F.friendly;
-}
-function matchWValues(m, isKO){
-  /* {hw, aw, kind} — kind: win/draw/pens */
-  if(m.hs > m.as) return { hw:1, aw:0, kind:"win" };
-  if(m.hs < m.as) return { hw:0, aw:1, kind:"win" };
+/* ---------------- Team Ranking — আগের সিস্টেম (স্থায়ী, Top 100, কখনো রিসেট হয় না) ----------------
+   নিয়ম: Win = 3 পয়েন্ট · Draw = 1 পয়েন্ট · Loss = 0 পয়েন্ট।
+   সব টুর্নামেন্ট (8/16/World Cup), বাছাই ও আর্কাইভ করা পুরনো টুর্নামেন্টের
+   সব শেষ হওয়া ম্যাচ মিলিয়ে পয়েন্ট স্থায়ীভাবে যোগ হতে থাকে — টুর্নামেন্ট
+   শেষ বা নতুন টুর্নামেন্ট শুরু হলেও পয়েন্ট রিসেট হয় না।
+   পয়েন্ট সমান হলে গোল পার্থক্য (GD), তারপর মোট গোল (GF) দিয়ে এগিয়ে থাকে।
+   নকআউটে ড্রয়ের পর Extra Time / পেনাল্টিতে জয়ী দল Win (3), হেরে যাওয়া দল Loss (0) পায়।
+   প্রতিবার হিসাব সব ম্যাচ ধরে আবার করা হয় — তাই Admin পুরনো স্কোর বদলালেও
+   W/D/L, পয়েন্ট ও Position নিজে নিজে ঠিক হয়ে যায়। */
+function matchResult(m, isKO){
+  /* ফেরত: "H" = home জয়, "A" = away জয়, "D" = ড্র */
+  if(m.hs > m.as) return "H";
+  if(m.hs < m.as) return "A";
   if(isKO){
-    var eh = m.hs + (m.eth||0), ea = m.as + (m.eta||0);
-    if(eh !== ea) return eh > ea ? { hw:1, aw:0, kind:"win" } : { hw:0, aw:1, kind:"win" };
-    if(m.ph !== null && m.ph !== undefined && m.pa !== null && m.pa !== undefined && m.ph !== m.pa)
-      return m.ph > m.pa ? { hw:0.75, aw:0.5, kind:"pens" } : { hw:0.5, aw:0.75, kind:"pens" };
+    var w = koWinner(m);
+    if(w) return w === m.home ? "H" : "A";
   }
-  return { hw:0.5, aw:0.5, kind:"draw" };
+  return "D";
 }
 function collectAllMatches(){
   var out = []; var seq = 0;
@@ -1611,131 +1588,69 @@ function collectAllMatches(){
 function rankingData(){
   var map = {};
   function ensure(id){
-    if(!map[id]) map[id] = { id:id, p:0, w:0, d:0, l:0, gf:0, ga:0, gd:0,
-      points: teamInitial(id), prevPoints: teamInitial(id), lastChange: 0, history: [] };
+    if(!map[id]) map[id] = { id:id, p:0, w:0, d:0, l:0, gf:0, ga:0, gd:0, pts:0, history: [] };
     return map[id];
   }
   state.registry.forEach(function(t){ ensure(t.id); });
   collectAllMatches().forEach(function(item){
     var m = item.m;
     var H = ensure(m.home), A = ensure(m.away);
-    var I = matchImportance(item.tid, m, item.isKO);
-    var wv = matchWValues(m, item.isKO);
-    var drH = H.points - A.points;
-    var weH = 1 / (Math.pow(10, -drH/600) + 1);
-    var weA = 1 - weH;
-    var beforeH = H.points, beforeA = A.points;
-    var dH = I * (wv.hw - weH), dA = I * (wv.aw - weA);
-    H.prevPoints = beforeH; A.prevPoints = beforeA;
-    H.points = beforeH + dH; A.points = beforeA + dA;
-    H.lastChange = dH; A.lastChange = dA;
+    var res = matchResult(m, item.isKO);
     H.p++; A.p++; H.gf += m.hs; H.ga += m.as; A.gf += m.as; A.ga += m.hs;
-    if(wv.kind === "win"){ if(wv.hw === 1){ H.w++; A.l++; } else { A.w++; H.l++; } }
-    else { H.d++; A.d++; }
+    var hPts = 0, aPts = 0, hRes = "L", aRes = "L";
+    if(res === "H"){ H.w++; A.l++; hPts = 3; hRes = "W"; aRes = "L"; }
+    else if(res === "A"){ A.w++; H.l++; aPts = 3; aRes = "W"; hRes = "L"; }
+    else { H.d++; A.d++; hPts = 1; aPts = 1; hRes = "D"; aRes = "D"; }
+    H.pts += hPts; A.pts += aPts;
     var label = item.tname + (item.isKO ? " · " + roundName(m.round) : (m.group ? " · " + String(m.group).replace("Group","গ্রুপ") : "")) + (item.season ? " · " + item.season : "");
-    var score = m.hs + "–" + m.as + (wv.kind === "pens" ? " (Pens " + m.ph + "–" + m.pa + ")" : "");
+    var score = m.hs + "–" + m.as;
+    if(item.isKO && m.hs === m.as && m.ph !== null && m.ph !== undefined && m.pa !== null && m.pa !== undefined && m.ph !== m.pa)
+      score += " (Pens " + m.ph + "–" + m.pa + ")";
     var when = [m.date, m.time].filter(Boolean).join(" ");
-    H.history.push({ when:when, label:label, opp:m.away, score:score, I:I, W:wv.hw, We:weH, before:beforeH, after:H.points, change:dH, kind:wv.kind });
-    A.history.push({ when:when, label:label, opp:m.home, score:score, I:I, W:wv.aw, We:weA, before:beforeA, after:A.points, change:dA, kind:wv.kind });
+    H.history.push({ when:when, label:label, opp:m.away, score:score, res:hRes, earned:hPts, total:H.pts });
+    A.history.push({ when:when, label:label, opp:m.home, score:score, res:aRes, earned:aPts, total:A.pts });
   });
   var arr = Object.values(map);
-  arr.forEach(function(r){
-    r.gd = r.gf - r.ga;
-    var t = teamObj(r.id);
-    var corr = t && typeof t.correction === "number" ? t.correction : 0;
-    if(corr){
-      var b = r.points;
-      r.prevPoints = b; r.points = b + corr; r.lastChange = corr;
-      r.history.push({ when:"", label:"Admin Correction (সংশোধন)", opp:"", score:"—", I:0, W:null, We:null, before:b, after:r.points, change:corr, kind:"correction" });
-    }
-    if(!r.history.length){ r.prevPoints = r.points; r.lastChange = 0; }
-  });
-  arr.sort(function(a,b){ return b.points - a.points || b.gd - a.gd || b.gf - a.gf || teamName(a.id).localeCompare(teamName(b.id)); });
+  arr.forEach(function(r){ r.gd = r.gf - r.ga; });
+  arr.sort(function(a,b){ return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || teamName(a.id).localeCompare(teamName(b.id)); });
   return arr;
 }
 var rankOpen = {};
 function toggleRankHistory(id){ rankOpen[id] = !rankOpen[id]; render(); }
 function rankHistoryHtml(r){
-  if(!r.history.length) return '<div class="rank-hist"><h4>📜 ' + esc(teamName(r.id)) + ' — Ranking History</h4><p style="color:var(--muted);margin:0">এখনো কোনো ম্যাচ খেলেনি — পয়েন্ট Initial Rating-এ আছে (' + fmtPts(teamInitial(r.id)) + ')।</p></div>';
+  if(!r.history.length) return '<div class="rank-hist"><h4>📜 ' + esc(teamName(r.id)) + ' — Ranking History</h4><p style="color:var(--muted);margin:0">এখনো কোনো ম্যাচ খেলেনি — পয়েন্ট ০। প্রথম ম্যাচ থেকেই পয়েন্ট যোগ হতে থাকবে।</p></div>';
   var rows = r.history.slice().reverse().map(function(x){
+    var resHtml = x.res === "W" ? '<span class="res-w">W · জয়</span>' : (x.res === "D" ? '<span class="res-d">D · ড্র</span>' : '<span class="res-l">L · হার</span>');
     return "<tr><td style='text-align:left'>" + esc(x.label) + (x.when ? "<br><span style='color:var(--muted2);font-size:.8rem'>" + esc(x.when) + "</span>" : "") + "</td>" +
-      "<td style='text-align:left'>" + (x.opp ? esc(teamName(x.opp)) : "—") + "</td><td>" + esc(x.score) + "</td>" +
-      "<td>" + (x.kind === "correction" ? "—" : x.I) + "</td><td>" + (x.W === null ? "—" : x.W) + "</td><td>" + (x.We === null ? "—" : x.We.toFixed(3)) + "</td>" +
-      "<td>" + fmtPts(x.before) + "</td><td>" + fmtPts(x.after) + "</td><td class='" + (x.change>0?"chg-pos":(x.change<0?"chg-neg":"chg-zero")) + "'>" + fmtChg(x.change) + "</td></tr>";
+      "<td style='text-align:left'>" + esc(teamName(x.opp)) + "</td><td>" + esc(x.score) + "</td>" +
+      "<td>" + resHtml + "</td><td>+" + x.earned + "</td><td><b>" + x.total + "</b></td></tr>";
   }).join("");
-  return '<div class="rank-hist"><h4>📜 ' + esc(teamName(r.id)) + ' (' + r.id + ') — Ranking History · মোট ' + r.history.length + 'টি এন্ট্রি</h4>' +
-    '<div class="hist-tbl"><table><thead><tr><th style="text-align:left">ম্যাচ / ইভেন্ট</th><th style="text-align:left">প্রতিপক্ষ</th><th>স্কোর</th><th>I</th><th>W</th><th>We</th><th>আগের পয়েন্ট</th><th>নতুন পয়েন্ট</th><th>পরিবর্তন</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
-    '<p style="color:var(--muted);font-size:.85rem;margin:8px 0 0">পেনাল্টিতে নির্ধারিত ম্যাচে W/D/L-এ দুই দলই ড্র ধরা হয়; পয়েন্টে জয়ী 0.75 ও পরাজিত 0.5 পায়। কোনো দল Top 100-এর বাইরে গেলেও তার History ডাটাবেসে থেকে যায়।</p></div>';
+  return '<div class="rank-hist"><h4>📜 ' + esc(teamName(r.id)) + ' (' + r.id + ') — Ranking History · মোট ' + r.history.length + 'টি ম্যাচ · মোট পয়েন্ট ' + r.pts + '</h4>' +
+    '<div class="hist-tbl"><table><thead><tr><th style="text-align:left">ম্যাচ</th><th style="text-align:left">প্রতিপক্ষ</th><th>স্কোর</th><th>ফল</th><th>পাওয়া পয়েন্ট</th><th>মোট পয়েন্ট</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+    '<p style="color:var(--muted);font-size:.85rem;margin:8px 0 0">Win = +3 · Draw = +1 · Loss = +0 — এই পয়েন্ট স্থায়ীভাবে জমতে থাকে, কখনো রিসেট হয় না। কোনো দল Top 100-এর বাইরে গেলেও তার History থেকে যায়।</p></div>';
 }
 function rankingTableHtml(rows){
   if(!rows.length) return '<div class="empty">এখনো কোনো টিম রেজিস্টার হয়নি।</div>';
   var parts = [];
   rows.slice(0,100).forEach(function(r,i){
-    var chgCls = r.lastChange > 0 ? "chg-pos" : (r.lastChange < 0 ? "chg-neg" : "chg-zero");
     parts.push("<tr" + (i===0 ? ' class="champ"' : (i<3 ? ' class="q"' : "")) + '><td class="rk">' + (i+1) + '</td><td class="team"><span style="display:inline-flex;align-items:center;gap:8px">' + flagHtml(r.id, true) + esc(teamName(r.id)) + ' <span class="pill">' + r.id + "</span></span></td>" +
-      '<td><span class="pts-now">' + fmtPts(r.points) + '</span></td><td><span class="pts-prev">' + fmtPts(r.prevPoints) + '</span></td><td class="' + chgCls + '">' + fmtChg(r.lastChange) + "</td>" +
       "<td>" + r.p + "</td><td>" + r.w + "</td><td>" + r.d + "</td><td>" + r.l + "</td>" +
+      "<td>" + r.gf + "</td><td>" + r.ga + "</td><td>" + (r.gd>0?"+":"") + r.gd + '</td><td><span class="pts-now">' + r.pts + "</span></td>" +
       '<td><button type="button" class="hist-btn" onclick="toggleRankHistory(\'' + r.id + '\')">' + (rankOpen[r.id] ? "▲ History লুকান" : "📜 History") + "</button></td></tr>");
-    if(rankOpen[r.id]) parts.push('<tr><td colspan="10" style="text-align:left;white-space:normal;padding:4px 10px 12px">' + rankHistoryHtml(r) + "</td></tr>");
+    if(rankOpen[r.id]) parts.push('<tr><td colspan="11" style="text-align:left;white-space:normal;padding:4px 10px 12px">' + rankHistoryHtml(r) + "</td></tr>");
   });
-  return '<div class="tblwrap"><table style="min-width:760px"><thead><tr><th>RANK</th><th class="team">TEAM</th><th>POINTS</th><th>আগের PTS</th><th>+/-</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>HISTORY</th></tr></thead><tbody>' + parts.join("") + "</tbody></table></div>";
-}
-function fifaAdminHtml(){
-  if(!isAdmin) return "";
-  var F = fifaSettings();
-  function impField(key, label){
-    return '<label class="fl">' + label + '<input type="number" step="1" min="0" id="imp-' + key + '" value="' + F[key] + '"></label>';
-  }
-  var teamRows = state.registry.map(function(t){
-    var initVal = (typeof t.initialRating === "number" && !isNaN(t.initialRating)) ? t.initialRating : "";
-    return '<div class="frow" style="margin-top:8px;border-top:1px dashed var(--line2);padding-top:10px">' + flagHtml(t.id, true) +
-      '<b style="min-width:130px">' + esc(t.name) + ' <span class="pill">' + t.id + '</span></b>' +
-      '<label class="fl">Initial Rating (ফাঁকা = Default)<input type="number" step="any" id="rt-init-' + t.id + '" value="' + initVal + '" placeholder="' + F.initialRating + '"></label>' +
-      '<label class="fl">Correction (+/- পয়েন্ট)<input type="number" step="any" id="rt-corr-' + t.id + '" value="' + (t.correction||0) + '"></label>' +
-      '<button class="btn btn-gold btn-sm" onclick="saveTeamRating(\'' + t.id + '\')">সেভ</button></div>';
-  }).join("");
-  return '<div class="card" style="margin-top:16px;border-color:var(--volt)"><h3 style="font-size:1.3rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">⚙️ Ranking Admin Control — শুধু Admin</h3>' +
-    '<p style="color:var(--muted);margin:0">Match Importance (I) বদলালে পুরো Ranking শুরু থেকে আবার হিসাব (Recalculate) হবে। Initial Rating শুধু নতুন হিসাবের শুরুর পয়েন্ট; Correction সরাসরি বর্তমান পয়েন্টে যোগ/বিয়োগ হয় ও History-তে এন্ট্রি থাকে।</p>' +
-    '<div class="imp-grid">' +
-    '<label class="fl">Default Initial Rating<input type="number" step="any" id="imp-initialRating" value="' + F.initialRating + '"></label>' +
-    impField("friendly","Friendly (I)") + impField("qualification","Qualification (I)") +
-    impField("t8","8 Teams Tournament (I)") + impField("t16","16 Teams Tournament (I)") +
-    impField("wcGroup","World Cup Group Stage (I)") + impField("wcR16","World Cup Round of 16 (I)") +
-    impField("qf","Quarter Final (I)") + impField("sf","Semi Final (I)") + impField("final","Final (I)") +
-    '</div><div class="frow" style="margin-top:12px"><button class="btn btn-gold btn-sm" onclick="saveFifaSettings()">💾 Importance সেভ ও Recalculate</button></div>' +
-    '<h4 style="margin:18px 0 4px;color:var(--gold);font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0;font-size:1.08rem">প্রতিটি টিম — Initial Rating ও Correction</h4>' +
-    (teamRows || '<p style="color:var(--muted);margin:6px 0 0">এখনো কোনো টিম রেজিস্টার হয়নি।</p>') + "</div>";
-}
-function saveFifaSettings(){
-  var F = fifaSettings();
-  ["initialRating","friendly","qualification","t8","t16","wcGroup","wcR16","qf","sf","final"].forEach(function(k){
-    var el = document.getElementById("imp-" + k);
-    if(el && el.value !== "" && !isNaN(parseFloat(el.value))) F[k] = parseFloat(el.value);
-  });
-  state.fifaSettings = F;
-  save(); render(); toast("Match Importance সেভ হয়েছে — FIFA Ranking Recalculate হয়েছে।");
-}
-function saveTeamRating(id){
-  var t = teamObj(id); if(!t) return;
-  var initEl = document.getElementById("rt-init-" + id);
-  var corrEl = document.getElementById("rt-corr-" + id);
-  if(initEl){ if(initEl.value === "") delete t.initialRating; else if(!isNaN(parseFloat(initEl.value))) t.initialRating = parseFloat(initEl.value); }
-  if(corrEl && corrEl.value !== "" && !isNaN(parseFloat(corrEl.value))) t.correction = parseFloat(corrEl.value);
-  save(); render(); toast(t.name + "-এর Rating সেভ হয়েছে — Ranking Recalculate হয়েছে।");
+  return '<div class="tblwrap"><table style="min-width:760px"><thead><tr><th>POS</th><th class="team">TEAM</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>PTS</th><th>HISTORY</th></tr></thead><tbody>' + parts.join("") + "</tbody></table></div>";
 }
 function renderRanking(){
   var rows = rankingData();
-  var F = fifaSettings();
-  var h = '<div class="sec-head"><h2>র‍্যাংকিং — Top 100</h2><p>FIFA World Ranking · SUM / Elo পদ্ধতি</p></div>';
-  h += '<div class="fifa-formula"><b style="font-size:1.08rem">🏆 FIFA-স্টাইল Ranking সূত্র</b> &nbsp;<code>Pnew = Pold + I × (W − We)</code> &nbsp;<code>We = 1 / (10^(−dr/600) + 1)</code>' +
-    '<p>প্রতিটি ম্যাচের পর দুই দলের পয়েন্ট আলাদাভাবে হিসাব হয়। W: জয় 1 · ড্র 0.5 · হার 0 · পেনাল্টি জয় 0.75 · পেনাল্টি হার 0.5। ' +
-    'Importance (I): Friendly ' + F.friendly + ' · Qualification ' + F.qualification + ' · 8/16 Teams ' + F.t8 + '/' + F.t16 + ' · World Cup Group ও Round of 16 ' + F.wcGroup + '/' + F.wcR16 + ' · Quarter/Semi/Final ' + F.qf + '/' + F.sf + '/' + F.final + '। ' +
-    'নতুন দল শুরু করে ' + fmtPts(F.initialRating) + ' পয়েন্টে (Admin চাইলে দলভেদে বদলাতে পারেন)। এই পয়েন্ট স্থায়ী — টুর্নামেন্ট শেষ বা নতুন টুর্নামেন্ট শুরু হলেও রিসেট হয় না। গ্রুপ টেবিলের Win 3 / Draw 1 পদ্ধতি আলাদা, সেটা বদলায়নি।</p></div>';
+  var h = '<div class="sec-head"><h2>টিম র‍্যাংকিং — Top 100</h2><p>সব টুর্নামেন্ট মিলিয়ে স্থায়ী পয়েন্ট</p></div>';
+  h += '<div class="rank-note"><b style="font-size:1.08rem">📊 Ranking — আগের সিস্টেম (W / D / L)</b>' +
+    '<p>সব টুর্নামেন্ট মিলিয়ে স্থায়ী পয়েন্ট · <b>Win = 3</b>, <b>Draw = 1</b>, <b>Loss = 0</b> · টুর্নামেন্ট শেষ হলেও এই পয়েন্ট কখনো রিসেট হয় না।</p>' +
+    '<p>📌 প্রতিটি টিমের একটি <b>স্থায়ী Team ID</b> (যেমন DLS-001) আছে। সব টুর্নামেন্টের জয়-ড্র-গোল মিলিয়ে এই র‍্যাংকিং নিজে নিজে আপডেট হয়। পয়েন্ট সমান হলে গোল পার্থক্য (GD) বেশি থাকা টিম এগিয়ে থাকে।</p></div>';
   h += rankingTableHtml(rows);
-  h += fifaAdminHtml();
   if((state.archive||[]).length){
     h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.25rem;margin-bottom:8px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📜 আগের টুর্নামেন্টসমূহ</h3>' +
-      state.archive.slice().reverse().map(function(a){ return '<div class="attr"><b>' + esc(a.name) + ' · ' + esc(a.season) + '</b><span>' + (a.champion ? '🏆 ' + esc(teamName(a.champion)) : 'চ্যাম্পিয়ন হয়নি') + ' · এই টুর্নামেন্টের ম্যাচের Elo পয়েন্ট র‍্যাংকিংয়ে যোগ আছে</span></div>'; }).join("") + "</div>";
+      state.archive.slice().reverse().map(function(a){ return '<div class="attr"><b>' + esc(a.name) + ' · ' + esc(a.season) + '</b><span>' + (a.champion ? '🏆 ' + esc(teamName(a.champion)) : 'চ্যাম্পিয়ন হয়নি') + ' · এই টুর্নামেন্টের পয়েন্টও র‍্যাংকিংয়ে যোগ আছে</span></div>'; }).join("") + "</div>";
   }
   document.getElementById("view-ranking").innerHTML = h;
 }
@@ -1940,7 +1855,7 @@ function adminDashboardHtml(){
     }).join("") + "</div>";
   /* Ranking preview */
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">📊 Team Ranking — Top 100 (স্থায়ী)</h3>' +
-    '<p style="color:var(--muted);margin:0 0 12px">FIFA SUM/Elo: Pnew = Pold + I × (W − We) · স্থায়ী পয়েন্ট, কখনো রিসেট হয় না · Initial Rating, Correction ও Match Importance বদলাতে Ranking পেজের Admin Control ব্যবহার করুন।</p>' +
+    '<p style="color:var(--muted);margin:0 0 12px">আগের সিস্টেম: Win = 3, Draw = 1, Loss = 0 · সব টুর্নামেন্ট মিলিয়ে পয়েন্ট স্থায়ীভাবে যোগ হয়, কখনো রিসেট হয় না · পয়েন্ট সমান হলে GD দিয়ে এগিয়ে থাকে। Admin স্কোর দিলেই Ranking নিজে নিজে আপডেট হয়।</p>' +
     rankingTableHtml(rankingData()) +
     '<div class="frow" style="margin-top:12px"><button class="btn btn-ghost btn-sm" data-nav="ranking">সবার জন্য Ranking পেজ দেখুন →</button><button class="btn btn-ghost btn-sm" data-nav="qual">🎟️ World Cup Qualification পরিচালনা →</button></div></div>';
   /* Champion Management */
