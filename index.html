@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#02081c" />
-    <meta name="description" content="DLS Hub BD — বাংলাদেশের Dream League Soccer (DLS) টুর্নামেন্ট ওয়েবসাইট। DLS Hub BD Sprint Cup (৮ দল), DLS Hub BD Champions League (১৬ দল) ও DLS Hub BD World Cup (৩২ দল), পয়েন্ট টেবিল, ম্যাচের ফলাফল, নকআউট ব্র্যাকেট, টিম র‍্যাংকিং ও চ্যাম্পিয়ন — সব এক জায়গায়।" />
-    <meta name="keywords" content="DLS Hub BD, DLS Hub, DLS Tournament, DLS Tournament Bangladesh, Dream League Soccer, Dream League Soccer Bangladesh, DLS BD, DLS Hub BD Sprint Cup, DLS Hub BD Champions League, DLS Hub BD World Cup, DLS World Cup, DLS Championship, ডিএলএস হাব বিডি, ড্রিম লিগ সকার টুর্নামেন্ট, DLS পয়েন্ট টেবিল" />
+    <meta name="description" content="DLS Hub BD — বাংলাদেশের Dream League Soccer (DLS) টুর্নামেন্ট ওয়েবসাইট। DLS Hub BD Sprint Cup (৮ দল), DLS Hub BD Champions League (১৬ দল), DLS Hub BD World Cup (৩২ দল) ও DLS Hub BD Ramadan Cup (ঈদ স্পেশাল, ৩২ দল), পয়েন্ট টেবিল, ম্যাচের ফলাফল, নকআউট ব্র্যাকেট, টিম র‍্যাংকিং ও চ্যাম্পিয়ন — সব এক জায়গায়।" />
+    <meta name="keywords" content="DLS Hub BD, DLS Hub, DLS Tournament, DLS Tournament Bangladesh, Dream League Soccer, Dream League Soccer Bangladesh, DLS BD, DLS Hub BD Sprint Cup, DLS Hub BD Champions League, DLS Hub BD World Cup, DLS Hub BD Ramadan Cup, DLS Ramadan Cup, DLS World Cup, DLS Championship, ডিএলএস হাব বিডি, ড্রিম লিগ সকার টুর্নামেন্ট, DLS পয়েন্ট টেবিল" />
     <meta name="author" content="DLS Hub BD" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow" />
@@ -414,7 +414,7 @@
       .home-menu-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem);font-weight:700;line-height:1;font-family:"Hind Siliguri",sans-serif;text-transform:none;letter-spacing:0}
       .home-menu-head h2::before{content:"";display:inline-block;width:10px;height:.72em;background:var(--volt);transform:skewX(-16deg);margin-right:11px}
       .home-menu-head p{color:var(--muted);margin:0;font-size:.95rem}
-      .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+      .menu-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
       .menu-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:14px;padding:16px 10px 14px;color:var(--text);font:inherit;cursor:pointer;width:100%;min-height:110px;justify-content:center;transition:border-color .15s,background .15s}
       .menu-cell:hover,.menu-cell:focus-visible{border-color:var(--volt);background:linear-gradient(180deg,#0d2a5c,#061631)}
       .menu-cell .m-ic{width:54px;height:54px;border-radius:12px;background:#041a33;border:1px solid #155e75;display:grid;place-items:center;color:var(--volt);font-size:1.55rem;line-height:1}
@@ -424,7 +424,7 @@
       .menu-cell .m-count{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--volt);font-size:.92rem;letter-spacing:.04em}
       .menu-cell .m-count b{color:var(--gold)}
       /* টুর্নামেন্ট কার্ড — সমান মাপের ঘর */
-      .tourn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+      .tourn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
       .tourn-grid .pick-card{display:flex;flex-direction:column;height:100%;margin:0}
       .tourn-grid .pick-card .big-btn{margin-top:auto}
       .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
@@ -433,7 +433,7 @@
       .mini-stat span{color:var(--muted);font-size:.76rem;line-height:1.3;display:block;margin-top:2px}
       .stage-line{display:flex;gap:6px;align-items:flex-start;font-size:.88rem;color:var(--muted);border-top:1px dashed #1d335c;padding-top:9px;margin-top:2px}
       .stage-line b{color:var(--text);text-align:right;margin-left:auto}
-      @media (max-width:900px){.tourn-grid{grid-template-columns:1fr 1fr}}
+      @media (max-width:1020px){.tourn-grid{grid-template-columns:1fr 1fr}}
       @media (max-width:640px){
         .menu-grid{grid-template-columns:repeat(2,1fr);gap:10px}
         .menu-cell{min-height:104px;padding:14px 8px 12px}
@@ -441,7 +441,31 @@
         .menu-cell h3{font-size:1.02rem}
         .tourn-grid{grid-template-columns:1fr}
       }
-      @media (min-width:641px) and (max-width:900px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+      @media (min-width:641px) and (max-width:900px){.menu-grid{grid-template-columns:repeat(3,1fr)}.menu-grid .menu-cell:last-child{grid-column:2}}
+      /* ---------- Ramadan Cup — ঈদ স্পেশাল কাউন্টডাউন ---------- */
+      .ramadan-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;border:1px solid #8a6d1f;border-radius:14px;padding:24px;margin:0 0 22px;overflow:hidden;background:
+        radial-gradient(560px 240px at 88% -50px,rgba(245,197,24,.30),transparent 62%),
+        radial-gradient(520px 280px at 4% 125%,rgba(56,225,255,.18),transparent 62%),
+        linear-gradient(135deg,#0a2a66,#04102c 58%,#02081c)}
+      .ramadan-tag{display:inline-block;background:var(--gold);color:#1a1200;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:.88rem;padding:4px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+      .ramadan-panel h2{font-size:clamp(2rem,5vw,3.2rem);font-style:italic;line-height:.98;margin-top:12px}
+      .ramadan-panel h2 span{color:var(--gold)}
+      .ramadan-copy p{color:var(--muted);margin:10px 0 0}
+      .ramadan-copy p b{color:var(--text)}
+      .ramadan-copy p.ramadan-format{color:var(--volt);font-weight:700}
+      .ramadan-copy .btn{margin-top:16px}
+      .ramadan-timer{display:grid;grid-template-columns:repeat(4,78px);gap:8px}
+      .ramadan-unit{background:rgba(2,8,28,.80);border:1px solid #6b5a14;border-radius:10px;padding:12px 4px 9px;text-align:center}
+      .ramadan-unit b{font-family:"Barlow Condensed",sans-serif;font-size:2.3rem;font-weight:700;line-height:1;color:var(--gold2);display:block;font-variant-numeric:tabular-nums}
+      .ramadan-unit span{color:var(--muted);font-size:.8rem;font-weight:600}
+      @media (max-width:840px){
+        .ramadan-panel{grid-template-columns:1fr}
+        .ramadan-timer{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+      }
+      @media (max-width:480px){
+        .ramadan-panel{padding:18px 16px}
+        .ramadan-unit b{font-size:1.85rem}
+      }
       /* ---------- Knockout poster bracket (World Cup 2022 style) ---------- */
       .wcb-panel{background:
         radial-gradient(640px 280px at 50% -40px,rgba(255,77,109,.30),transparent 62%),
@@ -682,8 +706,8 @@ var DB_KEY = "dlshubbd_state_v1";
 var uidC = 1;
 function uid(p){ return p + "-" + Date.now().toString(36) + "-" + (uidC++); }
 
-var TOURNAMENT_NAMES = { t8:"DLS Hub BD Sprint Cup", t16:"DLS Hub BD Champions League", wc:"DLS Hub BD World Cup" };
-/* একবারের নাম-আপডেট: পুরনো সেভ (লোকাল/Firebase) থাকলেও তিন টুর্নামেন্টে নতুন নাম বসে।
+var TOURNAMENT_NAMES = { t8:"DLS Hub BD Sprint Cup", t16:"DLS Hub BD Champions League", wc:"DLS Hub BD World Cup", ramadan:"DLS Hub BD Ramadan Cup" };
+/* একবারের নাম-আপডেট: পুরনো সেভ (লোকাল/Firebase) থাকলেও টুর্নামেন্টগুলোতে নতুন নাম বসে।
    ফ্ল্যাগ সেভ হয়ে গেলে Admin পরে নাম বদলালে সেটা আর ওভাররাইট হয় না। */
 function applyTournamentNames(st){
   if(!st || st.tournamentNamesV2) return st;
@@ -696,6 +720,16 @@ function emptyTournament(id, name, size, groups, season){
   return { id:id, name:name, size:size, groupCount:groups, season:season, status:"registration",
     teams:[], groups:[], matches:[], ko:[], champion:"", runnerUp:"", finalScore:"", history:[] };
 }
+/* পুরনো লোকাল/Firebase সেভে Ramadan Cup না থাকলে শুধু নতুন খালি স্লটটা যোগ হয় —
+   বাকি টুর্নামেন্ট, টিম, স্কোর ও Ranking-এর কোনো ডাটা বদলায় না। Admin পরেরবার
+   সেভ করলেই এই স্লটটাও Firebase-এ স্থায়ীভাবে থেকে যাবে। */
+function ensureRamadanTournament(st){
+  if(!st) return st;
+  if(!st.tournaments) st.tournaments = {};
+  if(!st.tournaments.ramadan)
+    st.tournaments.ramadan = emptyTournament("ramadan",TOURNAMENT_NAMES.ramadan,32,8,"Eid Special 2027");
+  return st;
+}
 function seedState(){
   return {
     teamSeq: 0,
@@ -706,7 +740,8 @@ function seedState(){
     tournaments: {
       t8:  emptyTournament("t8",TOURNAMENT_NAMES.t8,8,2,"Season 1"),
       t16: emptyTournament("t16",TOURNAMENT_NAMES.t16,16,4,"Season 1"),
-      wc:  emptyTournament("wc",TOURNAMENT_NAMES.wc,32,8,"World Cup 2026")
+      wc:  emptyTournament("wc",TOURNAMENT_NAMES.wc,32,8,"World Cup 2026"),
+      ramadan: emptyTournament("ramadan",TOURNAMENT_NAMES.ramadan,32,8,"Eid Special 2027")
     }
   };
 }
@@ -717,6 +752,7 @@ if(!state.tournaments || !state.tournaments.t8) state = seedState();
 delete state.settings; delete state.champions; delete state.rankingHistory; delete state.products;
 /* পুরনো সেভে নতুন ফিল্ড না থাকলে নিরাপদে যোগ করা হয় — পুরনো ডাটা নষ্ট হয় না */
 if(!Array.isArray(state.archive)) state.archive = [];
+ensureRamadanTournament(state);
 applyTournamentNames(state);
 if(!state.qual || !Array.isArray(state.qual.teams)) state.qual = { teams:[], groups:[], matches:[] };
 if(!Array.isArray(state.qual.groups)) state.qual.groups = [];
@@ -799,6 +835,44 @@ function countdownBadge(m){
   var soon = diff > 0 && diff < 24*3600*1000 ? " soon" : "";
   return '<span class="cd-badge' + soon + '" data-cd-iso="' + dt.toISOString() + '">' + cdTextForMs(diff) + '</span>';
 }
+/* ---------- Ramadan Cup কাউন্টডাউন ----------
+   রমজান শুরুর সম্ভাব্য তারিখ: ৯ ফেব্রুয়ারি ২০২৭, বাংলাদেশ সময় রাত ১২টা
+   (UTC+6)। আসল তারিখ চাঁদ দেখার উপর নির্ভরশীল — প্যানেলেও তা লেখা থাকে। */
+var RAMADAN_START = new Date("2027-02-09T00:00:00+06:00").getTime();
+function ramadanParts(now){
+  var raw = RAMADAN_START - (now || Date.now());
+  var s = Math.floor(Math.max(0, raw)/1000);
+  var d = Math.floor(s/86400); s %= 86400;
+  var h = Math.floor(s/3600); s %= 3600;
+  var m = Math.floor(s/60);
+  return { d:d, h:h, m:m, s:s % 60, done:raw <= 0 };
+}
+function ramadanPad(n){ return String(n).padStart(2,"0"); }
+function ramadanCountdownHtml(showButton){
+  var p = ramadanParts();
+  return '<section class="ramadan-panel" aria-label="Ramadan Cup কাউন্টডাউন">' +
+    '<div class="ramadan-copy"><span class="ramadan-tag">🌙 ঈদ স্পেশাল · ৩২ দল</span>' +
+    '<h2>DLS Hub BD <span>Ramadan Cup</span></h2>' +
+    '<p data-ramadan-note>' + (p.done ? 'সম্ভাব্য তারিখ এসে গেছে — চাঁদ দেখার ঘোষণা অনুযায়ী রমজান শুরু হবে।' : 'রমজান শুরুর সম্ভাব্য তারিখ <b>৯ ফেব্রুয়ারি ২০২৭</b> · চাঁদ দেখার উপর নির্ভরশীল') + '</p>' +
+    (showButton
+      ? '<button class="btn btn-gold" data-nav="tournament" data-tid="ramadan" data-tab="overview">🌙 Ramadan Cup দেখুন →</button>'
+      : '<p class="ramadan-format">৮ গ্রুপ (A–H) · সেরা ১৬ নকআউটে · ফাইনাল 🏆</p>') +
+    '</div>' +
+    '<div class="ramadan-timer" role="timer" aria-label="রমজান শুরু হতে বাকি সময়">' +
+    [["d",p.d,"দিন"],["h",p.h,"ঘণ্টা"],["m",p.m,"মিনিট"],["s",p.s,"সেকেন্ড"]].map(function(u){
+      return '<div class="ramadan-unit"><b data-ramadan-unit="' + u[0] + '">' + ramadanPad(u[1]) + '</b><span>' + u[2] + '</span></div>';
+    }).join("") +
+    '</div></section>';
+}
+function updateRamadanCountdowns(now){
+  var p = ramadanParts(now);
+  document.querySelectorAll("[data-ramadan-unit]").forEach(function(el){
+    el.textContent = ramadanPad(p[el.getAttribute("data-ramadan-unit")]);
+  });
+  if(p.done) document.querySelectorAll("[data-ramadan-note]").forEach(function(el){
+    el.textContent = "সম্ভাব্য তারিখ এসে গেছে — চাঁদ দেখার ঘোষণা অনুযায়ী রমজান শুরু হবে।";
+  });
+}
 function updateCountdowns(){
   var now = Date.now();
   document.querySelectorAll("[data-cd-iso]").forEach(function(el){
@@ -808,6 +882,7 @@ function updateCountdowns(){
     el.textContent = cdTextForMs(diff);
     el.classList.toggle("soon", diff > 0 && diff < 24*3600*1000);
   });
+  updateRamadanCountdowns(now);
 }
 setInterval(updateCountdowns, 1000);
 /* সব টুর্নামেন্ট মিলিয়ে আসন্ন ম্যাচ — তারিখ অনুযায়ী সাজানো */
@@ -1116,16 +1191,18 @@ function renderTournaments(){
   var meta = [
     { id:"t8", bn:"৮ দল", tag:"ছোট ও দ্রুত", desc:"২ গ্রুপ · সেমি · ফাইনাল" },
     { id:"t16", bn:"১৬ দল", tag:"জনপ্রিয়", desc:"৪ গ্রুপ · নিয়মিত আসর" },
-    { id:"wc", bn:"৩২ দল", tag:"সবচেয়ে বড়", desc:"৮ গ্রুপ · নকআউট · ফাইনাল" }
+    { id:"wc", bn:"৩২ দল", tag:"সবচেয়ে বড়", desc:"৮ গ্রুপ · নকআউট · ফাইনাল" },
+    { id:"ramadan", bn:"৩২ দল", tag:"🌙 ঈদ স্পেশাল", desc:"৮ গ্রুপ · নকআউট · ফাইনাল" }
   ];
   var guide = '';
-  var wcT = state.tournaments.wc, t16T = state.tournaments.t16, t8T = state.tournaments.t8;
+  var wcT = state.tournaments.wc, t16T = state.tournaments.t16, t8T = state.tournaments.t8, ramT = state.tournaments.ramadan;
   function cellCount(t){ var p = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length; return t.teams.length + "/" + t.size + " দল · " + p + " ম্যাচ হয়েছে"; }
   var menuGrid = '<div class="home-menu"><div class="home-menu-head"><h2>মেনু</h2></div>' +
     '<div class="menu-grid" role="navigation" aria-label="হোম পেজের অপশন">' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t8" data-tab="overview"><span class="m-ic">👥</span><h3>Sprint Cup</h3><span class="m-count">' + cellCount(t8T) + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="overview"><span class="m-ic">⚽</span><h3>Champions League</h3><span class="m-count">' + cellCount(t16T) + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="overview"><span class="m-ic gold">🏆</span><h3>World Cup</h3><span class="m-count">' + cellCount(wcT) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="ramadan" data-tab="overview"><span class="m-ic gold">🌙</span><h3>Ramadan Cup</h3><span class="m-count">' + cellCount(ramT) + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="groups"><span class="m-ic">📋</span><h3>পয়েন্ট টেবিল</h3></button>' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="ko"><span class="m-ic gold">🥇</span><h3>নকআউট</h3><span class="m-count">' + (wcT.champion ? "🏆 " + esc(teamName(wcT.champion)) : "") + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="ranking"><span class="m-ic">📊</span><h3>র‍্যাংকিং</h3></button>' +
@@ -1136,7 +1213,7 @@ function renderTournaments(){
   var upList = collectUpcoming();
   var upPreview = '<div style="margin:0 0 22px"><div class="home-menu-head"><h2>আসন্ন ম্যাচ — কাউন্টডাউন</h2><p>সবার ম্যাচ এক আলাদা তালিকায়</p></div>' +
     (upList.length ? '<div class="sched-list">' + upList.slice(0,5).map(schedCardHtml).join("") + '</div><div style="margin-top:10px"><button class="btn btn-gold btn-sm" data-nav="schedule">সব আসন্ন ম্যাচের সূচি দেখুন →</button></div>' : '<div class="empty">এখন কোনো আসন্ন ম্যাচের সূচি নেই।</div>') + "</div>";
-  document.getElementById("view-tournaments").innerHTML = menuGrid + upPreview + guide +
+  document.getElementById("view-tournaments").innerHTML = ramadanCountdownHtml(true) + menuGrid + upPreview + guide +
     '<div class="sec-head"><h2>টুর্নামেন্ট</h2></div>' +
     '<div class="tourn-grid">' + meta.map(function(m){
       var t = state.tournaments[m.id];
@@ -1175,6 +1252,7 @@ function renderTournament(){
       '<h2>DLS Hub BD <span>World Cup</span></h2>' +
       '<div class="wc-format"><span class="wc-step"><b>৩২</b>দল</span><span class="wc-arrow">→</span><span class="wc-step"><b>৮</b>গ্রুপ (A–H)</span><span class="wc-arrow">→</span><span class="wc-step"><b>১৬</b>দল নকআউটে</span><span class="wc-arrow">→</span><span class="wc-step"><b>৮</b>কোয়ার্টার ফাইনাল</span><span class="wc-arrow">→</span><span class="wc-step"><b>৪</b>সেমি-ফাইনাল</span><span class="wc-arrow">→</span><span class="wc-step"><b>🏆</b>ফাইনাল</span></div></div>';
   }
+  if(t.id==="ramadan") html += '<div style="margin-top:14px">' + ramadanCountdownHtml(false) + '</div>';
   html += '<div class="sec-head" style="margin-top:12px"><h2 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + bnTournamentName(t) + '</h2><p>' + esc(t.season) + " · " + t.teams.length + "/" + t.size + ' দল</p></div>' +
     stageFlowHtml(t) +
     '<div class="tabs">' + tabs.map(function(x){ return '<button class="' + (currentTab===x[0]?"on":"") + '" onclick="setTab(\'' + x[0] + '\')">' + x[1] + "</button>"; }).join("") + "</div>";
@@ -1234,7 +1312,7 @@ function tabGroups(t){
       '<button class="btn btn-blue btn-sm" onclick="genRoundRobin(\'' + t.id + '\')">রাউন্ড-রবিন ফিক্সচার বানান</button></div></div>';
   }
   if(!t.groups.length){
-    if(t.id==="wc"){
+    if(t.size===32){
       h += '<div class="group-grid">' + "ABCDEFGH".split("").map(function(L){
         return '<div class="gcard"><div class="gcard-head"><h3>গ্রুপ ' + L + '</h3><span class="sub">৪ দল</span></div>' +
           '<div style="padding:14px 16px;color:#667085">দল ঠিক হয়নি<div style="margin-top:10px;display:grid;gap:6px">' +
@@ -1562,7 +1640,7 @@ function genKO(tid){ generateKO(state.tournaments[tid]); }
 
 /* ---------------- Team Ranking — আগের সিস্টেম (স্থায়ী, Top 100, কখনো রিসেট হয় না) ----------------
    নিয়ম: Win = 3 পয়েন্ট · Draw = 1 পয়েন্ট · Loss = 0 পয়েন্ট।
-   সব টুর্নামেন্ট (8/16/World Cup), বাছাই ও আর্কাইভ করা পুরনো টুর্নামেন্টের
+   সব টুর্নামেন্ট (Sprint Cup/Champions League/World Cup/Ramadan Cup), বাছাই ও আর্কাইভ করা পুরনো টুর্নামেন্টের
    সব শেষ হওয়া ম্যাচ মিলিয়ে পয়েন্ট স্থায়ীভাবে যোগ হতে থাকে — টুর্নামেন্ট
    শেষ বা নতুন টুর্নামেন্ট শুরু হলেও পয়েন্ট রিসেট হয় না।
    পয়েন্ট সমান হলে গোল পার্থক্য (GD), তারপর মোট গোল (GF) দিয়ে এগিয়ে থাকে।
@@ -1589,7 +1667,7 @@ function collectAllMatches(){
     });
   }
   (state.archive||[]).forEach(function(a){ pushList(a.matches, a.id, a.name, a.season, false); pushList(a.ko, a.id, a.name, a.season, true); });
-  ["t8","t16","wc"].forEach(function(k){ var t = state.tournaments[k]; if(!t) return; pushList(t.matches, t.id, t.name, t.season, false); pushList(t.ko, t.id, t.name, t.season, true); });
+  ["t8","t16","wc","ramadan"].forEach(function(k){ var t = state.tournaments[k]; if(!t) return; pushList(t.matches, t.id, t.name, t.season, false); pushList(t.ko, t.id, t.name, t.season, true); });
   pushList(state.qual.matches, "qual", "বিশ্বকাপ বাছাই (Qualification)", "", false);
   out.sort(function(a,b){
     if(a.dateObj && b.dateObj && a.dateObj.getTime() !== b.dateObj.getTime()) return a.dateObj - b.dateObj;
@@ -1853,7 +1931,7 @@ function adminDashboardHtml(){
     '<div class="adm-stat-grid">' + stats.map(function(x){ return '<div class="adm-stat"><b>' + x[1] + '</b><span>' + x[0] + " " + x[2] + "</span></div>"; }).join("") + "</div>" +
     '<p style="margin:4px 0 0;color:var(--muted)">👑 <b style="color:var(--gold)">Current Champions:</b> ' + champs + "</p></div>";
   /* Tournament Management */
-  h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">🏆 Tournament Management — শুধু ৩টি টুর্নামেন্ট</h3>' +
+  h += '<div class="card" style="margin-top:16px"><h3 style="font-size:1.35rem;margin-bottom:6px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">🏆 Tournament Management — শুধু ৪টি টুর্নামেন্ট</h3>' +
     '<p style="color:var(--muted);margin:0 0 12px">নাম ও Season বদলান, Status বেছে নিন (Create/চালু = Registration, Start = Group Stage, Finish = Finished, Archive = ইতিহাসে পাঠান)। <b style="color:var(--text)">Archive</b> করলে পয়েন্ট Ranking-এ থেকে যায়, স্লট নতুন Season-এর জন্য খালি হয়।</p>' +
     all.map(function(t){
       return '<div style="background:rgba(2,8,28,.55);border:1px solid var(--line2);border-radius:10px;padding:14px;margin-bottom:10px"><b style="font-size:1.05rem">' + esc(t.name) + '</b> <span class="pill">' + t.teams.length + "/" + t.size + ' টিম · ' + currentStage(t) + '</span><div class="frow" style="margin-top:10px">' +
@@ -2043,7 +2121,7 @@ function initFirebase(cfg){
       fb.db.collection("dlshub").doc("state").onSnapshot(function(doc){
         if(doc.exists && Date.now() - fb.lastSave > 2500){
           fb.applyingRemote = true;
-          state = applyTournamentNames(Object.assign(seedState(), doc.data()));
+          state = applyTournamentNames(ensureRamadanTournament(Object.assign(seedState(), doc.data())));
           try{ localStorage.setItem(DB_KEY, JSON.stringify(state)); }catch(e){}
           fb.applyingRemote = false;
           render();
