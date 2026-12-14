@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#02081c" />
-    <meta name="description" content="DLS Hub BD — বাংলাদেশের Dream League Soccer (DLS) টুর্নামেন্ট ওয়েবসাইট। ৮, ১৬ ও ৩২ দলের টুর্নামেন্ট, পয়েন্ট টেবিল, ম্যাচের ফলাফল, নকআউট ব্র্যাকেট, টিম র‍্যাংকিং ও চ্যাম্পিয়ন — সব এক জায়গায়।" />
-    <meta name="keywords" content="DLS Hub BD, DLS Hub, DLS Tournament, DLS Tournament Bangladesh, Dream League Soccer, Dream League Soccer Bangladesh, DLS BD, DLS World Cup, DLS Championship, ডিএলএস হাব বিডি, ড্রিম লিগ সকার টুর্নামেন্ট, DLS পয়েন্ট টেবিল" />
+    <meta name="description" content="DLS Hub BD — বাংলাদেশের Dream League Soccer (DLS) টুর্নামেন্ট ওয়েবসাইট। DLS Hub BD Sprint Cup (৮ দল), DLS Hub BD Champions League (১৬ দল) ও DLS Hub BD World Cup (৩২ দল), পয়েন্ট টেবিল, ম্যাচের ফলাফল, নকআউট ব্র্যাকেট, টিম র‍্যাংকিং ও চ্যাম্পিয়ন — সব এক জায়গায়।" />
+    <meta name="keywords" content="DLS Hub BD, DLS Hub, DLS Tournament, DLS Tournament Bangladesh, Dream League Soccer, Dream League Soccer Bangladesh, DLS BD, DLS Hub BD Sprint Cup, DLS Hub BD Champions League, DLS Hub BD World Cup, DLS World Cup, DLS Championship, ডিএলএস হাব বিডি, ড্রিম লিগ সকার টুর্নামেন্ট, DLS পয়েন্ট টেবিল" />
     <meta name="author" content="DLS Hub BD" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow" />
@@ -560,7 +560,7 @@
         <nav class="main" id="mainNav" aria-label="প্রধান মেনু">
           <button data-nav="tournaments">🏠 সব টুর্নামেন্ট</button>
           <button data-nav="schedule">📅 সূচি ও কাউন্টডাউন</button>
-          <button data-nav="tournament" data-tid="wc">🏆 বিশ্বকাপ (৩২ দল)</button>
+          <button data-nav="tournament" data-tid="wc">🏆 World Cup (৩২ দল)</button>
           <button data-nav="ranking">📊 টিম র‍্যাংকিং</button>
           <button data-nav="qual">🎟️ বিশ্বকাপ বাছাই</button>
         </nav>
@@ -577,7 +577,7 @@
           <p>ফলাফল · পয়েন্ট টেবিল · চ্যাম্পিয়ন</p>
           <div class="hero-cta">
             <button class="btn btn-gold" data-nav="tournaments">👇 টুর্নামেন্ট বেছে নিন</button>
-            <button class="btn btn-ghost" data-nav="tournament" data-tid="wc">🏆 বিশ্বকাপ দেখুন</button>
+            <button class="btn btn-ghost" data-nav="tournament" data-tid="wc">🏆 World Cup দেখুন</button>
           </div>
         </div>
       </div>
@@ -682,6 +682,16 @@ var DB_KEY = "dlshubbd_state_v1";
 var uidC = 1;
 function uid(p){ return p + "-" + Date.now().toString(36) + "-" + (uidC++); }
 
+var TOURNAMENT_NAMES = { t8:"DLS Hub BD Sprint Cup", t16:"DLS Hub BD Champions League", wc:"DLS Hub BD World Cup" };
+/* একবারের নাম-আপডেট: পুরনো সেভ (লোকাল/Firebase) থাকলেও তিন টুর্নামেন্টে নতুন নাম বসে।
+   ফ্ল্যাগ সেভ হয়ে গেলে Admin পরে নাম বদলালে সেটা আর ওভাররাইট হয় না। */
+function applyTournamentNames(st){
+  if(!st || st.tournamentNamesV2) return st;
+  if(st.tournaments) Object.keys(TOURNAMENT_NAMES).forEach(function(k){ if(st.tournaments[k]) st.tournaments[k].name = TOURNAMENT_NAMES[k]; });
+  (st.archive || []).forEach(function(a){ if(TOURNAMENT_NAMES[a.id]) a.name = TOURNAMENT_NAMES[a.id]; });
+  st.tournamentNamesV2 = true;
+  return st;
+}
 function emptyTournament(id, name, size, groups, season){
   return { id:id, name:name, size:size, groupCount:groups, season:season, status:"registration",
     teams:[], groups:[], matches:[], ko:[], champion:"", runnerUp:"", finalScore:"", history:[] };
@@ -689,13 +699,14 @@ function emptyTournament(id, name, size, groups, season){
 function seedState(){
   return {
     teamSeq: 0,
+    tournamentNamesV2: false,
     registry: [],           /* {id:'DLS-001', name, flag, code} — স্থায়ী Team ID */
     archive: [],            /* শেষ হওয়া টুর্নামেন্টের কপি — Ranking পয়েন্ট এখান থেকেও যোগ থাকে, কখনো রিসেট হয় না */
     qual: { teams:[], groups:[], matches:[] },  /* World Cup Qualification */
     tournaments: {
-      t8:  emptyTournament("t8","8 Teams Tournament",8,2,"Season 1"),
-      t16: emptyTournament("t16","16 Teams Tournament",16,4,"Season 1"),
-      wc:  emptyTournament("wc","32 Teams World Cup",32,8,"World Cup 2026")
+      t8:  emptyTournament("t8",TOURNAMENT_NAMES.t8,8,2,"Season 1"),
+      t16: emptyTournament("t16",TOURNAMENT_NAMES.t16,16,4,"Season 1"),
+      wc:  emptyTournament("wc",TOURNAMENT_NAMES.wc,32,8,"World Cup 2026")
     }
   };
 }
@@ -706,6 +717,7 @@ if(!state.tournaments || !state.tournaments.t8) state = seedState();
 delete state.settings; delete state.champions; delete state.rankingHistory; delete state.products;
 /* পুরনো সেভে নতুন ফিল্ড না থাকলে নিরাপদে যোগ করা হয় — পুরনো ডাটা নষ্ট হয় না */
 if(!Array.isArray(state.archive)) state.archive = [];
+applyTournamentNames(state);
 if(!state.qual || !Array.isArray(state.qual.teams)) state.qual = { teams:[], groups:[], matches:[] };
 if(!Array.isArray(state.qual.groups)) state.qual.groups = [];
 if(!Array.isArray(state.qual.matches)) state.qual.matches = [];
@@ -1102,18 +1114,18 @@ function prevChampsHtml(t){
 /* ---------------- Tournaments hub ---------------- */
 function renderTournaments(){
   var meta = [
-    { id:"t8", bn:"৮ দলের টুর্নামেন্ট", tag:"ছোট ও দ্রুত", desc:"২ গ্রুপ · সেমি · ফাইনাল" },
-    { id:"t16", bn:"১৬ দলের টুর্নামেন্ট", tag:"জনপ্রিয়", desc:"৪ গ্রুপ · নিয়মিত আসর" },
-    { id:"wc", bn:"বিশ্বকাপ — ৩২ দল", tag:"সবচেয়ে বড়", desc:"৮ গ্রুপ · নকআউট · ফাইনাল" }
+    { id:"t8", bn:"৮ দল", tag:"ছোট ও দ্রুত", desc:"২ গ্রুপ · সেমি · ফাইনাল" },
+    { id:"t16", bn:"১৬ দল", tag:"জনপ্রিয়", desc:"৪ গ্রুপ · নিয়মিত আসর" },
+    { id:"wc", bn:"৩২ দল", tag:"সবচেয়ে বড়", desc:"৮ গ্রুপ · নকআউট · ফাইনাল" }
   ];
   var guide = '';
   var wcT = state.tournaments.wc, t16T = state.tournaments.t16, t8T = state.tournaments.t8;
   function cellCount(t){ var p = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length; return t.teams.length + "/" + t.size + " দল · " + p + " ম্যাচ হয়েছে"; }
   var menuGrid = '<div class="home-menu"><div class="home-menu-head"><h2>মেনু</h2></div>' +
     '<div class="menu-grid" role="navigation" aria-label="হোম পেজের অপশন">' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t8" data-tab="overview"><span class="m-ic">👥</span><h3>৮ দল</h3><span class="m-count">' + cellCount(t8T) + '</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="overview"><span class="m-ic">⚽</span><h3>১৬ দল</h3><span class="m-count">' + cellCount(t16T) + '</span></button>' +
-    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="overview"><span class="m-ic gold">🏆</span><h3>বিশ্বকাপ</h3><span class="m-count">' + cellCount(wcT) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t8" data-tab="overview"><span class="m-ic">👥</span><h3>Sprint Cup</h3><span class="m-count">' + cellCount(t8T) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="t16" data-tab="overview"><span class="m-ic">⚽</span><h3>Champions League</h3><span class="m-count">' + cellCount(t16T) + '</span></button>' +
+    '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="overview"><span class="m-ic gold">🏆</span><h3>World Cup</h3><span class="m-count">' + cellCount(wcT) + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="groups"><span class="m-ic">📋</span><h3>পয়েন্ট টেবিল</h3></button>' +
     '<button type="button" class="menu-cell" data-nav="tournament" data-tid="wc" data-tab="ko"><span class="m-ic gold">🥇</span><h3>নকআউট</h3><span class="m-count">' + (wcT.champion ? "🏆 " + esc(teamName(wcT.champion)) : "") + '</span></button>' +
     '<button type="button" class="menu-cell" data-nav="ranking"><span class="m-ic">📊</span><h3>র‍্যাংকিং</h3></button>' +
@@ -1130,8 +1142,8 @@ function renderTournaments(){
       var t = state.tournaments[m.id];
       var played = t.matches.concat(t.ko).filter(function(x){ return x.hs!==null; }).length;
       var totalMatches = t.matches.length + t.ko.length;
-      return '<div class="card pick-card"><span class="pill gold" style="align-self:flex-start">' + m.tag + '</span><h3 style="font-size:1.55rem;margin:10px 0 2px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + m.bn + '</h3>' +
-        '<p style="color:var(--muted2);margin:0;font-size:.85rem">' + esc(t.name) + ' &middot; ' + esc(t.season) + '</p>' +
+      return '<div class="card pick-card"><span class="pill gold" style="align-self:flex-start">' + m.tag + '</span><h3 style="font-size:1.55rem;margin:10px 0 2px;font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + esc(t.name) + '</h3>' +
+        '<p style="color:var(--muted2);margin:0;font-size:.85rem">' + m.bn + ' &middot; ' + esc(t.season) + '</p>' +
         '<p style="color:var(--muted);margin:8px 0 0">' + m.desc + "</p>" +
         '<div class="mini-stats">' +
         '<div class="mini-stat"><b>' + t.size + '</b><span>মোট দল (Total)</span></div>' +
@@ -1145,7 +1157,7 @@ function renderTournaments(){
 }
 /* ---------------- Tournament dashboard ---------------- */
 function bnTournamentName(t){
-  return { t8:"৮ দলের টুর্নামেন্ট", t16:"১৬ দলের টুর্নামেন্ট", wc:"বিশ্বকাপ — ৩২ দল" }[t.id] || t.name;
+  return esc(t.name || TOURNAMENT_NAMES[t.id] || "");
 }
 function stageFlowHtml(t){
   var hasKO = t.ko.length > 0;
@@ -1159,8 +1171,8 @@ function renderTournament(){
   var tabs = [ ["overview","মূল"], ["teams","দল"], ["groups","গ্রুপ"], ["schedule","📅 সূচি"], ["fixtures","📜 ইতিহাস"], ["ko","নকআউট"] ];
   var html = '<button class="btn btn-ghost btn-sm" data-nav="tournaments">← সব টুর্নামেন্টে ফিরে যান</button>';
   if(t.id==="wc"){
-    html += '<div class="wc-hero" style="margin-top:14px"><span class="hero-tag">বিশ্বকাপ · ৩২ দল</span>' +
-      '<h2>DLS World <span>Cup</span></h2>' +
+    html += '<div class="wc-hero" style="margin-top:14px"><span class="hero-tag">৩২ দল</span>' +
+      '<h2>DLS Hub BD <span>World Cup</span></h2>' +
       '<div class="wc-format"><span class="wc-step"><b>৩২</b>দল</span><span class="wc-arrow">→</span><span class="wc-step"><b>৮</b>গ্রুপ (A–H)</span><span class="wc-arrow">→</span><span class="wc-step"><b>১৬</b>দল নকআউটে</span><span class="wc-arrow">→</span><span class="wc-step"><b>৮</b>কোয়ার্টার ফাইনাল</span><span class="wc-arrow">→</span><span class="wc-step"><b>৪</b>সেমি-ফাইনাল</span><span class="wc-arrow">→</span><span class="wc-step"><b>🏆</b>ফাইনাল</span></div></div>';
   }
   html += '<div class="sec-head" style="margin-top:12px"><h2 style="font-family:\'Hind Siliguri\',sans-serif;text-transform:none;letter-spacing:0">' + bnTournamentName(t) + '</h2><p>' + esc(t.season) + " · " + t.teams.length + "/" + t.size + ' দল</p></div>' +
@@ -2031,7 +2043,7 @@ function initFirebase(cfg){
       fb.db.collection("dlshub").doc("state").onSnapshot(function(doc){
         if(doc.exists && Date.now() - fb.lastSave > 2500){
           fb.applyingRemote = true;
-          state = Object.assign(seedState(), doc.data());
+          state = applyTournamentNames(Object.assign(seedState(), doc.data()));
           try{ localStorage.setItem(DB_KEY, JSON.stringify(state)); }catch(e){}
           fb.applyingRemote = false;
           render();
